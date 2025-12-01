@@ -1,16 +1,23 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AppEntryPoint : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private const string MainSceneName = "MainScene";
+
+    private void Start()
     {
-        
+        StartCoroutine(LoadMainScene());
     }
 
-    // Update is called once per frame
-    void Update()
+    private IEnumerator LoadMainScene()
     {
-        
+        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(MainSceneName, LoadSceneMode.Single);
+
+        while (!loadOperation.isDone)
+        {
+            yield return null;
+        }
     }
 }
