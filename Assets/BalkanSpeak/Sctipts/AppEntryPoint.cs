@@ -15,7 +15,7 @@ public class AppEntryPoint : MonoBehaviour
     {
         AsyncOperation loadOperation = SceneManager.LoadSceneAsync(MainSceneName, LoadSceneMode.Single);
 
-        while (!loadOperation.isDone)
+        while (loadOperation is { isDone: false })
         {
             yield return null;
         }
