@@ -1,0 +1,481 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace BalkanSpeak.WordCards
+{
+    public sealed class WordCardMiniGame : MonoBehaviour
+    {
+        [SerializeField] private string seedConfigResourcePath = "WordCards/seed_words";
+        [SerializeField] private string userWordsFileName = "wordcards_user_words.json";
+        [SerializeField] private string title = "Word Cards";
+        [SerializeField] private int cardFontSize = 42;
+        [SerializeField] private Color frontColor = new Color(0.12f, 0.26f, 0.45f, 1f);
+        [SerializeField] private Color backColor = new Color(0.22f, 0.45f, 0.22f, 1f);
+
+        private WordDeckService wordDeckService;
+        private Button currentCardButton;
+        private Text currentWordText;
+        private Image currentCardBackground;
+        private Button nextWordButton;
+        private InputField serbianInput;
+        private InputField russianInput;
+        private Button addWordButton;
+        private Text statusText;
+        private Font defaultFont;
+        private WordRecord currentWord;
+        private bool isFrontSide;
+        private bool initialized;
+
+        private void Start()
+        {
+            InitializeModule();
+        }
+
+        public void InitializeModule()
+        {
+            if (initialized)
+            {
+                return;
+            }
+
+            initialized = true;
+            defaultFont = ResolveDefaultFont();
+            EnsureEventSystemExists();
+
+            string storagePath = Path.Combine(Application.persistentDataPath, userWordsFileName);
+            SeedWordConfigLoader configLoader = new SeedWordConfigLoader(seedConfigResourcePath);
+            UserWordStorage userWordStorage = new UserWordStorage(storagePath);
+            wordDeckService = new WordDeckService(configLoader.Load(), userWordStorage);
+
+            bool hasExistingUi = TryBindExistingUi();
+            if (!hasExistingUi)
+            {
+                ClearManagedUi();
+                BuildUi();
+            }
+
+            BindUiEvents();
+            ShowRandomWord(false);
+            SetStatus($"Loaded {wordDeckService.Words.Count} words. User data: {storagePath}", false);
+        }
+
+        private bool TryBindExistingUi()
+        {
+            currentCardButton = FindComponentInChildrenByName<Button>(transform, "CurrentCardButton");
+            nextWordButton = FindComponentInChildrenByName<Button>(transform, "NextWordButton");
+            serbianInput = FindComponentInChildrenByName<InputField>(transform, "SerbianInput");
+            russianInput = FindComponentInChildrenByName<InputField>(transform, "RussianInput");
+            addWordButton = FindComponentInChildrenByName<Button>(transform, "AddWordButton");
+            statusText = FindComponentInChildrenByName<Text>(transform, "StatusText");
+            currentWordText = FindComponentInChildrenByName<Text>(transform, "CurrentWordText");
+            currentCardBackground = currentCardButton == null ? null : currentCardButton.GetComponent<Image>();
+
+            return currentCardButton != null
+                   && nextWordButton != null
+                   && serbianInput != null
+                   && russianInput != null
+                   && addWordButton != null
+                   && statusText != null
+                   && currentWordText != null
+                   && currentCardBackground != null;
+        }
+
+        private void BindUiEvents()
+        {
+            if (currentCardButton != null)
+            {
+                currentCardButton.onClick.RemoveListener(OnCurrentCardClicked);
+                currentCardButton.onClick.AddListener(OnCurrentCardClicked);
+            }
+
+            if (nextWordButton != null)
+            {
+                nextWordButton.onClick.RemoveListener(OnNextWordClicked);
+                nextWordButton.onClick.AddListener(OnNextWordClicked);
+            }
+
+            if (addWordButton != null)
+            {
+                addWordButton.onClick.RemoveListener(OnAddWordClicked);
+                addWordButton.onClick.AddListener(OnAddWordClicked);
+            }
+        }
+
+        private void BuildUi()
+        {
+            GameObject canvasObject = CreateUiObject("WordCardsCanvas", transform);
+            Canvas canvas = canvasObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
+            CanvasScaler canvasScaler = canvasObject.AddComponent<CanvasScaler>();
+            canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            canvasScaler.referenceResolution = new Vector2(1920f, 1080f);
+            canvasScaler.matchWidthOrHeight = 0.5f;
+
+            canvasObject.AddComponent<GraphicRaycaster>();
+            StretchRect(canvasObject.GetComponent<RectTransform>());
+
+            GameObject panelObject = CreateUiObject("WordCardsPanel", canvasObject.transform);
+            RectTransform panelRect = panelObject.GetComponent<RectTransform>();
+            panelRect.anchorMin = new Vector2(0.06f, 0.06f);
+            panelRect.anchorMax = new Vector2(0.94f, 0.94f);
+            panelRect.offsetMin = Vector2.zero;
+            panelRect.offsetMax = Vector2.zero;
+
+            Image panelBackground = panelObject.AddComponent<Image>();
+            panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.92f);
+
+            VerticalLayoutGroup panelLayout = panelObject.AddComponent<VerticalLayoutGroup>();
+            panelLayout.padding = new RectOffset(24, 24, 24, 24);
+            panelLayout.spacing = 14f;
+            panelLayout.childAlignment = TextAnchor.UpperCenter;
+            panelLayout.childControlWidth = true;
+            panelLayout.childControlHeight = true;
+            panelLayout.childForceExpandHeight = false;
+
+            Text titleText = CreateText("Title", panelObject.transform, title, 40, TextAnchor.MiddleCenter);
+            titleText.color = Color.white;
+            LayoutElement titleLayout = titleText.gameObject.AddComponent<LayoutElement>();
+            titleLayout.preferredHeight = 70f;
+
+            CreateCardArea(panelObject.transform);
+            CreateAddWordArea(panelObject.transform);
+        }
+
+        private void CreateCardArea(Transform parent)
+        {
+            GameObject cardArea = CreateUiObject("CardArea", parent);
+            LayoutElement cardAreaLayout = cardArea.AddComponent<LayoutElement>();
+            cardAreaLayout.flexibleHeight = 1f;
+            cardAreaLayout.minHeight = 280f;
+
+            Image areaBackground = cardArea.AddComponent<Image>();
+            areaBackground.color = new Color(0.09f, 0.15f, 0.24f, 0.8f);
+
+            VerticalLayoutGroup areaLayout = cardArea.AddComponent<VerticalLayoutGroup>();
+            areaLayout.padding = new RectOffset(16, 16, 16, 16);
+            areaLayout.spacing = 12f;
+            areaLayout.childAlignment = TextAnchor.MiddleCenter;
+            areaLayout.childControlWidth = true;
+            areaLayout.childControlHeight = true;
+            areaLayout.childForceExpandHeight = false;
+
+            currentCardButton = CreateButton(cardArea.transform, "CurrentCardButton", string.Empty, out _);
+            LayoutElement cardButtonLayout = currentCardButton.gameObject.AddComponent<LayoutElement>();
+            cardButtonLayout.preferredHeight = 220f;
+            cardButtonLayout.minHeight = 220f;
+            currentCardBackground = currentCardButton.GetComponent<Image>();
+            currentCardBackground.color = frontColor;
+
+            currentWordText = CreateText("CurrentWordText", currentCardButton.transform, "-", cardFontSize, TextAnchor.MiddleCenter);
+            currentWordText.color = Color.white;
+            StretchRect(currentWordText.rectTransform);
+
+            nextWordButton = CreateButton(cardArea.transform, "NextWordButton", "Next Word", out Text nextWordLabel);
+            nextWordLabel.fontSize = 22;
+            LayoutElement nextButtonLayout = nextWordButton.gameObject.AddComponent<LayoutElement>();
+            nextButtonLayout.preferredHeight = 64f;
+            nextButtonLayout.minHeight = 64f;
+        }
+
+        private void CreateAddWordArea(Transform parent)
+        {
+            GameObject addSection = CreateUiObject("AddWordSection", parent);
+            VerticalLayoutGroup sectionLayout = addSection.AddComponent<VerticalLayoutGroup>();
+            sectionLayout.spacing = 8f;
+            sectionLayout.childAlignment = TextAnchor.MiddleCenter;
+            sectionLayout.childControlWidth = true;
+            sectionLayout.childControlHeight = true;
+            sectionLayout.childForceExpandHeight = false;
+
+            Text sectionTitle = CreateText("AddTitle", addSection.transform, "Add New Word", 26, TextAnchor.MiddleCenter);
+            sectionTitle.color = new Color(0.9f, 0.95f, 1f, 1f);
+
+            GameObject inputRow = CreateUiObject("InputRow", addSection.transform);
+            HorizontalLayoutGroup inputRowLayout = inputRow.AddComponent<HorizontalLayoutGroup>();
+            inputRowLayout.spacing = 8f;
+            inputRowLayout.childControlWidth = true;
+            inputRowLayout.childControlHeight = true;
+            inputRowLayout.childForceExpandWidth = true;
+            inputRowLayout.childForceExpandHeight = false;
+
+            serbianInput = CreateInputField(inputRow.transform, "SerbianInput", "Serbian word");
+            russianInput = CreateInputField(inputRow.transform, "RussianInput", "Russian translation");
+
+            addWordButton = CreateButton(inputRow.transform, "AddWordButton", "Add Word", out Text buttonText);
+            buttonText.fontSize = 20;
+            LayoutElement addButtonLayout = addWordButton.gameObject.AddComponent<LayoutElement>();
+            addButtonLayout.preferredWidth = 180f;
+            addButtonLayout.minHeight = 54f;
+
+            statusText = CreateText("StatusText", addSection.transform, "Ready", 18, TextAnchor.MiddleCenter);
+            statusText.color = new Color(0.75f, 0.98f, 0.79f, 1f);
+            statusText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            statusText.verticalOverflow = VerticalWrapMode.Truncate;
+        }
+
+        private void OnCurrentCardClicked()
+        {
+            if (currentWord == null)
+            {
+                return;
+            }
+
+            isFrontSide = !isFrontSide;
+            ApplyCurrentWordState();
+        }
+
+        private void OnNextWordClicked()
+        {
+            ShowRandomWord(true);
+        }
+
+        private void ShowRandomWord(bool avoidCurrentWord)
+        {
+            IReadOnlyList<WordRecord> words = wordDeckService == null ? Array.Empty<WordRecord>() : wordDeckService.Words;
+            if (words.Count == 0)
+            {
+                currentWord = null;
+                currentCardButton.interactable = false;
+                nextWordButton.interactable = false;
+                currentWordText.text = "No words.\nAdd your first word below.";
+                currentCardBackground.color = frontColor;
+                return;
+            }
+
+            int nextIndex = UnityEngine.Random.Range(0, words.Count);
+            if (avoidCurrentWord && words.Count > 1 && currentWord != null)
+            {
+                int safeGuard = 0;
+                while (words[nextIndex].Id == currentWord.Id && safeGuard < 20)
+                {
+                    nextIndex = UnityEngine.Random.Range(0, words.Count);
+                    safeGuard++;
+                }
+            }
+
+            currentWord = words[nextIndex];
+            isFrontSide = true;
+            currentCardButton.interactable = true;
+            nextWordButton.interactable = words.Count > 1;
+            ApplyCurrentWordState();
+        }
+
+        private void ApplyCurrentWordState()
+        {
+            if (currentWord == null)
+            {
+                return;
+            }
+
+            currentWordText.text = isFrontSide ? currentWord.Serbian : currentWord.Russian;
+            currentCardBackground.color = isFrontSide ? frontColor : backColor;
+        }
+
+        private void OnAddWordClicked()
+        {
+            AddWordResult result = wordDeckService.AddUserWord(serbianInput.text, russianInput.text);
+            if (!result.Success)
+            {
+                SetStatus(result.Message, true);
+                return;
+            }
+
+            serbianInput.text = string.Empty;
+            russianInput.text = string.Empty;
+            currentWord = result.Word;
+            isFrontSide = true;
+            nextWordButton.interactable = wordDeckService.Words.Count > 1;
+            currentCardButton.interactable = true;
+            ApplyCurrentWordState();
+            SetStatus($"Added: {result.Word.Serbian} -> {result.Word.Russian}", false);
+        }
+
+        private void SetStatus(string message, bool isError)
+        {
+            if (statusText == null)
+            {
+                return;
+            }
+
+            statusText.text = message;
+            statusText.color = isError
+                ? new Color(1f, 0.62f, 0.62f, 1f)
+                : new Color(0.75f, 0.98f, 0.79f, 1f);
+        }
+
+        private InputField CreateInputField(Transform parent, string objectName, string placeholder)
+        {
+            GameObject inputObject = CreateUiObject(objectName, parent);
+            Image background = inputObject.AddComponent<Image>();
+            background.color = new Color(0.19f, 0.26f, 0.37f, 1f);
+
+            LayoutElement layout = inputObject.AddComponent<LayoutElement>();
+            layout.flexibleWidth = 1f;
+            layout.minHeight = 54f;
+
+            InputField inputField = inputObject.AddComponent<InputField>();
+            inputField.targetGraphic = background;
+            inputField.lineType = InputField.LineType.SingleLine;
+            inputField.contentType = InputField.ContentType.Standard;
+
+            GameObject textArea = CreateUiObject("Text Area", inputObject.transform);
+            RectTransform textAreaRect = textArea.GetComponent<RectTransform>();
+            textAreaRect.anchorMin = Vector2.zero;
+            textAreaRect.anchorMax = Vector2.one;
+            textAreaRect.offsetMin = new Vector2(12f, 8f);
+            textAreaRect.offsetMax = new Vector2(-12f, -8f);
+
+            Text placeholderText = CreateText("Placeholder", textArea.transform, placeholder, 18, TextAnchor.MiddleLeft);
+            placeholderText.color = new Color(0.8f, 0.84f, 0.9f, 0.7f);
+            StretchRect(placeholderText.rectTransform);
+
+            Text inputText = CreateText("Text", textArea.transform, string.Empty, 20, TextAnchor.MiddleLeft);
+            inputText.color = Color.white;
+            StretchRect(inputText.rectTransform);
+
+            inputField.placeholder = placeholderText;
+            inputField.textComponent = inputText;
+            return inputField;
+        }
+
+        private Button CreateButton(Transform parent, string objectName, string buttonLabel, out Text buttonText)
+        {
+            GameObject buttonObject = CreateUiObject(objectName, parent);
+            Image background = buttonObject.AddComponent<Image>();
+            background.color = new Color(0.27f, 0.5f, 0.27f, 1f);
+
+            Button button = buttonObject.AddComponent<Button>();
+            button.targetGraphic = background;
+
+            buttonText = CreateText("Label", buttonObject.transform, buttonLabel, 19, TextAnchor.MiddleCenter);
+            buttonText.color = Color.white;
+            StretchRect(buttonText.rectTransform);
+            return button;
+        }
+
+        private Text CreateText(string objectName, Transform parent, string content, int fontSize, TextAnchor alignment)
+        {
+            GameObject textObject = CreateUiObject(objectName, parent);
+            Text text = textObject.AddComponent<Text>();
+            text.font = defaultFont;
+            text.fontSize = fontSize;
+            text.alignment = alignment;
+            text.text = content;
+            text.color = Color.white;
+            text.supportRichText = false;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            return text;
+        }
+
+        private void ClearManagedUi()
+        {
+            Transform existingCanvas = transform.Find("WordCardsCanvas");
+            if (existingCanvas == null)
+            {
+                return;
+            }
+
+            if (Application.isPlaying)
+            {
+                Destroy(existingCanvas.gameObject);
+            }
+            else
+            {
+                DestroyImmediate(existingCanvas.gameObject);
+            }
+        }
+
+        private static void EnsureEventSystemExists()
+        {
+            if (UnityEngine.Object.FindFirstObjectByType<EventSystem>() != null)
+            {
+                return;
+            }
+
+            GameObject eventSystemObject = new GameObject("EventSystem", typeof(EventSystem));
+            Type inputSystemModuleType = Type.GetType("UnityEngine.InputSystem.UI.InputSystemUIInputModule, Unity.InputSystem");
+            if (inputSystemModuleType != null)
+            {
+                eventSystemObject.AddComponent(inputSystemModuleType);
+                return;
+            }
+
+            eventSystemObject.AddComponent<StandaloneInputModule>();
+        }
+
+        private static Font ResolveDefaultFont()
+        {
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font != null)
+            {
+                return font;
+            }
+
+            font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            if (font != null)
+            {
+                return font;
+            }
+
+            return Font.CreateDynamicFontFromOSFont("Arial", 16);
+        }
+
+        private static GameObject CreateUiObject(string name, Transform parent)
+        {
+            GameObject gameObject = new GameObject(name, typeof(RectTransform));
+            RectTransform rectTransform = gameObject.GetComponent<RectTransform>();
+            rectTransform.SetParent(parent, false);
+            return gameObject;
+        }
+
+        private static T FindComponentInChildrenByName<T>(Transform root, string objectName) where T : Component
+        {
+            if (root == null || string.IsNullOrWhiteSpace(objectName))
+            {
+                return null;
+            }
+
+            Transform target = FindChildRecursive(root, objectName);
+            if (target == null)
+            {
+                return null;
+            }
+
+            return target.GetComponent<T>();
+        }
+
+        private static Transform FindChildRecursive(Transform root, string objectName)
+        {
+            if (root.name == objectName)
+            {
+                return root;
+            }
+
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform child = root.GetChild(i);
+                Transform nested = FindChildRecursive(child, objectName);
+                if (nested != null)
+                {
+                    return nested;
+                }
+            }
+
+            return null;
+        }
+
+        private static void StretchRect(RectTransform rectTransform)
+        {
+            rectTransform.anchorMin = Vector2.zero;
+            rectTransform.anchorMax = Vector2.one;
+            rectTransform.offsetMin = Vector2.zero;
+            rectTransform.offsetMax = Vector2.zero;
+        }
+    }
+}

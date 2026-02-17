@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
     "com.unity.addressables": "2.7.6",
     "com.unity.addressables.android": "1.0.9",
     "com.unity.collab-proxy": "2.10.2",
