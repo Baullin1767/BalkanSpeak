@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+using TMPro;
+using BalkanSpeak.UI;
 namespace BalkanSpeak.Quiz
 {
     [Serializable]
@@ -142,12 +144,12 @@ namespace BalkanSpeak.Quiz
 
         private readonly List<QuizQuestionRecord> questions = new List<QuizQuestionRecord>();
         private Button[] optionButtons = new Button[4];
-        private Text[] optionLabels = new Text[4];
+        private TextMeshProUGUI[] optionLabels = new TextMeshProUGUI[4];
         private Image[] optionBackgrounds = new Image[4];
 
-        private Text titleText;
-        private Text questionText;
-        private Text statusText;
+        private TextMeshProUGUI titleText;
+        private TextMeshProUGUI questionText;
+        private TextMeshProUGUI statusText;
         private Button nextQuestionButton;
 
         private QuizQuestionRecord currentQuestion;
@@ -191,16 +193,16 @@ namespace BalkanSpeak.Quiz
 
         private bool TryBindExistingUi()
         {
-            titleText = FindComponentInChildrenByName<Text>(transform, "QuizTitleText");
-            questionText = FindComponentInChildrenByName<Text>(transform, "QuizQuestionText");
-            statusText = FindComponentInChildrenByName<Text>(transform, "QuizStatusText");
+            titleText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "QuizTitleText");
+            questionText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "QuizQuestionText");
+            statusText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "QuizStatusText");
             nextQuestionButton = FindComponentInChildrenByName<Button>(transform, "NextQuestionButton");
 
             for (int i = 0; i < 4; i++)
             {
                 int buttonNumber = i + 1;
                 optionButtons[i] = FindComponentInChildrenByName<Button>(transform, $"OptionButton{buttonNumber}");
-                optionLabels[i] = FindComponentInChildrenByName<Text>(transform, $"OptionLabel{buttonNumber}");
+                optionLabels[i] = FindComponentInChildrenByName<TextMeshProUGUI>(transform, $"OptionLabel{buttonNumber}");
                 optionBackgrounds[i] = optionButtons[i] == null ? null : optionButtons[i].GetComponent<Image>();
             }
 
@@ -380,16 +382,14 @@ namespace BalkanSpeak.Quiz
 
         private void BuildUi()
         {
-            Font font = ResolveDefaultFont();
+            TMP_FontAsset font = ResolveDefaultFont();
 
             GameObject canvasObject = CreateUiObject("QuizCanvas", transform);
             Canvas canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
             CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            MobileUiLayout.ConfigureCanvasScaler(scaler);
 
             canvasObject.AddComponent<GraphicRaycaster>();
             StretchRect(canvasObject.GetComponent<RectTransform>());
@@ -400,6 +400,7 @@ namespace BalkanSpeak.Quiz
             panelRect.anchorMax = new Vector2(0.84f, 0.90f);
             panelRect.offsetMin = Vector2.zero;
             panelRect.offsetMax = Vector2.zero;
+            MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 12f, 12f);
 
             Image panelBackground = panelObject.AddComponent<Image>();
             panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.94f);
@@ -436,18 +437,18 @@ namespace BalkanSpeak.Quiz
                 46f);
         }
 
-        private void CreateOptionButton(Transform parent, Font font, int optionNumber)
+        private void CreateOptionButton(Transform parent, TMP_FontAsset font, int optionNumber)
         {
             Button button = CreateButton(parent, $"OptionButton{optionNumber}", string.Empty, font, 24);
             LayoutElement buttonLayout = button.gameObject.AddComponent<LayoutElement>();
             buttonLayout.preferredHeight = 72f;
 
-            Text label = CreateTextObject($"OptionLabel{optionNumber}", button.transform, "-", font, 24, TextAnchor.MiddleCenter);
+            TextMeshProUGUI label = CreateTextObject($"OptionLabel{optionNumber}", button.transform, "-", font, 24, TextAnchor.MiddleCenter);
             label.color = Color.white;
             StretchRect(label.rectTransform);
         }
 
-        private Button CreateButton(Transform parent, string objectName, string label, Font font, int fontSize)
+        private Button CreateButton(Transform parent, string objectName, string label, TMP_FontAsset font, int fontSize)
         {
             GameObject buttonObject = CreateUiObject(objectName, parent);
             Image background = buttonObject.AddComponent<Image>();
@@ -456,7 +457,7 @@ namespace BalkanSpeak.Quiz
             Button button = buttonObject.AddComponent<Button>();
             button.targetGraphic = background;
 
-            Text labelText = CreateTextObject("Label", buttonObject.transform, label, font, fontSize, TextAnchor.MiddleCenter);
+            TextMeshProUGUI labelText = CreateTextObject("Label", buttonObject.transform, label, font, fontSize, TextAnchor.MiddleCenter);
             labelText.color = Color.white;
             StretchRect(labelText.rectTransform);
             return button;
@@ -466,35 +467,35 @@ namespace BalkanSpeak.Quiz
             string objectName,
             Transform parent,
             string content,
-            Font font,
+            TMP_FontAsset font,
             int fontSize,
             TextAnchor alignment,
             Color color,
             float preferredHeight)
         {
-            Text text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
+            TextMeshProUGUI text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
             text.color = color;
             LayoutElement layout = text.gameObject.AddComponent<LayoutElement>();
             layout.preferredHeight = preferredHeight;
         }
 
-        private static Text CreateTextObject(
+        private static TextMeshProUGUI CreateTextObject(
             string objectName,
             Transform parent,
             string content,
-            Font font,
+            TMP_FontAsset font,
             int fontSize,
             TextAnchor alignment)
         {
             GameObject textObject = CreateUiObject(objectName, parent);
-            Text text = textObject.AddComponent<Text>();
+            TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
             text.font = font;
             text.fontSize = fontSize;
-            text.alignment = alignment;
+            text.alignment = ConvertAlignment(alignment);
             text.text = content;
-            text.supportRichText = false;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.richText = false;
+            text.enableWordWrapping = true;
+            text.overflowMode = TextOverflowModes.Overflow;
             return text;
         }
 
@@ -531,23 +532,43 @@ namespace BalkanSpeak.Quiz
             rectTransform.offsetMin = Vector2.zero;
             rectTransform.offsetMax = Vector2.zero;
         }
-
-        private static Font ResolveDefaultFont()
+    private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)
+    {
+        switch (alignment)
         {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            return Font.CreateDynamicFontFromOSFont("Arial", 16);
+            case TextAnchor.UpperLeft:
+                return TextAlignmentOptions.TopLeft;
+            case TextAnchor.UpperCenter:
+                return TextAlignmentOptions.Top;
+            case TextAnchor.UpperRight:
+                return TextAlignmentOptions.TopRight;
+            case TextAnchor.MiddleLeft:
+                return TextAlignmentOptions.Left;
+            case TextAnchor.MiddleCenter:
+                return TextAlignmentOptions.Center;
+            case TextAnchor.MiddleRight:
+                return TextAlignmentOptions.Right;
+            case TextAnchor.LowerLeft:
+                return TextAlignmentOptions.BottomLeft;
+            case TextAnchor.LowerCenter:
+                return TextAlignmentOptions.Bottom;
+            case TextAnchor.LowerRight:
+                return TextAlignmentOptions.BottomRight;
+            default:
+                return TextAlignmentOptions.Center;
         }
+    }
+
+    private static TMP_FontAsset ResolveDefaultFont()
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
+        if (font != null)
+        {
+            return font;
+        }
+
+        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+    }
 
         private static void EnsureEventSystemExists()
         {

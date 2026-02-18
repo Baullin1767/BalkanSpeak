@@ -9,6 +9,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using TMPro;
+using BalkanSpeak.UI;
 using Object = UnityEngine.Object;
 
 public static class MainMenuUiBuilder
@@ -61,9 +63,7 @@ public static class MainMenuUiBuilder
         canvas.sortingOrder = 50;
 
         CanvasScaler canvasScaler = canvasObject.AddComponent<CanvasScaler>();
-        canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        canvasScaler.referenceResolution = new Vector2(1920f, 1080f);
-        canvasScaler.matchWidthOrHeight = 0.5f;
+        MobileUiLayout.ConfigureCanvasScaler(canvasScaler);
 
         canvasObject.AddComponent<GraphicRaycaster>();
         StretchRect(canvasObject.GetComponent<RectTransform>());
@@ -81,6 +81,7 @@ public static class MainMenuUiBuilder
         panelRect.anchorMax = new Vector2(0.66f, 0.82f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
+        MobileUiLayout.AttachSafeArea(panel, 16f, 16f, 16f, 16f);
 
         Image panelBackground = panel.AddComponent<Image>();
         panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.94f);
@@ -93,7 +94,7 @@ public static class MainMenuUiBuilder
         layout.childControlHeight = true;
         layout.childForceExpandHeight = false;
 
-        Text title = CreateText("MenuTitle", panel.transform, "Choose Mini Game", 38, TextAnchor.MiddleCenter);
+        TextMeshProUGUI title = CreateText("MenuTitle", panel.transform, "Choose Mini Game", 38, TextAnchor.MiddleCenter);
         title.color = Color.white;
         LayoutElement titleLayout = title.gameObject.AddComponent<LayoutElement>();
         titleLayout.preferredHeight = 72f;
@@ -112,11 +113,12 @@ public static class MainMenuUiBuilder
         panelRect.anchorMax = new Vector2(0.66f, 0.70f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
+        MobileUiLayout.AttachSafeArea(panel, 16f, 16f, 16f, 16f);
 
         Image panelBackground = panel.AddComponent<Image>();
         panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.94f);
 
-        Text text = CreateText("PlaceholderText", panel.transform, "Coming soon", 34, TextAnchor.MiddleCenter);
+        TextMeshProUGUI text = CreateText("PlaceholderText", panel.transform, "Coming soon", 34, TextAnchor.MiddleCenter);
         text.color = Color.white;
         StretchRect(text.rectTransform);
     }
@@ -128,20 +130,21 @@ public static class MainMenuUiBuilder
         buttonRect.anchorMin = new Vector2(0f, 1f);
         buttonRect.anchorMax = new Vector2(0f, 1f);
         buttonRect.pivot = new Vector2(0f, 1f);
-        buttonRect.anchoredPosition = new Vector2(24f, -24f);
+        Vector4 safeInsets = MobileUiLayout.GetSafeAreaInsets();
+        buttonRect.anchoredPosition = new Vector2(24f + safeInsets.x, -(24f + safeInsets.w));
         buttonRect.sizeDelta = new Vector2(240f, 64f);
     }
 
     private static Button CreateMenuButton(Transform parent, string objectName, string label)
     {
-        Button button = CreateButton(parent, objectName, label, out Text buttonText);
+        Button button = CreateButton(parent, objectName, label, out TextMeshProUGUI buttonText);
         buttonText.fontSize = 25;
         LayoutElement layout = button.gameObject.AddComponent<LayoutElement>();
         layout.preferredHeight = 74f;
         return button;
     }
 
-    private static Button CreateButton(Transform parent, string objectName, string buttonLabel, out Text buttonText)
+    private static Button CreateButton(Transform parent, string objectName, string buttonLabel, out TextMeshProUGUI buttonText)
     {
         GameObject buttonObject = CreateUiObject(objectName, parent);
         Image background = buttonObject.AddComponent<Image>();
@@ -156,36 +159,55 @@ public static class MainMenuUiBuilder
         return button;
     }
 
-    private static Text CreateText(string objectName, Transform parent, string content, int fontSize, TextAnchor alignment)
+    private static TextMeshProUGUI CreateText(string objectName, Transform parent, string content, int fontSize, TextAnchor alignment)
     {
         GameObject textObject = CreateUiObject(objectName, parent);
-        Text text = textObject.AddComponent<Text>();
+        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
         text.font = ResolveDefaultFont();
         text.fontSize = fontSize;
-        text.alignment = alignment;
+        text.alignment = ConvertAlignment(alignment);
         text.text = content;
         text.color = Color.white;
-        text.supportRichText = false;
-        text.horizontalOverflow = HorizontalWrapMode.Wrap;
-        text.verticalOverflow = VerticalWrapMode.Overflow;
+        text.richText = false;
+            text.overflowMode = TextOverflowModes.Overflow;
         return text;
     }
-
-    private static Font ResolveDefaultFont()
+    private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)
     {
-        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        switch (alignment)
+        {
+            case TextAnchor.UpperLeft:
+                return TextAlignmentOptions.TopLeft;
+            case TextAnchor.UpperCenter:
+                return TextAlignmentOptions.Top;
+            case TextAnchor.UpperRight:
+                return TextAlignmentOptions.TopRight;
+            case TextAnchor.MiddleLeft:
+                return TextAlignmentOptions.Left;
+            case TextAnchor.MiddleCenter:
+                return TextAlignmentOptions.Center;
+            case TextAnchor.MiddleRight:
+                return TextAlignmentOptions.Right;
+            case TextAnchor.LowerLeft:
+                return TextAlignmentOptions.BottomLeft;
+            case TextAnchor.LowerCenter:
+                return TextAlignmentOptions.Bottom;
+            case TextAnchor.LowerRight:
+                return TextAlignmentOptions.BottomRight;
+            default:
+                return TextAlignmentOptions.Center;
+        }
+    }
+
+    private static TMP_FontAsset ResolveDefaultFont()
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
         if (font != null)
         {
             return font;
         }
 
-        font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        if (font != null)
-        {
-            return font;
-        }
-
-        return Font.CreateDynamicFontFromOSFont("Arial", 16);
+        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
     }
 
     private static void EnsureEventSystemExists()

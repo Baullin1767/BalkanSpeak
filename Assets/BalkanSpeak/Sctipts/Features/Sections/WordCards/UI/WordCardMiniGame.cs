@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+using TMPro;
+using BalkanSpeak.UI;
 namespace BalkanSpeak.WordCards
 {
     public sealed class WordCardMiniGame : MonoBehaviour
@@ -18,14 +20,14 @@ namespace BalkanSpeak.WordCards
 
         private WordDeckService wordDeckService;
         private Button currentCardButton;
-        private Text currentWordText;
+        private TextMeshProUGUI currentWordText;
         private Image currentCardBackground;
         private Button nextWordButton;
-        private InputField serbianInput;
-        private InputField russianInput;
+        private TMP_InputField serbianInput;
+        private TMP_InputField russianInput;
         private Button addWordButton;
-        private Text statusText;
-        private Font defaultFont;
+        private TextMeshProUGUI statusText;
+        private TMP_FontAsset defaultFont;
         private WordRecord currentWord;
         private bool isFrontSide;
         private bool initialized;
@@ -67,11 +69,11 @@ namespace BalkanSpeak.WordCards
         {
             currentCardButton = FindComponentInChildrenByName<Button>(transform, "CurrentCardButton");
             nextWordButton = FindComponentInChildrenByName<Button>(transform, "NextWordButton");
-            serbianInput = FindComponentInChildrenByName<InputField>(transform, "SerbianInput");
-            russianInput = FindComponentInChildrenByName<InputField>(transform, "RussianInput");
+            serbianInput = FindComponentInChildrenByName<TMP_InputField>(transform, "SerbianInput");
+            russianInput = FindComponentInChildrenByName<TMP_InputField>(transform, "RussianInput");
             addWordButton = FindComponentInChildrenByName<Button>(transform, "AddWordButton");
-            statusText = FindComponentInChildrenByName<Text>(transform, "StatusText");
-            currentWordText = FindComponentInChildrenByName<Text>(transform, "CurrentWordText");
+            statusText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "StatusText");
+            currentWordText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "CurrentWordText");
             currentCardBackground = currentCardButton == null ? null : currentCardButton.GetComponent<Image>();
 
             return currentCardButton != null
@@ -112,9 +114,7 @@ namespace BalkanSpeak.WordCards
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
             CanvasScaler canvasScaler = canvasObject.AddComponent<CanvasScaler>();
-            canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            canvasScaler.referenceResolution = new Vector2(1920f, 1080f);
-            canvasScaler.matchWidthOrHeight = 0.5f;
+            MobileUiLayout.ConfigureCanvasScaler(canvasScaler);
 
             canvasObject.AddComponent<GraphicRaycaster>();
             StretchRect(canvasObject.GetComponent<RectTransform>());
@@ -125,6 +125,7 @@ namespace BalkanSpeak.WordCards
             panelRect.anchorMax = new Vector2(0.94f, 0.94f);
             panelRect.offsetMin = Vector2.zero;
             panelRect.offsetMax = Vector2.zero;
+            MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 12f, 12f);
 
             Image panelBackground = panelObject.AddComponent<Image>();
             panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.92f);
@@ -137,7 +138,7 @@ namespace BalkanSpeak.WordCards
             panelLayout.childControlHeight = true;
             panelLayout.childForceExpandHeight = false;
 
-            Text titleText = CreateText("Title", panelObject.transform, title, 40, TextAnchor.MiddleCenter);
+            TextMeshProUGUI titleText = CreateText("Title", panelObject.transform, title, 40, TextAnchor.MiddleCenter);
             titleText.color = Color.white;
             LayoutElement titleLayout = titleText.gameObject.AddComponent<LayoutElement>();
             titleLayout.preferredHeight = 70f;
@@ -175,7 +176,7 @@ namespace BalkanSpeak.WordCards
             currentWordText.color = Color.white;
             StretchRect(currentWordText.rectTransform);
 
-            nextWordButton = CreateButton(cardArea.transform, "NextWordButton", "Next Word", out Text nextWordLabel);
+            nextWordButton = CreateButton(cardArea.transform, "NextWordButton", "Next Word", out TextMeshProUGUI nextWordLabel);
             nextWordLabel.fontSize = 22;
             LayoutElement nextButtonLayout = nextWordButton.gameObject.AddComponent<LayoutElement>();
             nextButtonLayout.preferredHeight = 64f;
@@ -192,7 +193,7 @@ namespace BalkanSpeak.WordCards
             sectionLayout.childControlHeight = true;
             sectionLayout.childForceExpandHeight = false;
 
-            Text sectionTitle = CreateText("AddTitle", addSection.transform, "Add New Word", 26, TextAnchor.MiddleCenter);
+            TextMeshProUGUI sectionTitle = CreateText("AddTitle", addSection.transform, "Add New Word", 26, TextAnchor.MiddleCenter);
             sectionTitle.color = new Color(0.9f, 0.95f, 1f, 1f);
 
             GameObject inputRow = CreateUiObject("InputRow", addSection.transform);
@@ -206,7 +207,7 @@ namespace BalkanSpeak.WordCards
             serbianInput = CreateInputField(inputRow.transform, "SerbianInput", "Serbian word");
             russianInput = CreateInputField(inputRow.transform, "RussianInput", "Russian translation");
 
-            addWordButton = CreateButton(inputRow.transform, "AddWordButton", "Add Word", out Text buttonText);
+            addWordButton = CreateButton(inputRow.transform, "AddWordButton", "Add Word", out TextMeshProUGUI buttonText);
             buttonText.fontSize = 20;
             LayoutElement addButtonLayout = addWordButton.gameObject.AddComponent<LayoutElement>();
             addButtonLayout.preferredWidth = 180f;
@@ -214,8 +215,8 @@ namespace BalkanSpeak.WordCards
 
             statusText = CreateText("StatusText", addSection.transform, "Ready", 18, TextAnchor.MiddleCenter);
             statusText.color = new Color(0.75f, 0.98f, 0.79f, 1f);
-            statusText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            statusText.verticalOverflow = VerticalWrapMode.Truncate;
+            statusText.enableWordWrapping = true;
+            statusText.overflowMode = TextOverflowModes.Truncate;
         }
 
         private void OnCurrentCardClicked()
@@ -308,7 +309,7 @@ namespace BalkanSpeak.WordCards
                 : new Color(0.75f, 0.98f, 0.79f, 1f);
         }
 
-        private InputField CreateInputField(Transform parent, string objectName, string placeholder)
+        private TMP_InputField CreateInputField(Transform parent, string objectName, string placeholder)
         {
             GameObject inputObject = CreateUiObject(objectName, parent);
             Image background = inputObject.AddComponent<Image>();
@@ -318,10 +319,10 @@ namespace BalkanSpeak.WordCards
             layout.flexibleWidth = 1f;
             layout.minHeight = 54f;
 
-            InputField inputField = inputObject.AddComponent<InputField>();
+            TMP_InputField inputField = inputObject.AddComponent<TMP_InputField>();
             inputField.targetGraphic = background;
-            inputField.lineType = InputField.LineType.SingleLine;
-            inputField.contentType = InputField.ContentType.Standard;
+            inputField.lineType = TMP_InputField.LineType.SingleLine;
+            inputField.contentType = TMP_InputField.ContentType.Standard;
 
             GameObject textArea = CreateUiObject("Text Area", inputObject.transform);
             RectTransform textAreaRect = textArea.GetComponent<RectTransform>();
@@ -330,11 +331,11 @@ namespace BalkanSpeak.WordCards
             textAreaRect.offsetMin = new Vector2(12f, 8f);
             textAreaRect.offsetMax = new Vector2(-12f, -8f);
 
-            Text placeholderText = CreateText("Placeholder", textArea.transform, placeholder, 18, TextAnchor.MiddleLeft);
+            TextMeshProUGUI placeholderText = CreateText("Placeholder", textArea.transform, placeholder, 18, TextAnchor.MiddleLeft);
             placeholderText.color = new Color(0.8f, 0.84f, 0.9f, 0.7f);
             StretchRect(placeholderText.rectTransform);
 
-            Text inputText = CreateText("Text", textArea.transform, string.Empty, 20, TextAnchor.MiddleLeft);
+            TextMeshProUGUI inputText = CreateText("Text", textArea.transform, string.Empty, 20, TextAnchor.MiddleLeft);
             inputText.color = Color.white;
             StretchRect(inputText.rectTransform);
 
@@ -343,7 +344,7 @@ namespace BalkanSpeak.WordCards
             return inputField;
         }
 
-        private Button CreateButton(Transform parent, string objectName, string buttonLabel, out Text buttonText)
+        private Button CreateButton(Transform parent, string objectName, string buttonLabel, out TextMeshProUGUI buttonText)
         {
             GameObject buttonObject = CreateUiObject(objectName, parent);
             Image background = buttonObject.AddComponent<Image>();
@@ -358,18 +359,18 @@ namespace BalkanSpeak.WordCards
             return button;
         }
 
-        private Text CreateText(string objectName, Transform parent, string content, int fontSize, TextAnchor alignment)
+        private TextMeshProUGUI CreateText(string objectName, Transform parent, string content, int fontSize, TextAnchor alignment)
         {
             GameObject textObject = CreateUiObject(objectName, parent);
-            Text text = textObject.AddComponent<Text>();
+            TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
             text.font = defaultFont;
             text.fontSize = fontSize;
-            text.alignment = alignment;
+            text.alignment = ConvertAlignment(alignment);
             text.text = content;
             text.color = Color.white;
-            text.supportRichText = false;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.richText = false;
+            text.enableWordWrapping = true;
+            text.overflowMode = TextOverflowModes.Overflow;
             return text;
         }
 
@@ -408,23 +409,43 @@ namespace BalkanSpeak.WordCards
 
             eventSystemObject.AddComponent<StandaloneInputModule>();
         }
-
-        private static Font ResolveDefaultFont()
+    private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)
+    {
+        switch (alignment)
         {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            return Font.CreateDynamicFontFromOSFont("Arial", 16);
+            case TextAnchor.UpperLeft:
+                return TextAlignmentOptions.TopLeft;
+            case TextAnchor.UpperCenter:
+                return TextAlignmentOptions.Top;
+            case TextAnchor.UpperRight:
+                return TextAlignmentOptions.TopRight;
+            case TextAnchor.MiddleLeft:
+                return TextAlignmentOptions.Left;
+            case TextAnchor.MiddleCenter:
+                return TextAlignmentOptions.Center;
+            case TextAnchor.MiddleRight:
+                return TextAlignmentOptions.Right;
+            case TextAnchor.LowerLeft:
+                return TextAlignmentOptions.BottomLeft;
+            case TextAnchor.LowerCenter:
+                return TextAlignmentOptions.Bottom;
+            case TextAnchor.LowerRight:
+                return TextAlignmentOptions.BottomRight;
+            default:
+                return TextAlignmentOptions.Center;
         }
+    }
+
+    private static TMP_FontAsset ResolveDefaultFont()
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
+        if (font != null)
+        {
+            return font;
+        }
+
+        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+    }
 
         private static GameObject CreateUiObject(string name, Transform parent)
         {

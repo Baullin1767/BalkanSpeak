@@ -5,6 +5,7 @@ using BalkanSpeak.WordCards;
 using UnityEngine;
 using UnityEngine.UI;
 
+using TMPro;
 public sealed class MainSceneWindowsManager : MonoBehaviour
 {
     [SerializeField] private string mainMenuPanelName = "MainMenuPanel";
@@ -19,7 +20,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
 
     private GameObject mainMenuPanel;
     private GameObject placeholderPanel;
-    private Text placeholderText;
+    private TextMeshProUGUI placeholderText;
     private Button backToMenuButton;
     private Button openWordCardsButton;
     private Button openQuizButton;
@@ -62,7 +63,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     {
         mainMenuPanel = FindObjectByName(mainMenuPanelName);
         placeholderPanel = FindObjectByName(placeholderPanelName);
-        placeholderText = FindComponentByName<Text>(placeholderTextName);
+        placeholderText = FindComponentByName<TextMeshProUGUI>(placeholderTextName);
         backToMenuButton = FindComponentByName<Button>(backToMenuButtonName);
 
         openWordCardsButton = FindComponentByName<Button>(openWordCardsButtonName);

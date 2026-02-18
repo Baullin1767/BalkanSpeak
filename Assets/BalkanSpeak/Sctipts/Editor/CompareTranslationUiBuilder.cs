@@ -6,6 +6,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using TMPro;
+using BalkanSpeak.UI;
 using Object = UnityEngine.Object;
 
 public static class CompareTranslationUiBuilder
@@ -48,16 +50,14 @@ public static class CompareTranslationUiBuilder
 
     private static void BuildUi(Transform parent)
     {
-        Font font = ResolveDefaultFont();
+        TMP_FontAsset font = ResolveDefaultFont();
 
         GameObject canvasObject = CreateUiObject("CompareTranslationCanvas", parent);
         Canvas canvas = canvasObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
         CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
+        MobileUiLayout.ConfigureCanvasScaler(scaler);
 
         canvasObject.AddComponent<GraphicRaycaster>();
         StretchRect(canvasObject.GetComponent<RectTransform>());
@@ -68,6 +68,7 @@ public static class CompareTranslationUiBuilder
         panelRect.anchorMax = new Vector2(0.88f, 0.90f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
+        MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 12f, 12f);
 
         Image panelBackground = panelObject.AddComponent<Image>();
         panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.94f);
@@ -153,7 +154,7 @@ public static class CompareTranslationUiBuilder
             46f);
     }
 
-    private static Button CreateChoiceButton(Transform parent, string objectName, string labelName, string labelText, Font font)
+    private static Button CreateChoiceButton(Transform parent, string objectName, string labelName, string labelText, TMP_FontAsset font)
     {
         GameObject buttonObject = CreateUiObject(objectName, parent);
         Image background = buttonObject.AddComponent<Image>();
@@ -165,7 +166,7 @@ public static class CompareTranslationUiBuilder
         LayoutElement layout = button.gameObject.AddComponent<LayoutElement>();
         layout.preferredHeight = 84f;
 
-        Text label = CreateTextObject(labelName, buttonObject.transform, labelText, font, 24, TextAnchor.MiddleCenter);
+        TextMeshProUGUI label = CreateTextObject(labelName, buttonObject.transform, labelText, font, 24, TextAnchor.MiddleCenter);
         label.color = Color.white;
         StretchRect(label.rectTransform);
         return button;
@@ -175,53 +176,72 @@ public static class CompareTranslationUiBuilder
         string objectName,
         Transform parent,
         string content,
-        Font font,
+        TMP_FontAsset font,
         int fontSize,
         TextAnchor alignment,
         Color color,
         float preferredHeight)
     {
-        Text text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
+        TextMeshProUGUI text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
         text.color = color;
         LayoutElement layout = text.gameObject.AddComponent<LayoutElement>();
         layout.preferredHeight = preferredHeight;
     }
 
-    private static Text CreateTextObject(
+    private static TextMeshProUGUI CreateTextObject(
         string objectName,
         Transform parent,
         string content,
-        Font font,
+        TMP_FontAsset font,
         int fontSize,
         TextAnchor alignment)
     {
         GameObject textObject = CreateUiObject(objectName, parent);
-        Text text = textObject.AddComponent<Text>();
+        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
         text.font = font;
         text.fontSize = fontSize;
-        text.alignment = alignment;
+        text.alignment = ConvertAlignment(alignment);
         text.text = content;
-        text.supportRichText = false;
-        text.horizontalOverflow = HorizontalWrapMode.Wrap;
-        text.verticalOverflow = VerticalWrapMode.Overflow;
+        text.richText = false;
+            text.overflowMode = TextOverflowModes.Overflow;
         return text;
     }
-
-    private static Font ResolveDefaultFont()
+    private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)
     {
-        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        switch (alignment)
+        {
+            case TextAnchor.UpperLeft:
+                return TextAlignmentOptions.TopLeft;
+            case TextAnchor.UpperCenter:
+                return TextAlignmentOptions.Top;
+            case TextAnchor.UpperRight:
+                return TextAlignmentOptions.TopRight;
+            case TextAnchor.MiddleLeft:
+                return TextAlignmentOptions.Left;
+            case TextAnchor.MiddleCenter:
+                return TextAlignmentOptions.Center;
+            case TextAnchor.MiddleRight:
+                return TextAlignmentOptions.Right;
+            case TextAnchor.LowerLeft:
+                return TextAlignmentOptions.BottomLeft;
+            case TextAnchor.LowerCenter:
+                return TextAlignmentOptions.Bottom;
+            case TextAnchor.LowerRight:
+                return TextAlignmentOptions.BottomRight;
+            default:
+                return TextAlignmentOptions.Center;
+        }
+    }
+
+    private static TMP_FontAsset ResolveDefaultFont()
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
         if (font != null)
         {
             return font;
         }
 
-        font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        if (font != null)
-        {
-            return font;
-        }
-
-        return Font.CreateDynamicFontFromOSFont("Arial", 16);
+        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
     }
 
     private static void EnsureEventSystemExists()

@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+using TMPro;
+using BalkanSpeak.UI;
 namespace BalkanSpeak.CompareTranslation
 {
     [Serializable]
@@ -98,14 +100,14 @@ namespace BalkanSpeak.CompareTranslation
         private readonly List<CompareTranslationPairRecord> currentRoundPairs = new List<CompareTranslationPairRecord>();
 
         private readonly Button[] leftButtons = new Button[RowsPerRound];
-        private readonly Text[] leftLabels = new Text[RowsPerRound];
+        private readonly TextMeshProUGUI[] leftLabels = new TextMeshProUGUI[RowsPerRound];
         private readonly Image[] leftBackgrounds = new Image[RowsPerRound];
         private readonly Button[] rightButtons = new Button[RowsPerRound];
-        private readonly Text[] rightLabels = new Text[RowsPerRound];
+        private readonly TextMeshProUGUI[] rightLabels = new TextMeshProUGUI[RowsPerRound];
         private readonly Image[] rightBackgrounds = new Image[RowsPerRound];
 
-        private Text titleText;
-        private Text statusText;
+        private TextMeshProUGUI titleText;
+        private TextMeshProUGUI statusText;
         private Button nextRoundButton;
 
         private int[] rightToPairIndex = Array.Empty<int>();
@@ -156,19 +158,19 @@ namespace BalkanSpeak.CompareTranslation
 
         private bool TryBindExistingUi()
         {
-            titleText = FindComponentInChildrenByName<Text>(transform, "CompareTranslationTitleText");
-            statusText = FindComponentInChildrenByName<Text>(transform, "CompareTranslationStatusText");
+            titleText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "CompareTranslationTitleText");
+            statusText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "CompareTranslationStatusText");
             nextRoundButton = FindComponentInChildrenByName<Button>(transform, "NextCompareRoundButton");
 
             for (int i = 0; i < RowsPerRound; i++)
             {
                 int buttonNumber = i + 1;
                 leftButtons[i] = FindComponentInChildrenByName<Button>(transform, $"LeftButton{buttonNumber}");
-                leftLabels[i] = FindComponentInChildrenByName<Text>(transform, $"LeftLabel{buttonNumber}");
+                leftLabels[i] = FindComponentInChildrenByName<TextMeshProUGUI>(transform, $"LeftLabel{buttonNumber}");
                 leftBackgrounds[i] = leftButtons[i] == null ? null : leftButtons[i].GetComponent<Image>();
 
                 rightButtons[i] = FindComponentInChildrenByName<Button>(transform, $"RightButton{buttonNumber}");
-                rightLabels[i] = FindComponentInChildrenByName<Text>(transform, $"RightLabel{buttonNumber}");
+                rightLabels[i] = FindComponentInChildrenByName<TextMeshProUGUI>(transform, $"RightLabel{buttonNumber}");
                 rightBackgrounds[i] = rightButtons[i] == null ? null : rightButtons[i].GetComponent<Image>();
             }
 
@@ -530,16 +532,14 @@ namespace BalkanSpeak.CompareTranslation
 
         private void BuildUi()
         {
-            Font font = ResolveDefaultFont();
+            TMP_FontAsset font = ResolveDefaultFont();
 
             GameObject canvasObject = CreateUiObject("CompareTranslationCanvas", transform);
             Canvas canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
             CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            MobileUiLayout.ConfigureCanvasScaler(scaler);
 
             canvasObject.AddComponent<GraphicRaycaster>();
             StretchRect(canvasObject.GetComponent<RectTransform>());
@@ -550,6 +550,7 @@ namespace BalkanSpeak.CompareTranslation
             panelRect.anchorMax = new Vector2(0.88f, 0.90f);
             panelRect.offsetMin = Vector2.zero;
             panelRect.offsetMax = Vector2.zero;
+            MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 12f, 12f);
 
             Image panelBackground = panelObject.AddComponent<Image>();
             panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.94f);
@@ -627,7 +628,7 @@ namespace BalkanSpeak.CompareTranslation
                 46f);
         }
 
-        private Button CreateChoiceButton(Transform parent, string objectName, string labelName, string labelText, Font font)
+        private Button CreateChoiceButton(Transform parent, string objectName, string labelName, string labelText, TMP_FontAsset font)
         {
             GameObject buttonObject = CreateUiObject(objectName, parent);
             Image background = buttonObject.AddComponent<Image>();
@@ -639,7 +640,7 @@ namespace BalkanSpeak.CompareTranslation
             LayoutElement layout = button.gameObject.AddComponent<LayoutElement>();
             layout.preferredHeight = 84f;
 
-            Text label = CreateTextObject(labelName, buttonObject.transform, labelText, font, 24, TextAnchor.MiddleCenter);
+            TextMeshProUGUI label = CreateTextObject(labelName, buttonObject.transform, labelText, font, 24, TextAnchor.MiddleCenter);
             label.color = Color.white;
             StretchRect(label.rectTransform);
             return button;
@@ -649,35 +650,35 @@ namespace BalkanSpeak.CompareTranslation
             string objectName,
             Transform parent,
             string content,
-            Font font,
+            TMP_FontAsset font,
             int fontSize,
             TextAnchor alignment,
             Color color,
             float preferredHeight)
         {
-            Text text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
+            TextMeshProUGUI text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
             text.color = color;
             LayoutElement layout = text.gameObject.AddComponent<LayoutElement>();
             layout.preferredHeight = preferredHeight;
         }
 
-        private static Text CreateTextObject(
+        private static TextMeshProUGUI CreateTextObject(
             string objectName,
             Transform parent,
             string content,
-            Font font,
+            TMP_FontAsset font,
             int fontSize,
             TextAnchor alignment)
         {
             GameObject textObject = CreateUiObject(objectName, parent);
-            Text text = textObject.AddComponent<Text>();
+            TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
             text.font = font;
             text.fontSize = fontSize;
-            text.alignment = alignment;
+            text.alignment = ConvertAlignment(alignment);
             text.text = content;
-            text.supportRichText = false;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.richText = false;
+            text.enableWordWrapping = true;
+            text.overflowMode = TextOverflowModes.Overflow;
             return text;
         }
 
@@ -716,23 +717,43 @@ namespace BalkanSpeak.CompareTranslation
 
             eventSystemObject.AddComponent<StandaloneInputModule>();
         }
-
-        private static Font ResolveDefaultFont()
+    private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)
+    {
+        switch (alignment)
         {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            return Font.CreateDynamicFontFromOSFont("Arial", 16);
+            case TextAnchor.UpperLeft:
+                return TextAlignmentOptions.TopLeft;
+            case TextAnchor.UpperCenter:
+                return TextAlignmentOptions.Top;
+            case TextAnchor.UpperRight:
+                return TextAlignmentOptions.TopRight;
+            case TextAnchor.MiddleLeft:
+                return TextAlignmentOptions.Left;
+            case TextAnchor.MiddleCenter:
+                return TextAlignmentOptions.Center;
+            case TextAnchor.MiddleRight:
+                return TextAlignmentOptions.Right;
+            case TextAnchor.LowerLeft:
+                return TextAlignmentOptions.BottomLeft;
+            case TextAnchor.LowerCenter:
+                return TextAlignmentOptions.Bottom;
+            case TextAnchor.LowerRight:
+                return TextAlignmentOptions.BottomRight;
+            default:
+                return TextAlignmentOptions.Center;
         }
+    }
+
+    private static TMP_FontAsset ResolveDefaultFont()
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
+        if (font != null)
+        {
+            return font;
+        }
+
+        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+    }
 
         private static GameObject CreateUiObject(string name, Transform parent)
         {

@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+using TMPro;
+using BalkanSpeak.UI;
 namespace BalkanSpeak.MakeSentence
 {
     [Serializable]
@@ -113,14 +115,14 @@ namespace BalkanSpeak.MakeSentence
         private readonly List<TokenWidget> tokenWidgets = new List<TokenWidget>();
         private readonly List<int> selectedTokenIndices = new List<int>();
 
-        private Text titleText;
-        private Text promptText;
-        private Text sentenceLineText;
+        private TextMeshProUGUI titleText;
+        private TextMeshProUGUI promptText;
+        private TextMeshProUGUI sentenceLineText;
         private RectTransform wordBankContent;
         private Button undoButton;
         private Button clearButton;
         private Button nextSentenceButton;
-        private Text statusText;
+        private TextMeshProUGUI statusText;
 
         private MakeSentencePuzzleRecord currentPuzzle;
         private int[] shuffledTokenOrder = Array.Empty<int>();
@@ -163,14 +165,14 @@ namespace BalkanSpeak.MakeSentence
 
         private bool TryBindExistingUi()
         {
-            titleText = FindComponentInChildrenByName<Text>(transform, "MakeSentenceTitleText");
-            promptText = FindComponentInChildrenByName<Text>(transform, "PromptText");
-            sentenceLineText = FindComponentInChildrenByName<Text>(transform, "SentenceLineText");
+            titleText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "MakeSentenceTitleText");
+            promptText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "PromptText");
+            sentenceLineText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "SentenceLineText");
             wordBankContent = FindComponentInChildrenByName<RectTransform>(transform, "WordBankContent");
             undoButton = FindComponentInChildrenByName<Button>(transform, "UndoButton");
             clearButton = FindComponentInChildrenByName<Button>(transform, "ClearButton");
             nextSentenceButton = FindComponentInChildrenByName<Button>(transform, "NextSentenceButton");
-            statusText = FindComponentInChildrenByName<Text>(transform, "MakeSentenceStatusText");
+            statusText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "MakeSentenceStatusText");
 
             if (titleText != null)
             {
@@ -262,7 +264,7 @@ namespace BalkanSpeak.MakeSentence
                 int tokenIndex = shuffledTokenOrder[i];
                 string tokenValue = currentPuzzle.Words[tokenIndex];
 
-                Button tokenButton = CreateTokenButton(wordBankContent, tokenValue, out Text tokenLabel, out Image tokenBackground);
+                Button tokenButton = CreateTokenButton(wordBankContent, tokenValue, out TextMeshProUGUI tokenLabel, out Image tokenBackground);
                 int capturedTokenIndex = tokenIndex;
                 tokenButton.onClick.AddListener(() => OnTokenClicked(capturedTokenIndex));
 
@@ -445,16 +447,14 @@ namespace BalkanSpeak.MakeSentence
 
         private void BuildUi()
         {
-            Font font = ResolveDefaultFont();
+            TMP_FontAsset font = ResolveDefaultFont();
 
             GameObject canvasObject = CreateUiObject("MakeSentenceCanvas", transform);
             Canvas canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
             CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            MobileUiLayout.ConfigureCanvasScaler(scaler);
 
             canvasObject.AddComponent<GraphicRaycaster>();
             StretchRect(canvasObject.GetComponent<RectTransform>());
@@ -465,6 +465,7 @@ namespace BalkanSpeak.MakeSentence
             panelRect.anchorMax = new Vector2(0.88f, 0.90f);
             panelRect.offsetMin = Vector2.zero;
             panelRect.offsetMax = Vector2.zero;
+            MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 12f, 12f);
 
             Image panelBackground = panelObject.AddComponent<Image>();
             panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.94f);
@@ -521,7 +522,7 @@ namespace BalkanSpeak.MakeSentence
             gridLayout.startAxis = GridLayoutGroup.Axis.Horizontal;
             gridLayout.childAlignment = TextAnchor.UpperLeft;
             gridLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            gridLayout.constraintCount = 3;
+            gridLayout.constraintCount = Screen.height >= Screen.width ? 2 : 3;
 
             statusText = CreateText(
                 "MakeSentenceStatusText",
@@ -534,9 +535,9 @@ namespace BalkanSpeak.MakeSentence
                 46f);
         }
 
-        private Button CreateActionButton(Transform parent, string objectName, string label, Font font)
+        private Button CreateActionButton(Transform parent, string objectName, string label, TMP_FontAsset font)
         {
-            Button button = CreateTokenButton(parent, label, out Text labelText, out _);
+            Button button = CreateTokenButton(parent, label, out TextMeshProUGUI labelText, out _);
             button.gameObject.name = objectName;
             labelText.font = font;
             labelText.fontSize = 22;
@@ -546,9 +547,9 @@ namespace BalkanSpeak.MakeSentence
             return button;
         }
 
-        private Button CreateTokenButton(Transform parent, string label, out Text labelText, out Image background)
+        private Button CreateTokenButton(Transform parent, string label, out TextMeshProUGUI labelText, out Image background)
         {
-            Font font = ResolveDefaultFont();
+            TMP_FontAsset font = ResolveDefaultFont();
             GameObject buttonObject = CreateUiObject("TokenButton", parent);
             background = buttonObject.AddComponent<Image>();
             background.color = tokenDefaultColor;
@@ -562,40 +563,40 @@ namespace BalkanSpeak.MakeSentence
             return button;
         }
 
-        private Text CreateText(
+        private TextMeshProUGUI CreateText(
             string objectName,
             Transform parent,
             string content,
-            Font font,
+            TMP_FontAsset font,
             int fontSize,
             TextAnchor alignment,
             Color color,
             float preferredHeight)
         {
-            Text text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
+            TextMeshProUGUI text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
             text.color = color;
             LayoutElement layout = text.gameObject.AddComponent<LayoutElement>();
             layout.preferredHeight = preferredHeight;
             return text;
         }
 
-        private static Text CreateTextObject(
+        private static TextMeshProUGUI CreateTextObject(
             string objectName,
             Transform parent,
             string content,
-            Font font,
+            TMP_FontAsset font,
             int fontSize,
             TextAnchor alignment)
         {
             GameObject textObject = CreateUiObject(objectName, parent);
-            Text text = textObject.AddComponent<Text>();
+            TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
             text.font = font;
             text.fontSize = fontSize;
-            text.alignment = alignment;
+            text.alignment = ConvertAlignment(alignment);
             text.text = content;
-            text.supportRichText = false;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.richText = false;
+            text.enableWordWrapping = true;
+            text.overflowMode = TextOverflowModes.Overflow;
             return text;
         }
 
@@ -616,23 +617,43 @@ namespace BalkanSpeak.MakeSentence
                 DestroyImmediate(existingCanvas.gameObject);
             }
         }
-
-        private static Font ResolveDefaultFont()
+    private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)
+    {
+        switch (alignment)
         {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            if (font != null)
-            {
-                return font;
-            }
-
-            return Font.CreateDynamicFontFromOSFont("Arial", 16);
+            case TextAnchor.UpperLeft:
+                return TextAlignmentOptions.TopLeft;
+            case TextAnchor.UpperCenter:
+                return TextAlignmentOptions.Top;
+            case TextAnchor.UpperRight:
+                return TextAlignmentOptions.TopRight;
+            case TextAnchor.MiddleLeft:
+                return TextAlignmentOptions.Left;
+            case TextAnchor.MiddleCenter:
+                return TextAlignmentOptions.Center;
+            case TextAnchor.MiddleRight:
+                return TextAlignmentOptions.Right;
+            case TextAnchor.LowerLeft:
+                return TextAlignmentOptions.BottomLeft;
+            case TextAnchor.LowerCenter:
+                return TextAlignmentOptions.Bottom;
+            case TextAnchor.LowerRight:
+                return TextAlignmentOptions.BottomRight;
+            default:
+                return TextAlignmentOptions.Center;
         }
+    }
+
+    private static TMP_FontAsset ResolveDefaultFont()
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
+        if (font != null)
+        {
+            return font;
+        }
+
+        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+    }
 
         private static void EnsureEventSystemExists()
         {
@@ -701,7 +722,7 @@ namespace BalkanSpeak.MakeSentence
 
         private sealed class TokenWidget
         {
-            public TokenWidget(int tokenIndex, Button button, Text label, Image background)
+            public TokenWidget(int tokenIndex, Button button, TextMeshProUGUI label, Image background)
             {
                 TokenIndex = tokenIndex;
                 Button = button;
@@ -711,7 +732,7 @@ namespace BalkanSpeak.MakeSentence
 
             public int TokenIndex { get; }
             public Button Button { get; }
-            public Text Label { get; }
+            public TextMeshProUGUI Label { get; }
             public Image Background { get; }
         }
     }

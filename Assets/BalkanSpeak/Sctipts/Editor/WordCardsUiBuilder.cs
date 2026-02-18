@@ -6,6 +6,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using TMPro;
+using BalkanSpeak.UI;
 using Object = UnityEngine.Object;
 
 public static class WordCardsUiBuilder
@@ -53,9 +55,7 @@ public static class WordCardsUiBuilder
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
         CanvasScaler canvasScaler = canvasObject.AddComponent<CanvasScaler>();
-        canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        canvasScaler.referenceResolution = new Vector2(1920f, 1080f);
-        canvasScaler.matchWidthOrHeight = 0.5f;
+        MobileUiLayout.ConfigureCanvasScaler(canvasScaler);
 
         canvasObject.AddComponent<GraphicRaycaster>();
         StretchRect(canvasObject.GetComponent<RectTransform>());
@@ -66,6 +66,7 @@ public static class WordCardsUiBuilder
         panelRect.anchorMax = new Vector2(0.94f, 0.94f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
+        MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 12f, 12f);
 
         Image panelBackground = panelObject.AddComponent<Image>();
         panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.92f);
@@ -78,7 +79,7 @@ public static class WordCardsUiBuilder
         panelLayout.childControlHeight = true;
         panelLayout.childForceExpandHeight = false;
 
-        Text titleText = CreateText("Title", panelObject.transform, "Word Cards", 40, TextAnchor.MiddleCenter);
+        TextMeshProUGUI titleText = CreateText("Title", panelObject.transform, "Word Cards", 40, TextAnchor.MiddleCenter);
         titleText.color = Color.white;
         LayoutElement titleLayout = titleText.gameObject.AddComponent<LayoutElement>();
         titleLayout.preferredHeight = 70f;
@@ -111,11 +112,11 @@ public static class WordCardsUiBuilder
         cardButtonLayout.minHeight = 220f;
         currentCardButton.GetComponent<Image>().color = new Color(0.12f, 0.26f, 0.45f, 1f);
 
-        Text cardText = CreateText("CurrentWordText", currentCardButton.transform, "-", 42, TextAnchor.MiddleCenter);
+        TextMeshProUGUI cardText = CreateText("CurrentWordText", currentCardButton.transform, "-", 42, TextAnchor.MiddleCenter);
         cardText.color = Color.white;
         StretchRect(cardText.rectTransform);
 
-        Button nextWordButton = CreateButton(cardArea.transform, "NextWordButton", "Next Word", out Text nextWordLabel);
+        Button nextWordButton = CreateButton(cardArea.transform, "NextWordButton", "Next Word", out TextMeshProUGUI nextWordLabel);
         nextWordLabel.fontSize = 22;
         LayoutElement nextButtonLayout = nextWordButton.gameObject.AddComponent<LayoutElement>();
         nextButtonLayout.preferredHeight = 64f;
@@ -132,7 +133,7 @@ public static class WordCardsUiBuilder
         sectionLayout.childControlHeight = true;
         sectionLayout.childForceExpandHeight = false;
 
-        Text sectionTitle = CreateText("AddTitle", addSection.transform, "Add New Word", 26, TextAnchor.MiddleCenter);
+        TextMeshProUGUI sectionTitle = CreateText("AddTitle", addSection.transform, "Add New Word", 26, TextAnchor.MiddleCenter);
         sectionTitle.color = new Color(0.9f, 0.95f, 1f, 1f);
 
         GameObject inputRow = CreateUiObject("InputRow", addSection.transform);
@@ -146,19 +147,18 @@ public static class WordCardsUiBuilder
         CreateInputField(inputRow.transform, "SerbianInput", "Serbian word");
         CreateInputField(inputRow.transform, "RussianInput", "Russian translation");
 
-        Button addButton = CreateButton(inputRow.transform, "AddWordButton", "Add Word", out Text buttonText);
+        Button addButton = CreateButton(inputRow.transform, "AddWordButton", "Add Word", out TextMeshProUGUI buttonText);
         buttonText.fontSize = 20;
         LayoutElement addButtonLayout = addButton.gameObject.AddComponent<LayoutElement>();
         addButtonLayout.preferredWidth = 180f;
         addButtonLayout.minHeight = 54f;
 
-        Text statusText = CreateText("StatusText", addSection.transform, "Ready", 18, TextAnchor.MiddleCenter);
+        TextMeshProUGUI statusText = CreateText("StatusText", addSection.transform, "Ready", 18, TextAnchor.MiddleCenter);
         statusText.color = new Color(0.75f, 0.98f, 0.79f, 1f);
-        statusText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        statusText.verticalOverflow = VerticalWrapMode.Truncate;
+        statusText.overflowMode = TextOverflowModes.Truncate;
     }
 
-    private static InputField CreateInputField(Transform parent, string objectName, string placeholder)
+    private static TMP_InputField CreateInputField(Transform parent, string objectName, string placeholder)
     {
         GameObject inputObject = CreateUiObject(objectName, parent);
         Image background = inputObject.AddComponent<Image>();
@@ -168,10 +168,10 @@ public static class WordCardsUiBuilder
         layout.flexibleWidth = 1f;
         layout.minHeight = 54f;
 
-        InputField inputField = inputObject.AddComponent<InputField>();
+        TMP_InputField inputField = inputObject.AddComponent<TMP_InputField>();
         inputField.targetGraphic = background;
-        inputField.lineType = InputField.LineType.SingleLine;
-        inputField.contentType = InputField.ContentType.Standard;
+        inputField.lineType = TMP_InputField.LineType.SingleLine;
+        inputField.contentType = TMP_InputField.ContentType.Standard;
 
         GameObject textArea = CreateUiObject("Text Area", inputObject.transform);
         RectTransform textAreaRect = textArea.GetComponent<RectTransform>();
@@ -180,11 +180,11 @@ public static class WordCardsUiBuilder
         textAreaRect.offsetMin = new Vector2(12f, 8f);
         textAreaRect.offsetMax = new Vector2(-12f, -8f);
 
-        Text placeholderText = CreateText("Placeholder", textArea.transform, placeholder, 18, TextAnchor.MiddleLeft);
+        TextMeshProUGUI placeholderText = CreateText("Placeholder", textArea.transform, placeholder, 18, TextAnchor.MiddleLeft);
         placeholderText.color = new Color(0.8f, 0.84f, 0.9f, 0.7f);
         StretchRect(placeholderText.rectTransform);
 
-        Text inputText = CreateText("Text", textArea.transform, string.Empty, 20, TextAnchor.MiddleLeft);
+        TextMeshProUGUI inputText = CreateText("Text", textArea.transform, string.Empty, 20, TextAnchor.MiddleLeft);
         inputText.color = Color.white;
         StretchRect(inputText.rectTransform);
 
@@ -193,7 +193,7 @@ public static class WordCardsUiBuilder
         return inputField;
     }
 
-    private static Button CreateButton(Transform parent, string objectName, string buttonLabel, out Text buttonText)
+    private static Button CreateButton(Transform parent, string objectName, string buttonLabel, out TextMeshProUGUI buttonText)
     {
         GameObject buttonObject = CreateUiObject(objectName, parent);
         Image background = buttonObject.AddComponent<Image>();
@@ -208,36 +208,55 @@ public static class WordCardsUiBuilder
         return button;
     }
 
-    private static Text CreateText(string objectName, Transform parent, string content, int fontSize, TextAnchor alignment)
+    private static TextMeshProUGUI CreateText(string objectName, Transform parent, string content, int fontSize, TextAnchor alignment)
     {
         GameObject textObject = CreateUiObject(objectName, parent);
-        Text text = textObject.AddComponent<Text>();
+        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
         text.font = ResolveDefaultFont();
         text.fontSize = fontSize;
-        text.alignment = alignment;
+        text.alignment = ConvertAlignment(alignment);
         text.text = content;
         text.color = Color.white;
-        text.supportRichText = false;
-        text.horizontalOverflow = HorizontalWrapMode.Wrap;
-        text.verticalOverflow = VerticalWrapMode.Overflow;
+        text.richText = false;
+            text.overflowMode = TextOverflowModes.Overflow;
         return text;
     }
-
-    private static Font ResolveDefaultFont()
+    private static TextAlignmentOptions ConvertAlignment(TextAnchor alignment)
     {
-        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        switch (alignment)
+        {
+            case TextAnchor.UpperLeft:
+                return TextAlignmentOptions.TopLeft;
+            case TextAnchor.UpperCenter:
+                return TextAlignmentOptions.Top;
+            case TextAnchor.UpperRight:
+                return TextAlignmentOptions.TopRight;
+            case TextAnchor.MiddleLeft:
+                return TextAlignmentOptions.Left;
+            case TextAnchor.MiddleCenter:
+                return TextAlignmentOptions.Center;
+            case TextAnchor.MiddleRight:
+                return TextAlignmentOptions.Right;
+            case TextAnchor.LowerLeft:
+                return TextAlignmentOptions.BottomLeft;
+            case TextAnchor.LowerCenter:
+                return TextAlignmentOptions.Bottom;
+            case TextAnchor.LowerRight:
+                return TextAlignmentOptions.BottomRight;
+            default:
+                return TextAlignmentOptions.Center;
+        }
+    }
+
+    private static TMP_FontAsset ResolveDefaultFont()
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
         if (font != null)
         {
             return font;
         }
 
-        font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        if (font != null)
-        {
-            return font;
-        }
-
-        return Font.CreateDynamicFontFromOSFont("Arial", 16);
+        return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
     }
 
     private static void EnsureEventSystemExists()
