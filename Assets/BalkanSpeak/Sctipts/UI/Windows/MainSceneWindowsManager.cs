@@ -18,6 +18,12 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     [SerializeField] private string openMakeSentenceButtonName = "OpenMakeSentenceButton";
     [SerializeField] private string openCompareTranslationButtonName = "OpenCompareTranslationButton";
 
+    [Header("Module Prefabs")]
+    [SerializeField] private WordCardMiniGame wordCardsPrefab;
+    [SerializeField] private QuizMiniGame quizPrefab;
+    [SerializeField] private MakeSentenceMiniGame makeSentencePrefab;
+    [SerializeField] private CompareTranslationMiniGame compareTranslationPrefab;
+
     private GameObject mainMenuPanel;
     private GameObject placeholderPanel;
     private TextMeshProUGUI placeholderText;
@@ -89,8 +95,16 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
             return;
         }
 
-        GameObject moduleRoot = new GameObject("WordCardsModule");
-        wordCardsModule = moduleRoot.AddComponent<WordCardMiniGame>();
+        if (wordCardsPrefab != null)
+        {
+            wordCardsModule = Instantiate(wordCardsPrefab, transform);
+            wordCardsModule.gameObject.name = "WordCardsModule";
+        }
+        else
+        {
+            GameObject moduleRoot = new GameObject("WordCardsModule");
+            wordCardsModule = moduleRoot.AddComponent<WordCardMiniGame>();
+        }
     }
 
     private void EnsureQuizModule()
@@ -101,8 +115,16 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
             return;
         }
 
-        GameObject moduleRoot = new GameObject("QuizModule");
-        quizModule = moduleRoot.AddComponent<QuizMiniGame>();
+        if (quizPrefab != null)
+        {
+            quizModule = Instantiate(quizPrefab, transform);
+            quizModule.gameObject.name = "QuizModule";
+        }
+        else
+        {
+            GameObject moduleRoot = new GameObject("QuizModule");
+            quizModule = moduleRoot.AddComponent<QuizMiniGame>();
+        }
     }
 
     private void EnsureMakeSentenceModule()
@@ -113,8 +135,16 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
             return;
         }
 
-        GameObject moduleRoot = new GameObject("MakeSentenceModule");
-        makeSentenceModule = moduleRoot.AddComponent<MakeSentenceMiniGame>();
+        if (makeSentencePrefab != null)
+        {
+            makeSentenceModule = Instantiate(makeSentencePrefab, transform);
+            makeSentenceModule.gameObject.name = "MakeSentenceModule";
+        }
+        else
+        {
+            GameObject moduleRoot = new GameObject("MakeSentenceModule");
+            makeSentenceModule = moduleRoot.AddComponent<MakeSentenceMiniGame>();
+        }
     }
 
     private void EnsureCompareTranslationModule()
@@ -125,8 +155,16 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
             return;
         }
 
-        GameObject moduleRoot = new GameObject("CompareTranslationModule");
-        compareTranslationModule = moduleRoot.AddComponent<CompareTranslationMiniGame>();
+        if (compareTranslationPrefab != null)
+        {
+            compareTranslationModule = Instantiate(compareTranslationPrefab, transform);
+            compareTranslationModule.gameObject.name = "CompareTranslationModule";
+        }
+        else
+        {
+            GameObject moduleRoot = new GameObject("CompareTranslationModule");
+            compareTranslationModule = moduleRoot.AddComponent<CompareTranslationMiniGame>();
+        }
     }
 
     private void BindUiEvents()

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imagesFolder: Assets/2D/Template
   currentIndex: -1
-  alpha: 0.5
-  visible: 1
+  alpha: 1
+  visible: 0
   attachMode: 0
   sceneTargetGlobalId: 
   prefabAssetPath: 
