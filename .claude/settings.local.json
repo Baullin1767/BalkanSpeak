@@ -10,7 +10,9 @@
       "mcp__UnityMCP__manage_asset",
       "mcp__UnityMCP__manage_prefabs",
       "mcp__UnityMCP__find_in_file",
-      "mcp__UnityMCP__batch_execute"
+      "mcp__UnityMCP__batch_execute",
+      "WebFetch(domain:44serbia.ru)",
+      "WebSearch"
     ]
   }
 }

@@ -48,3 +48,115 @@ MonoBehaviour:
     option3: trci
     option4: peva
     correctOptionIndex: 0
+  - id: quiz-06
+    sentenceWithBlank: ___ si?
+    option1: KAko
+    option2: GdE
+    option3: KAda
+    option4: "ZA\u0161to"
+    correctOptionIndex: 0
+  - id: quiz-07
+    sentenceWithBlank: ___ sam
+    option1: DObro
+    option2: KnjIga
+    option3: StOlica
+    option4: PrOzor
+    correctOptionIndex: 0
+  - id: quiz-08
+    sentenceWithBlank: "OsE\u0107am se ___"
+    option1: dObro
+    option2: brzo
+    option3: tiho
+    option4: dalEko
+    correctOptionIndex: 0
+  - id: quiz-09
+    sentenceWithBlank: Ja sam u ___
+    option1: strEsu
+    option2: "\u0161kOli"
+    option3: pArku
+    option4: grAdu
+    correctOptionIndex: 0
+  - id: quiz-10
+    sentenceWithBlank: TrEba mi ___
+    option1: Odmor
+    option2: KnjIga
+    option3: OlOvka
+    option4: StOlica
+    correctOptionIndex: 0
+  - id: quiz-11
+    sentenceWithBlank: "___ da me nErvira\u0161!"
+    option1: NEmoj
+    option2: HAjde
+    option3: MOlim
+    option4: DObro
+    correctOptionIndex: 0
+  - id: quiz-12
+    sentenceWithBlank: OstAvi me na ___
+    option1: mIru
+    option2: stOlu
+    option3: mEstu
+    option4: krAju
+    correctOptionIndex: 0
+  - id: quiz-13
+    sentenceWithBlank: ___!
+    option1: "U\u017EIvam"
+    option2: SpAvam
+    option3: "Tr\u010DIm"
+    option4: "PI\u0161em"
+    correctOptionIndex: 0
+  - id: quiz-14
+    sentenceWithBlank: Dajte mi jedan litar ___
+    option1: mlEka
+    option2: vOde
+    option3: kAfe
+    option4: "\u010DAja"
+    correctOptionIndex: 0
+  - id: quiz-15
+    sentenceWithBlank: "Ja volim meso sa ___"
+    option1: "rO\u0161tilja"
+    option2: stOla
+    option3: krEveta
+    option4: prOzora
+    correctOptionIndex: 0
+  - id: quiz-16
+    sentenceWithBlank: ___ je belo meso
+    option1: PilEtina
+    option2: JunEtina
+    option3: SvinjEtina
+    option4: JagnjEtina
+    correctOptionIndex: 0
+  - id: quiz-17
+    sentenceWithBlank: Dajte mi jedan kilogram ___
+    option1: jAbuka
+    option2: hlEba
+    option3: kAfe
+    option4: vOde
+    correctOptionIndex: 0
+  - id: quiz-18
+    sentenceWithBlank: "Crni ___ i beli ___"
+    option1: luk
+    option2: sir
+    option3: hleb
+    option4: med
+    correctOptionIndex: 0
+  - id: quiz-19
+    sentenceWithBlank: Ja pijem ___ ujutru
+    option1: kAfu
+    option2: sUpu
+    option3: mEso
+    option4: hleb
+    correctOptionIndex: 0
+  - id: quiz-20
+    sentenceWithBlank: "___ je slatko vo\u0107e"
+    option1: jAgoda
+    option2: krOmpir
+    option3: kUpus
+    option4: luk
+    correctOptionIndex: 0
+  - id: quiz-21
+    sentenceWithBlank: Dajte mi dve ___ sira
+    option1: "krI\u0161ke"
+    option2: jAbuke
+    option3: "krU\u0161ke"
+    option4: rIbe
+    correctOptionIndex: 0
