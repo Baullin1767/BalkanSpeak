@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4777628a16a999745a19e9bd9b9560d0, type: 3}
+  m_Name: pairs
+  m_EditorClassIdentifier: 
+  pairs:
+  - id: ct-11
+    serbian: "OsE\u0107am se dObro"
+    russian: "\u0427\u0443\u0432\u0441\u0442\u0432\u0443\u044E \u0441\u0435\u0431\u044F
+      \u0445\u043E\u0440\u043E\u0448\u043E"
+  - id: ct-12
+    serbian: UmOrna sam
+    russian: "\u0423\u0441\u0442\u0430\u043B\u0430"
+  - id: ct-13
+    serbian: "Jel trEba pOmo\u0107?"
+    russian: "\u041D\u0443\u0436\u043D\u0430 \u043F\u043E\u043C\u043E\u0449\u044C?"
+  - id: ct-14
+    serbian: Ja sam u strEsu
+    russian: "\u042F \u0432 \u0441\u0442\u0440\u0435\u0441\u0441\u0435"
+  - id: ct-15
+    serbian: MAlo sam nErvozan
+    russian: "\u042F \u043D\u0435\u043C\u043D\u043E\u0433\u043E \u043D\u0435\u0440\u0432\u043D\u0438\u0447\u0430\u044E"
+  - id: ct-16
+    serbian: OstAvi me na mIru
+    russian: "\u041E\u0441\u0442\u0430\u0432\u044C \u043C\u0435\u043D\u044F \u0432
+      \u043F\u043E\u043A\u043E\u0435"
+  - id: ct-17
+    serbian: PrEzadovoljan sam
+    russian: "\u042F \u043E\u0447\u0435\u043D\u044C \u0434\u043E\u0432\u043E\u043B\u0435\u043D"
+  - id: ct-18
+    serbian: "U\u017EIvam!"
+    russian: "\u041D\u0430\u0441\u043B\u0430\u0436\u0434\u0430\u044E\u0441\u044C!"

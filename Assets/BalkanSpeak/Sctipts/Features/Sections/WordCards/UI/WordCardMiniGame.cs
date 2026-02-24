@@ -7,6 +7,8 @@ using UnityEngine.UI;
 
 using TMPro;
 using BalkanSpeak.UI;
+using BalkanSpeak.Topics;
+using BalkanSpeak.Archive;
 namespace BalkanSpeak.WordCards
 {
     public sealed class WordCardMiniGame : MonoBehaviour
@@ -23,6 +25,7 @@ namespace BalkanSpeak.WordCards
         private TextMeshProUGUI currentWordText;
         private Image currentCardBackground;
         private Button nextWordButton;
+        private Button addToArchiveButton;
         private TMP_InputField serbianInput;
         private TMP_InputField russianInput;
         private Button addWordButton;
@@ -49,9 +52,19 @@ namespace BalkanSpeak.WordCards
             EnsureEventSystemExists();
 
             string storagePath = Path.Combine(Application.persistentDataPath, userWordsFileName);
-            SeedWordConfigLoader configLoader = new SeedWordConfigLoader(seedConfigResourcePath);
+            List<WordRecord> seedWords;
+            if (TopicSelectionState.HasSelection)
+            {
+                seedWords = TopicContentLoader.LoadWordCards();
+            }
+            else
+            {
+                SeedWordConfigLoader configLoader = new SeedWordConfigLoader(seedConfigResourcePath);
+                seedWords = configLoader.Load();
+            }
+
             UserWordStorage userWordStorage = new UserWordStorage(storagePath);
-            wordDeckService = new WordDeckService(configLoader.Load(), userWordStorage);
+            wordDeckService = new WordDeckService(seedWords, userWordStorage);
 
             bool hasExistingUi = TryBindExistingUi();
             if (!hasExistingUi)
@@ -65,10 +78,19 @@ namespace BalkanSpeak.WordCards
             SetStatus($"Loaded {wordDeckService.Words.Count} words. User data: {storagePath}", false);
         }
 
+        public void ResetModule()
+        {
+            initialized = false;
+            wordDeckService = null;
+            currentWord = null;
+            isFrontSide = false;
+        }
+
         private bool TryBindExistingUi()
         {
             currentCardButton = FindComponentInChildrenByName<Button>(transform, "CurrentCardButton");
             nextWordButton = FindComponentInChildrenByName<Button>(transform, "NextWordButton");
+            addToArchiveButton = FindComponentInChildrenByName<Button>(transform, "AddToArchiveButton");
             serbianInput = FindComponentInChildrenByName<TMP_InputField>(transform, "SerbianInput");
             russianInput = FindComponentInChildrenByName<TMP_InputField>(transform, "RussianInput");
             addWordButton = FindComponentInChildrenByName<Button>(transform, "AddWordButton");
@@ -78,6 +100,7 @@ namespace BalkanSpeak.WordCards
 
             return currentCardButton != null
                    && nextWordButton != null
+                   && addToArchiveButton != null
                    && serbianInput != null
                    && russianInput != null
                    && addWordButton != null
@@ -98,6 +121,12 @@ namespace BalkanSpeak.WordCards
             {
                 nextWordButton.onClick.RemoveListener(OnNextWordClicked);
                 nextWordButton.onClick.AddListener(OnNextWordClicked);
+            }
+
+            if (addToArchiveButton != null)
+            {
+                addToArchiveButton.onClick.RemoveListener(OnAddToArchiveClicked);
+                addToArchiveButton.onClick.AddListener(OnAddToArchiveClicked);
             }
 
             if (addWordButton != null)
@@ -176,11 +205,30 @@ namespace BalkanSpeak.WordCards
             currentWordText.color = Color.white;
             StretchRect(currentWordText.rectTransform);
 
-            nextWordButton = CreateButton(cardArea.transform, "NextWordButton", "Next Word", out TextMeshProUGUI nextWordLabel);
-            nextWordLabel.fontSize = 22;
+            GameObject actionRow = CreateUiObject("CardActionRow", cardArea.transform);
+            HorizontalLayoutGroup actionRowLayout = actionRow.AddComponent<HorizontalLayoutGroup>();
+            actionRowLayout.spacing = 10f;
+            actionRowLayout.childControlWidth = true;
+            actionRowLayout.childControlHeight = true;
+            actionRowLayout.childForceExpandWidth = true;
+            actionRowLayout.childForceExpandHeight = false;
+            LayoutElement actionRowElement = actionRow.AddComponent<LayoutElement>();
+            actionRowElement.preferredHeight = 64f;
+            actionRowElement.minHeight = 64f;
+
+            nextWordButton = CreateButton(actionRow.transform, "NextWordButton", "Next Word", out TextMeshProUGUI nextWordLabel);
+            nextWordLabel.fontSize = 35;
             LayoutElement nextButtonLayout = nextWordButton.gameObject.AddComponent<LayoutElement>();
-            nextButtonLayout.preferredHeight = 64f;
-            nextButtonLayout.minHeight = 64f;
+            nextButtonLayout.preferredHeight = 100f;
+            nextButtonLayout.minHeight = 100f;
+            nextButtonLayout.flexibleWidth = 1f;
+
+            addToArchiveButton = CreateButton(actionRow.transform, "AddToArchiveButton", "Add to Archive", out TextMeshProUGUI archiveLabel);
+            archiveLabel.fontSize = 35;
+            LayoutElement archiveButtonLayout = addToArchiveButton.gameObject.AddComponent<LayoutElement>();
+            archiveButtonLayout.preferredHeight = 100f;
+            archiveButtonLayout.minHeight = 100f;
+            archiveButtonLayout.flexibleWidth = 1f;
         }
 
         private void CreateAddWordArea(Transform parent)
@@ -235,6 +283,24 @@ namespace BalkanSpeak.WordCards
             ShowRandomWord(true);
         }
 
+        private void OnAddToArchiveClicked()
+        {
+            if (currentWord == null)
+            {
+                SetStatus("No word selected.", true);
+                return;
+            }
+
+            bool added = UserArchiveService.AddWordToArchive(currentWord.Serbian, currentWord.Russian);
+            if (added)
+            {
+                SetStatus("Word added to archive.", false);
+                return;
+            }
+
+            SetStatus("Word is already in archive.", false);
+        }
+
         private void ShowRandomWord(bool avoidCurrentWord)
         {
             IReadOnlyList<WordRecord> words = wordDeckService == null ? Array.Empty<WordRecord>() : wordDeckService.Words;
@@ -243,6 +309,10 @@ namespace BalkanSpeak.WordCards
                 currentWord = null;
                 currentCardButton.interactable = false;
                 nextWordButton.interactable = false;
+                if (addToArchiveButton != null)
+                {
+                    addToArchiveButton.interactable = false;
+                }
                 currentWordText.text = "No words.\nAdd your first word below.";
                 currentCardBackground.color = frontColor;
                 return;
@@ -263,6 +333,10 @@ namespace BalkanSpeak.WordCards
             isFrontSide = true;
             currentCardButton.interactable = true;
             nextWordButton.interactable = words.Count > 1;
+            if (addToArchiveButton != null)
+            {
+                addToArchiveButton.interactable = true;
+            }
             ApplyCurrentWordState();
         }
 

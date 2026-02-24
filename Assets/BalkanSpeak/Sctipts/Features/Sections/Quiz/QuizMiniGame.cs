@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 using TMPro;
 using BalkanSpeak.UI;
+using BalkanSpeak.Topics;
+using BalkanSpeak.Archive;
 namespace BalkanSpeak.Quiz
 {
     [Serializable]
@@ -97,7 +99,7 @@ namespace BalkanSpeak.Quiz
             return Normalize(configAsset.Questions);
         }
 
-        private static List<QuizQuestionRecord> Normalize(IList<QuizQuestionRecord> sourceQuestions)
+        public static List<QuizQuestionRecord> Normalize(IList<QuizQuestionRecord> sourceQuestions)
         {
             List<QuizQuestionRecord> normalized = new List<QuizQuestionRecord>();
             if (sourceQuestions == null)
@@ -184,11 +186,26 @@ namespace BalkanSpeak.Quiz
             ShowRandomQuestion(false);
         }
 
+        public void ResetModule()
+        {
+            initialized = false;
+            questions.Clear();
+            currentQuestion = null;
+            answerLocked = false;
+        }
+
         private void LoadQuestions()
         {
             questions.Clear();
-            QuizQuestionConfigLoader loader = new QuizQuestionConfigLoader(configResourcePath);
-            questions.AddRange(loader.Load());
+            if (TopicSelectionState.HasSelection)
+            {
+                questions.AddRange(TopicContentLoader.LoadQuizQuestions());
+            }
+            else
+            {
+                QuizQuestionConfigLoader loader = new QuizQuestionConfigLoader(configResourcePath);
+                questions.AddRange(loader.Load());
+            }
         }
 
         private bool TryBindExistingUi()
@@ -286,7 +303,44 @@ namespace BalkanSpeak.Quiz
                 }
             }
 
-            SetStatus(isCorrect ? "Correct!" : "Wrong. Try next question.", !isCorrect);
+            if (isCorrect)
+            {
+                ArchiveUpdateResult archiveResult = UserArchiveService.RegisterCorrectSentence(
+                    $"quiz:{currentQuestion.Id}",
+                    BuildResolvedSentence(currentQuestion));
+
+                if (archiveResult.AddedToArchive)
+                {
+                    SetStatus("Correct! Sentence added to archive.", false);
+                }
+                else
+                {
+                    SetStatus("Correct!", false);
+                }
+            }
+            else
+            {
+                SetStatus("Wrong. Try next question.", true);
+            }
+        }
+
+        private static string BuildResolvedSentence(QuizQuestionRecord question)
+        {
+            if (question == null)
+            {
+                return string.Empty;
+            }
+
+            string sentence = question.SentenceWithBlank ?? string.Empty;
+            string answer = question.GetOption(question.CorrectOptionIndex) ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(sentence) || string.IsNullOrWhiteSpace(answer))
+            {
+                return sentence.Trim();
+            }
+
+            string resolved = sentence.Replace("____", answer);
+            resolved = resolved.Replace("___", answer);
+            return resolved.Trim();
         }
 
         private void ShowRandomQuestion(bool avoidCurrentQuestion)

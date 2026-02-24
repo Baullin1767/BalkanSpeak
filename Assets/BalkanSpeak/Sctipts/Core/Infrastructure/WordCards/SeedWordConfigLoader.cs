@@ -25,7 +25,7 @@ namespace BalkanSpeak.WordCards
             return Normalize(configAsset.Words, WordSource.Seed);
         }
 
-        internal static List<WordRecord> Normalize(IList<WordRecord> sourceWords, WordSource source)
+        public static List<WordRecord> Normalize(IList<WordRecord> sourceWords, WordSource source)
         {
             List<WordRecord> normalized = new List<WordRecord>();
             if (sourceWords == null)

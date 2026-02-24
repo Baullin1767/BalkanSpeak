@@ -1,0 +1,33 @@
+﻿%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3b819b9a25d4d1fb8bd9d0cc9185b49, type: 3}
+  m_Name: topic_registry
+  m_EditorClassIdentifier: 
+  topics:
+  - id: greetings
+    nameRussian: Приветствия
+    resourceFolder: Topics/Greetings
+  - id: feelings
+    nameRussian: Чувства и состояния
+    resourceFolder: Topics/Feelings
+  - id: food
+    nameRussian: Еда и напитки
+    resourceFolder: Topics/Food
+  - id: health
+    nameRussian: Здоровье
+    resourceFolder: Topics/Health
+  - id: shopping
+    nameRussian: Магазин и рынок
+    resourceFolder: Topics/Shopping
+  - id: nature
+    nameRussian: Природа
+    resourceFolder: Topics/Nature

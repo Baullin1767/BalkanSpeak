@@ -2,6 +2,7 @@ using BalkanSpeak.MakeSentence;
 using BalkanSpeak.CompareTranslation;
 using BalkanSpeak.Quiz;
 using BalkanSpeak.WordCards;
+using BalkanSpeak.Topics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     [SerializeField] private string placeholderPanelName = "PlaceholderPanel";
     [SerializeField] private string placeholderTextName = "PlaceholderText";
     [SerializeField] private string backToMenuButtonName = "BackToMenuButton";
+    [SerializeField] private string changeTopicButtonName = "ChangeTopicButton";
 
     [SerializeField] private string openWordCardsButtonName = "OpenWordCardsButton";
     [SerializeField] private string openQuizButtonName = "OpenQuizButton";
@@ -28,6 +30,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     private GameObject placeholderPanel;
     private TextMeshProUGUI placeholderText;
     private Button backToMenuButton;
+    private Button changeTopicButton;
     private Button openWordCardsButton;
     private Button openQuizButton;
     private Button openMakeSentenceButton;
@@ -36,6 +39,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     private QuizMiniGame quizModule;
     private MakeSentenceMiniGame makeSentenceModule;
     private CompareTranslationMiniGame compareTranslationModule;
+    private TopicSelectionManager topicSelectionModule;
     private bool initialized;
 
     private void Start()
@@ -57,12 +61,13 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
             return;
         }
 
+        EnsureTopicSelectionModule();
         EnsureWordCardsModule();
         EnsureQuizModule();
         EnsureMakeSentenceModule();
         EnsureCompareTranslationModule();
         BindUiEvents();
-        ShowMainMenu();
+        ShowTopicSelection();
     }
 
     private bool TryBindUi()
@@ -71,6 +76,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         placeholderPanel = FindObjectByName(placeholderPanelName);
         placeholderText = FindComponentByName<TextMeshProUGUI>(placeholderTextName);
         backToMenuButton = FindComponentByName<Button>(backToMenuButtonName);
+        changeTopicButton = FindComponentByName<Button>(changeTopicButtonName);
 
         openWordCardsButton = FindComponentByName<Button>(openWordCardsButtonName);
         openQuizButton = FindComponentByName<Button>(openQuizButtonName);
@@ -85,6 +91,21 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
                && openQuizButton != null
                && openMakeSentenceButton != null
                && openCompareTranslationButton != null;
+    }
+
+    private void EnsureTopicSelectionModule()
+    {
+        topicSelectionModule = FindFirstObjectByType<TopicSelectionManager>();
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.OnTopicsConfirmed -= OnTopicsConfirmed;
+            topicSelectionModule.OnTopicsConfirmed += OnTopicsConfirmed;
+            return;
+        }
+
+        GameObject moduleRoot = new GameObject("TopicSelectionModule");
+        topicSelectionModule = moduleRoot.AddComponent<TopicSelectionManager>();
+        topicSelectionModule.OnTopicsConfirmed += OnTopicsConfirmed;
     }
 
     private void EnsureWordCardsModule()
@@ -174,6 +195,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         RebindButton(openQuizButton, ShowQuiz);
         RebindButton(openMakeSentenceButton, ShowMakeSentence);
         RebindButton(openCompareTranslationButton, ShowCompareTranslation);
+        RebindButton(changeTopicButton, ShowTopicSelection);
     }
 
     private static void RebindButton(Button button, UnityEngine.Events.UnityAction callback)
@@ -187,11 +209,78 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         button.onClick.AddListener(callback);
     }
 
+    private void OnTopicsConfirmed()
+    {
+        ResetAllModules();
+        ShowMainMenu();
+    }
+
+    private void ResetAllModules()
+    {
+        if (wordCardsModule != null)
+        {
+            wordCardsModule.ResetModule();
+        }
+
+        if (quizModule != null)
+        {
+            quizModule.ResetModule();
+        }
+
+        if (makeSentenceModule != null)
+        {
+            makeSentenceModule.ResetModule();
+        }
+
+        if (compareTranslationModule != null)
+        {
+            compareTranslationModule.ResetModule();
+        }
+    }
+
+    public void ShowTopicSelection()
+    {
+        SetActiveSafe(mainMenuPanel, false);
+        SetActiveSafe(placeholderPanel, false);
+        SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, false);
+
+        if (wordCardsModule != null)
+        {
+            wordCardsModule.gameObject.SetActive(false);
+        }
+
+        if (quizModule != null)
+        {
+            quizModule.gameObject.SetActive(false);
+        }
+
+        if (makeSentenceModule != null)
+        {
+            makeSentenceModule.gameObject.SetActive(false);
+        }
+
+        if (compareTranslationModule != null)
+        {
+            compareTranslationModule.gameObject.SetActive(false);
+        }
+
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.gameObject.SetActive(true);
+            topicSelectionModule.ResetModule();
+        }
+    }
+
     public void ShowMainMenu()
     {
         SetActiveSafe(mainMenuPanel, true);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, false);
+
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.gameObject.SetActive(false);
+        }
 
         if (wordCardsModule != null)
         {
@@ -220,6 +309,11 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
 
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.gameObject.SetActive(false);
+        }
+
         if (wordCardsModule != null)
         {
             wordCardsModule.gameObject.SetActive(true);
@@ -246,6 +340,11 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
+
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.gameObject.SetActive(false);
+        }
 
         if (wordCardsModule != null)
         {
@@ -274,6 +373,11 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
 
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.gameObject.SetActive(false);
+        }
+
         if (wordCardsModule != null)
         {
             wordCardsModule.gameObject.SetActive(false);
@@ -301,6 +405,11 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
 
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.gameObject.SetActive(false);
+        }
+
         if (wordCardsModule != null)
         {
             wordCardsModule.gameObject.SetActive(false);
@@ -327,6 +436,11 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, true);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
+
+        if (topicSelectionModule != null)
+        {
+            topicSelectionModule.gameObject.SetActive(false);
+        }
 
         if (wordCardsModule != null)
         {

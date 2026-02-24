@@ -112,7 +112,7 @@ MonoBehaviour:
     option4: "\u010DAja"
     correctOptionIndex: 0
   - id: quiz-15
-    sentenceWithBlank: "Ja volim meso sa ___"
+    sentenceWithBlank: Ja volim meso sa ___
     option1: "rO\u0161tilja"
     option2: stOla
     option3: krEveta
@@ -133,7 +133,7 @@ MonoBehaviour:
     option4: vOde
     correctOptionIndex: 0
   - id: quiz-18
-    sentenceWithBlank: "Crni ___ i beli ___"
+    sentenceWithBlank: Crni ___ i beli ___
     option1: luk
     option2: sir
     option3: hleb

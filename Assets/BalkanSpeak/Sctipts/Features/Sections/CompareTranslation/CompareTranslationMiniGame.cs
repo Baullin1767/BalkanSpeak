@@ -7,6 +7,8 @@ using UnityEngine.UI;
 
 using TMPro;
 using BalkanSpeak.UI;
+using BalkanSpeak.Topics;
+using BalkanSpeak.Archive;
 namespace BalkanSpeak.CompareTranslation
 {
     [Serializable]
@@ -58,7 +60,7 @@ namespace BalkanSpeak.CompareTranslation
             return Normalize(configAsset.Pairs);
         }
 
-        private static List<CompareTranslationPairRecord> Normalize(IList<CompareTranslationPairRecord> sourcePairs)
+        public static List<CompareTranslationPairRecord> Normalize(IList<CompareTranslationPairRecord> sourcePairs)
         {
             List<CompareTranslationPairRecord> normalized = new List<CompareTranslationPairRecord>();
             if (sourcePairs == null)
@@ -149,11 +151,34 @@ namespace BalkanSpeak.CompareTranslation
             StartNextRound();
         }
 
+        public void ResetModule()
+        {
+            initialized = false;
+            allPairs.Clear();
+            currentRoundPairs.Clear();
+            selectedLeftIndex = -1;
+            selectedRightIndex = -1;
+            wrongLeftIndex = -1;
+            wrongRightIndex = -1;
+            if (wrongFeedbackRoutine != null)
+            {
+                StopCoroutine(wrongFeedbackRoutine);
+                wrongFeedbackRoutine = null;
+            }
+        }
+
         private void LoadPairs()
         {
             allPairs.Clear();
-            CompareTranslationConfigLoader loader = new CompareTranslationConfigLoader(configResourcePath);
-            allPairs.AddRange(loader.Load());
+            if (TopicSelectionState.HasSelection)
+            {
+                allPairs.AddRange(TopicContentLoader.LoadCompareTranslationPairs());
+            }
+            else
+            {
+                CompareTranslationConfigLoader loader = new CompareTranslationConfigLoader(configResourcePath);
+                allPairs.AddRange(loader.Load());
+            }
         }
 
         private bool TryBindExistingUi()
@@ -337,7 +362,20 @@ namespace BalkanSpeak.CompareTranslation
             {
                 matchedLeft[selectedLeftIndex] = true;
                 matchedRight[selectedRightIndex] = true;
-                SetStatus("Correct match.", false);
+                CompareTranslationPairRecord matchedPair = currentRoundPairs[leftPairIndex];
+                ArchiveUpdateResult archiveResult = UserArchiveService.RegisterCorrectWord(
+                    $"compare:{matchedPair.Id}",
+                    matchedPair.Serbian,
+                    matchedPair.Russian);
+
+                if (archiveResult.AddedToArchive)
+                {
+                    SetStatus("Correct match. Word added to archive.", false);
+                }
+                else
+                {
+                    SetStatus("Correct match.", false);
+                }
 
                 if (IsRoundComplete())
                 {

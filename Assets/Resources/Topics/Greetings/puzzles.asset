@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b23338907afe4db959fb3f17c785f, type: 3}
+  m_Name: puzzles
+  m_EditorClassIdentifier: 
+  puzzles:
+  - id: ms-01
+    prompt: 'Build: I learn Serbian every day.'
+    words:
+    - Ja
+    - ucim
+    - srpski
+    - svaki
+    - dan
+  - id: ms-02
+    prompt: 'Build: We drink coffee in the morning.'
+    words:
+    - Mi
+    - pijemo
+    - kafu
+    - ujutru
+  - id: ms-03
+    prompt: 'Build: She writes a letter.'
+    words:
+    - Ona
+    - pise
+    - pismo
+  - id: ms-04
+    prompt: 'Build: They work in school.'
+    words:
+    - Oni
+    - rade
+    - u
+    - skoli
+  - id: ms-05
+    prompt: 'Build: You read a good book.'
+    words:
+    - Ti
+    - citas
+    - dobru
+    - knjigu
+  - id: ms-06
+    prompt: "\u041A\u0430\u043A \u0442\u044B?"
+    words:
+    - KAko
+    - si?

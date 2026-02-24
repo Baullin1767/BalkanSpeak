@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 using TMPro;
 using BalkanSpeak.UI;
+using BalkanSpeak.Topics;
+using BalkanSpeak.Archive;
 namespace BalkanSpeak.MakeSentence
 {
     [Serializable]
@@ -70,7 +72,7 @@ namespace BalkanSpeak.MakeSentence
             return Normalize(configAsset.Puzzles);
         }
 
-        private static List<MakeSentencePuzzleRecord> Normalize(IList<MakeSentencePuzzleRecord> sourcePuzzles)
+        public static List<MakeSentencePuzzleRecord> Normalize(IList<MakeSentencePuzzleRecord> sourcePuzzles)
         {
             List<MakeSentencePuzzleRecord> normalized = new List<MakeSentencePuzzleRecord>();
             if (sourcePuzzles == null)
@@ -156,11 +158,26 @@ namespace BalkanSpeak.MakeSentence
             ShowRandomPuzzle(false);
         }
 
+        public void ResetModule()
+        {
+            initialized = false;
+            puzzles.Clear();
+            selectedTokenIndices.Clear();
+            currentPuzzle = null;
+        }
+
         private void LoadPuzzles()
         {
             puzzles.Clear();
-            MakeSentencePuzzleConfigLoader loader = new MakeSentencePuzzleConfigLoader(configResourcePath);
-            puzzles.AddRange(loader.Load());
+            if (TopicSelectionState.HasSelection)
+            {
+                puzzles.AddRange(TopicContentLoader.LoadMakeSentencePuzzles());
+            }
+            else
+            {
+                MakeSentencePuzzleConfigLoader loader = new MakeSentencePuzzleConfigLoader(configResourcePath);
+                puzzles.AddRange(loader.Load());
+            }
         }
 
         private bool TryBindExistingUi()
@@ -177,6 +194,11 @@ namespace BalkanSpeak.MakeSentence
             if (titleText != null)
             {
                 titleText.text = title;
+            }
+
+            if (sentenceLineText != null)
+            {
+                sentenceLineText.richText = true;
             }
 
             return promptText != null
@@ -372,7 +394,27 @@ namespace BalkanSpeak.MakeSentence
                 }
             }
 
-            SetStatus(isCorrect ? "Correct sentence!" : "Wrong order. Use Undo/Clear or Next.", !isCorrect);
+            if (isCorrect)
+            {
+                string resolvedSentence = string.Join(" ", currentPuzzle.Words);
+                ArchiveUpdateResult archiveResult = UserArchiveService.RegisterCorrectSentence(
+                    $"makesentence:{currentPuzzle.Id}",
+                    resolvedSentence,
+                    currentPuzzle.Prompt);
+
+                if (archiveResult.AddedToArchive)
+                {
+                    SetStatus("Correct sentence! Added to archive.", false);
+                }
+                else
+                {
+                    SetStatus("Correct sentence!", false);
+                }
+            }
+            else
+            {
+                SetStatus("Wrong order. Use Undo/Clear or Next.", true);
+            }
         }
 
         private void UpdateTokenButtonsState()
@@ -401,10 +443,22 @@ namespace BalkanSpeak.MakeSentence
             }
 
             int total = currentPuzzle.Words.Length;
+            bool shouldMarkByCorrectness = selectedTokenIndices.Count == total;
             List<string> lineTokens = new List<string>(total);
             for (int i = 0; i < selectedTokenIndices.Count; i++)
             {
-                lineTokens.Add(currentPuzzle.Words[selectedTokenIndices[i]]);
+                string selectedWord = currentPuzzle.Words[selectedTokenIndices[i]];
+                string escapedWord = EscapeRichText(selectedWord);
+                if (!shouldMarkByCorrectness)
+                {
+                    lineTokens.Add(escapedWord);
+                    continue;
+                }
+
+                string expectedWord = currentPuzzle.Words[i];
+                bool isCorrectPosition = string.Equals(selectedWord, expectedWord, StringComparison.Ordinal);
+                string color = isCorrectPosition ? "#7BFF9A" : "#FF7B7B";
+                lineTokens.Add($"<color={color}>{escapedWord}</color>");
             }
 
             for (int i = selectedTokenIndices.Count; i < total; i++)
@@ -413,6 +467,16 @@ namespace BalkanSpeak.MakeSentence
             }
 
             sentenceLineText.text = string.Join(" ", lineTokens);
+        }
+
+        private static string EscapeRichText(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return string.Empty;
+            }
+
+            return value.Replace("<", "&lt;").Replace(">", "&gt;");
         }
 
         private void SetStatus(string message, bool isError)
@@ -516,7 +580,7 @@ namespace BalkanSpeak.MakeSentence
             StretchRect(wordBankContent);
 
             GridLayoutGroup gridLayout = bankContentObject.AddComponent<GridLayoutGroup>();
-            gridLayout.cellSize = new Vector2(300f, 68f);
+            gridLayout.cellSize = new Vector2(300f, 136f);
             gridLayout.spacing = new Vector2(10f, 10f);
             gridLayout.padding = new RectOffset(16, 16, 16, 16);
             gridLayout.startAxis = GridLayoutGroup.Axis.Horizontal;
@@ -557,7 +621,7 @@ namespace BalkanSpeak.MakeSentence
             Button button = buttonObject.AddComponent<Button>();
             button.targetGraphic = background;
 
-            labelText = CreateTextObject("Label", buttonObject.transform, label, font, 24, TextAnchor.MiddleCenter);
+            labelText = CreateTextObject("Label", buttonObject.transform, label, font, 55, TextAnchor.MiddleCenter);
             labelText.color = Color.white;
             StretchRect(labelText.rectTransform);
             return button;
