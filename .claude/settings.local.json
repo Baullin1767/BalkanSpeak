@@ -12,7 +12,8 @@
       "mcp__UnityMCP__find_in_file",
       "mcp__UnityMCP__batch_execute",
       "WebFetch(domain:44serbia.ru)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(find:*)"
     ]
   }
 }
