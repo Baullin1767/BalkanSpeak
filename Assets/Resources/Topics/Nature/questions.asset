@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -14,58 +14,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questions:
   - id: quiz-38
-    sentenceWithBlank: U mom gradu proti\u010De mala ____.
-    option1: rEka
-    option2: radnja
-    option3: bolnica
-    option4: kasa
+    sentenceWithBlank: "U mom gradu proti<b>\u010D</b>e mala ____."
+    option1: "r<b>e</b>ka"
+    option2: "radnja"
+    option3: "bolnica"
+    option4: "kasa"
     correctOptionIndex: 0
   - id: quiz-39
-    sentenceWithBlank: Ja volim na\u0161e ____.
-    option1: jezero
-    option2: tablete
-    option3: ra\u010Dune
-    option4: cipele
+    sentenceWithBlank: "Ja volim na<b>\u0161</b>e ____."
+    option1: "jezero"
+    option2: "tablete"
+    option3: "ra<b>\u010D</b>une"
+    option4: "cipele"
     correctOptionIndex: 0
   - id: quiz-40
-    sentenceWithBlank: Danas pada ____.
-    option1: sunce
-    option2: ki\u0161a
-    option3: popust
-    option4: lek
+    sentenceWithBlank: "Danas pada ____."
+    option1: "sunce"
+    option2: "ki<b>\u0161</b>a"
+    option3: "popust"
+    option4: "lek"
     correctOptionIndex: 1
   - id: quiz-41
-    sentenceWithBlank: Na nebu je veliki ____.
-    option1: kamen
-    option2: oblak
-    option3: doktor
-    option4: kiosk
+    sentenceWithBlank: "Na nebu je veliki ____."
+    option1: "kamen"
+    option2: "oblak"
+    option3: "doktor"
+    option4: "kiosk"
     correctOptionIndex: 1
   - id: quiz-42
-    sentenceWithBlank: Vetar duva kroz ____.
-    option1: \u0161Umu
-    option2: apoteku
-    option3: kasu
-    option4: bolnicu
+    sentenceWithBlank: "Vetar duva kroz ____."
+    option1: "\u0161<b>u</b>mu"
+    option2: "apoteku"
+    option3: "kasu"
+    option4: "bolnicu"
     correctOptionIndex: 0
   - id: quiz-43
-    sentenceWithBlank: \u0160etamo planinskom ____.
-    option1: stAzom
-    option2: karticom
-    option3: temperaturom
-    option4: tabletkom
+    sentenceWithBlank: "\u0160etamo planinskom ____."
+    option1: "st<b>a</b>zom"
+    option2: "karticom"
+    option3: "temperaturom"
+    option4: "tabletkom"
     correctOptionIndex: 0
   - id: quiz-44
-    sentenceWithBlank: Na livadi raste zelena ____.
-    option1: trAva
-    option2: kafa
-    option3: riba
-    option4: cena
+    sentenceWithBlank: "Na livadi raste zelena ____."
+    option1: "tr<b>a</b>va"
+    option2: "kafa"
+    option3: "riba"
+    option4: "cena"
     correctOptionIndex: 0
   - id: quiz-45
-    sentenceWithBlank: Ujutru sija ____.
-    option1: sUnce
-    option2: sneg
-    option3: ra\u010Dun
-    option4: lek
+    sentenceWithBlank: "Ujutru sija ____."
+    option1: "s<b>u</b>nce"
+    option2: "sneg"
+    option3: "ra<b>\u010D</b>un"
+    option4: "lek"
     correctOptionIndex: 0
+

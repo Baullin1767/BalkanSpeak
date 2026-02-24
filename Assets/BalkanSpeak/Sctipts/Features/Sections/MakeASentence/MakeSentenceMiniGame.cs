@@ -194,11 +194,22 @@ namespace BalkanSpeak.MakeSentence
             if (titleText != null)
             {
                 titleText.text = title;
+                titleText.richText = true;
             }
 
             if (sentenceLineText != null)
             {
                 sentenceLineText.richText = true;
+            }
+
+            if (promptText != null)
+            {
+                promptText.richText = true;
+            }
+
+            if (statusText != null)
+            {
+                statusText.richText = true;
             }
 
             return promptText != null
@@ -448,17 +459,16 @@ namespace BalkanSpeak.MakeSentence
             for (int i = 0; i < selectedTokenIndices.Count; i++)
             {
                 string selectedWord = currentPuzzle.Words[selectedTokenIndices[i]];
-                string escapedWord = EscapeRichText(selectedWord);
                 if (!shouldMarkByCorrectness)
                 {
-                    lineTokens.Add(escapedWord);
+                    lineTokens.Add(selectedWord);
                     continue;
                 }
 
                 string expectedWord = currentPuzzle.Words[i];
                 bool isCorrectPosition = string.Equals(selectedWord, expectedWord, StringComparison.Ordinal);
                 string color = isCorrectPosition ? "#7BFF9A" : "#FF7B7B";
-                lineTokens.Add($"<color={color}>{escapedWord}</color>");
+                lineTokens.Add($"<color={color}>{selectedWord}</color>");
             }
 
             for (int i = selectedTokenIndices.Count; i < total; i++)
@@ -467,16 +477,6 @@ namespace BalkanSpeak.MakeSentence
             }
 
             sentenceLineText.text = string.Join(" ", lineTokens);
-        }
-
-        private static string EscapeRichText(string value)
-        {
-            if (string.IsNullOrEmpty(value))
-            {
-                return string.Empty;
-            }
-
-            return value.Replace("<", "&lt;").Replace(">", "&gt;");
         }
 
         private void SetStatus(string message, bool isError)
@@ -658,7 +658,7 @@ namespace BalkanSpeak.MakeSentence
             text.fontSize = fontSize;
             text.alignment = ConvertAlignment(alignment);
             text.text = content;
-            text.richText = false;
+            text.richText = true;
             text.enableWordWrapping = true;
             text.overflowMode = TextOverflowModes.Overflow;
             return text;

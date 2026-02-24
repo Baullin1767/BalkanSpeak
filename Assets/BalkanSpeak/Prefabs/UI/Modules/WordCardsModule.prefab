@@ -48,7 +48,7 @@ MonoBehaviour:
   seedConfigResourcePath: WordCards/seed_words
   userWordsFileName: wordcards_user_words.json
   title: Word Cards
-  cardFontSize: 42
+  cardFontSize: 65
   frontColor: {r: 0.12, g: 0.26, b: 0.45, a: 1}
   backColor: {r: 0.22, g: 0.45, b: 0.22, a: 1}
 --- !u!1 &1226168622225562810

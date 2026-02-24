@@ -202,6 +202,25 @@ namespace BalkanSpeak.CompareTranslation
             if (titleText != null)
             {
                 titleText.text = title;
+                titleText.richText = true;
+            }
+
+            if (statusText != null)
+            {
+                statusText.richText = true;
+            }
+
+            for (int i = 0; i < RowsPerRound; i++)
+            {
+                if (leftLabels[i] != null)
+                {
+                    leftLabels[i].richText = true;
+                }
+
+                if (rightLabels[i] != null)
+                {
+                    rightLabels[i].richText = true;
+                }
             }
 
             return titleText != null
@@ -714,7 +733,7 @@ namespace BalkanSpeak.CompareTranslation
             text.fontSize = fontSize;
             text.alignment = ConvertAlignment(alignment);
             text.text = content;
-            text.richText = false;
+            text.richText = true;
             text.enableWordWrapping = true;
             text.overflowMode = TextOverflowModes.Overflow;
             return text;

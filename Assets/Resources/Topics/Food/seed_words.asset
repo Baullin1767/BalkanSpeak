@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -14,67 +14,67 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   words:
   - id: seed-mleko
-    serbian: mlEko
+    serbian: "ml<b>e</b>ko"
     russian: "\u041C\u043E\u043B\u043E\u043A\u043E"
     source: 0
   - id: seed-kiselo-mleko
-    serbian: kIselo mlEko
+    serbian: "k<b>i</b>selo ml<b>e</b>ko"
     russian: "\u041F\u0440\u043E\u0441\u0442\u043E\u043A\u0432\u0430\u0448\u0430"
     source: 0
   - id: seed-maslac
-    serbian: mAslac
+    serbian: "m<b>a</b>slac"
     russian: "\u041C\u0430\u0441\u043B\u043E"
     source: 0
   - id: seed-jaja
-    serbian: jaja
+    serbian: "jaja"
     russian: "\u042F\u0439\u0446\u0430"
     source: 0
   - id: seed-junetina
-    serbian: junEtina
+    serbian: "jun<b>e</b>tina"
     russian: "\u0413\u043E\u0432\u044F\u0434\u0438\u043D\u0430"
     source: 0
   - id: seed-svinjsko-meso
-    serbian: svInjsko mEso
+    serbian: "sv<b>i</b>njsko m<b>e</b>so"
     russian: "\u0421\u0432\u0438\u043D\u0438\u043D\u0430"
     source: 0
   - id: seed-pile
-    serbian: pIle
+    serbian: "p<b>i</b>le"
     russian: "\u041A\u0443\u0440\u0438\u0446\u0430"
     source: 0
   - id: seed-riba
-    serbian: rIba
+    serbian: "r<b>i</b>ba"
     russian: "\u0420\u044B\u0431\u0430"
     source: 0
   - id: seed-sunka
-    serbian: "\u0161Unka"
+    serbian: "\u0161<b>u</b>nka"
     russian: "\u0412\u0435\u0442\u0447\u0438\u043D\u0430"
     source: 0
   - id: seed-paradajz
-    serbian: paradAjz
+    serbian: "parad<b>a</b>jz"
     russian: "\u041F\u043E\u043C\u0438\u0434\u043E\u0440"
     source: 0
   - id: seed-krompir
-    serbian: krOmpir
+    serbian: "kr<b>o</b>mpir"
     russian: "\u041A\u0430\u0440\u0442\u043E\u0444\u0435\u043B\u044C"
     source: 0
   - id: seed-kupus
-    serbian: kUpus
+    serbian: "k<b>u</b>pus"
     russian: "\u041A\u0430\u043F\u0443\u0441\u0442\u0430"
     source: 0
   - id: seed-jabuka
-    serbian: jAbuka
+    serbian: "j<b>a</b>buka"
     russian: "\u042F\u0431\u043B\u043E\u043A\u043E"
     source: 0
   - id: seed-kruska
-    serbian: "krU\u0161ka"
+    serbian: "kr<b>u</b><b>\u0161</b>ka"
     russian: "\u0413\u0440\u0443\u0448\u0430"
     source: 0
   - id: seed-jagode
-    serbian: jAgode
+    serbian: "j<b>a</b>gode"
     russian: "\u041A\u043B\u0443\u0431\u043D\u0438\u043A\u0430"
     source: 0
   - id: seed-kafa
-    serbian: kAfa
+    serbian: "k<b>a</b>fa"
     russian: "\u041A\u043E\u0444\u0435"
     source: 0
   - id: seed-caj
@@ -82,14 +82,15 @@ MonoBehaviour:
     russian: "\u0427\u0430\u0439"
     source: 0
   - id: seed-voda
-    serbian: vOda
+    serbian: "v<b>o</b>da"
     russian: "\u0412\u043E\u0434\u0430"
     source: 0
   - id: seed-hleb
-    serbian: hleb
+    serbian: "hleb"
     russian: "\u0425\u043B\u0435\u0431"
     source: 0
   - id: seed-secer
-    serbian: "\u0161E\u0107er"
+    serbian: "\u0161<b>e</b><b>\u0107</b>er"
     russian: "\u0421\u0430\u0445\u0430\u0440"
     source: 0
+

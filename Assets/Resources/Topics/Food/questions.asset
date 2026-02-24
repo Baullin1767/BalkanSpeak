@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -14,51 +14,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questions:
   - id: quiz-15
-    sentenceWithBlank: Ja volim meso sa ___
-    option1: "rO\u0161tilja"
-    option2: stOla
-    option3: krEveta
-    option4: prOzora
+    sentenceWithBlank: "Ja volim meso sa ___"
+    option1: "r<b>o</b><b>\u0161</b>tilja"
+    option2: "st<b>o</b>la"
+    option3: "kr<b>e</b>veta"
+    option4: "pr<b>o</b>zora"
     correctOptionIndex: 0
   - id: quiz-16
-    sentenceWithBlank: ___ je belo meso
-    option1: PilEtina
-    option2: JunEtina
-    option3: SvinjEtina
-    option4: JagnjEtina
+    sentenceWithBlank: "___ je belo meso"
+    option1: "Pil<b>e</b>tina"
+    option2: "Jun<b>e</b>tina"
+    option3: "Svinj<b>e</b>tina"
+    option4: "Jagnj<b>e</b>tina"
     correctOptionIndex: 0
   - id: quiz-17
-    sentenceWithBlank: Dajte mi jedan kilogram ___
-    option1: jAbuka
-    option2: hlEba
-    option3: kAfe
-    option4: vOde
+    sentenceWithBlank: "Dajte mi jedan kilogram ___"
+    option1: "j<b>a</b>buka"
+    option2: "hl<b>e</b>ba"
+    option3: "k<b>a</b>fe"
+    option4: "v<b>o</b>de"
     correctOptionIndex: 0
   - id: quiz-18
-    sentenceWithBlank: Crni ___ i beli ___
-    option1: luk
-    option2: sir
-    option3: hleb
-    option4: med
+    sentenceWithBlank: "Crni ___ i beli ___"
+    option1: "luk"
+    option2: "sir"
+    option3: "hleb"
+    option4: "med"
     correctOptionIndex: 0
   - id: quiz-19
-    sentenceWithBlank: Ja pijem ___ ujutru
-    option1: kAfu
-    option2: sUpu
-    option3: mEso
-    option4: hleb
+    sentenceWithBlank: "Ja pijem ___ ujutru"
+    option1: "k<b>a</b>fu"
+    option2: "s<b>u</b>pu"
+    option3: "m<b>e</b>so"
+    option4: "hleb"
     correctOptionIndex: 0
   - id: quiz-20
-    sentenceWithBlank: "___ je slatko vo\u0107e"
-    option1: jAgoda
-    option2: krOmpir
-    option3: kUpus
-    option4: luk
+    sentenceWithBlank: "___ je slatko vo<b>\u0107</b>e"
+    option1: "j<b>a</b>goda"
+    option2: "kr<b>o</b>mpir"
+    option3: "k<b>u</b>pus"
+    option4: "luk"
     correctOptionIndex: 0
   - id: quiz-21
-    sentenceWithBlank: Dajte mi dve ___ sira
-    option1: "krI\u0161ke"
-    option2: jAbuke
-    option3: "krU\u0161ke"
-    option4: rIbe
+    sentenceWithBlank: "Dajte mi dve ___ sira"
+    option1: "kr<b>i</b><b>\u0161</b>ke"
+    option2: "j<b>a</b>buke"
+    option3: "kr<b>u</b><b>\u0161</b>ke"
+    option4: "r<b>i</b>be"
     correctOptionIndex: 0
+

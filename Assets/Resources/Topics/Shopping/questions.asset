@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -14,58 +14,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questions:
   - id: quiz-30
-    sentenceWithBlank: Idem u ____ da kupim hleb.
-    option1: \u0161umu
-    option2: prodAvnicu
-    option3: bolnicu
-    option4: park
+    sentenceWithBlank: "Idem u ____ da kupim hleb."
+    option1: "\u0161umu"
+    option2: "prod<b>a</b>vnicu"
+    option3: "bolnicu"
+    option4: "park"
     correctOptionIndex: 1
   - id: quiz-31
-    sentenceWithBlank: Kolika je ____?
-    option1: kAsa
-    option2: cEna
-    option3: rEka
-    option4: staza
+    sentenceWithBlank: "Kolika je ____?"
+    option1: "k<b>a</b>sa"
+    option2: "c<b>e</b>na"
+    option3: "r<b>e</b>ka"
+    option4: "staza"
     correctOptionIndex: 1
   - id: quiz-32
-    sentenceWithBlank: Ho\u0107u da platim ____.
-    option1: kArticom
-    option2: snegom
-    option3: lekarom
-    option4: knjigom
+    sentenceWithBlank: "Ho<b>\u0107</b>u da platim ____."
+    option1: "k<b>a</b>rticom"
+    option2: "snegom"
+    option3: "lekarom"
+    option4: "knjigom"
     correctOptionIndex: 0
   - id: quiz-33
-    sentenceWithBlank: Molim vas jednu ____.
-    option1: glavu
-    option2: kEsicu
-    option3: bolnicu
-    option4: pticu
+    sentenceWithBlank: "Molim vas jednu ____."
+    option1: "glavu"
+    option2: "k<b>e</b>sicu"
+    option3: "bolnicu"
+    option4: "pticu"
     correctOptionIndex: 1
   - id: quiz-34
-    sentenceWithBlank: Ovde je ba\u0161 ____.
-    option1: jEftino
-    option2: hladno
-    option3: zeleno
-    option4: tiho
+    sentenceWithBlank: "Ovde je ba<b>\u0161</b> ____."
+    option1: "j<b>e</b>ftino"
+    option2: "hladno"
+    option3: "zeleno"
+    option4: "tiho"
     correctOptionIndex: 0
   - id: quiz-35
-    sentenceWithBlank: Gde je ____?
-    option1: pijaca
-    option2: kAsa
-    option3: planina
-    option4: lek
+    sentenceWithBlank: "Gde je ____?"
+    option1: "pijaca"
+    option2: "k<b>a</b>sa"
+    option3: "planina"
+    option4: "lek"
     correctOptionIndex: 1
   - id: quiz-36
-    sentenceWithBlank: Danas je radnja ____.
-    option1: zatvOrena
-    option2: mokra
-    option3: brza
-    option4: slatka
+    sentenceWithBlank: "Danas je radnja ____."
+    option1: "zatv<b>o</b>rena"
+    option2: "mokra"
+    option3: "brza"
+    option4: "slatka"
     correctOptionIndex: 0
   - id: quiz-37
-    sentenceWithBlank: Dajte mi ____ sira.
-    option1: kafu
-    option2: pola kilOgrama
-    option3: reku
-    option4: doktor
+    sentenceWithBlank: "Dajte mi ____ sira."
+    option1: "kafu"
+    option2: "pola kil<b>o</b>grama"
+    option3: "reku"
+    option4: "doktor"
     correctOptionIndex: 1
+

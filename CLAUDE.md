@@ -76,7 +76,7 @@ Recent examples used in this project:
 ### Serbian Text Rules
 
 - Always use **Latin script** (not Cyrillic) for Serbian text
-- Preserve **stress marks** as capital letters within words (e.g., "OsEćam se dObro", "UžIvam!")
+- Preserve stress marks using **bold letters** inside words (e.g., `Os<b>e</b>ćam se d<b>o</b>bro`, `U<b>ž</b>ivam!`)
 - Use proper Serbian Latin diacritics: č, ć, š, ž, đ, lj, nj, dž
 - In Unity YAML, encode diacritics as `\uXXXX` inside double-quoted strings (e.g., `"\u010D"`, `"\u0107"`, `"\u0161"`, `"\u017E"`)
 
@@ -100,7 +100,7 @@ Topic selection source of truth:
 ### Workflow
 
 1. Choose a topic page on `44serbia.ru` and collect source vocabulary/phrases.
-2. Convert Serbian Cyrillic -> Latin, keeping stress-mark capitals.
+2. Convert Serbian Cyrillic -> Latin, marking stress with bold letters inside words.
 3. Create/update topic folder: `Assets/Resources/Topics/{TopicName}/`.
 4. Fill all four assets in that topic folder: `seed_words.asset`, `questions.asset`, `puzzles.asset`, `pairs.asset`.
 5. Add the topic to `Assets/Resources/Topics/topic_registry.asset` with unique `id`, Russian display name, and `resourceFolder`.

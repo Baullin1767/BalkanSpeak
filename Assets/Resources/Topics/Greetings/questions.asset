@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -14,58 +14,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questions:
   - id: quiz-01
-    sentenceWithBlank: Ja ____ knjigu.
-    option1: citam
-    option2: pijem
-    option3: spavam
-    option4: igram
+    sentenceWithBlank: "Ja ____ knjigu."
+    option1: "citam"
+    option2: "pijem"
+    option3: "spavam"
+    option4: "igram"
     correctOptionIndex: 0
   - id: quiz-02
-    sentenceWithBlank: Mi ____ kafu ujutru.
-    option1: nosimo
-    option2: pijemo
-    option3: pisemo
-    option4: trcimo
+    sentenceWithBlank: "Mi ____ kafu ujutru."
+    option1: "nosimo"
+    option2: "pijemo"
+    option3: "pisemo"
+    option4: "trcimo"
     correctOptionIndex: 1
   - id: quiz-03
-    sentenceWithBlank: Oni ____ u skoli svaki dan.
-    option1: rade
-    option2: plivaju
-    option3: jedu
-    option4: spavaju
+    sentenceWithBlank: "Oni ____ u skoli svaki dan."
+    option1: "rade"
+    option2: "plivaju"
+    option3: "jedu"
+    option4: "spavaju"
     correctOptionIndex: 0
   - id: quiz-04
-    sentenceWithBlank: Ti ____ srpski jezik.
-    option1: gledas
-    option2: ucis
-    option3: vozis
-    option4: slikas
+    sentenceWithBlank: "Ti ____ srpski jezik."
+    option1: "gledas"
+    option2: "ucis"
+    option3: "vozis"
+    option4: "slikas"
     correctOptionIndex: 1
   - id: quiz-05
-    sentenceWithBlank: Ona ____ pismo prijatelju.
-    option1: pise
-    option2: kupi
-    option3: trci
-    option4: peva
+    sentenceWithBlank: "Ona ____ pismo prijatelju."
+    option1: "pise"
+    option2: "kupi"
+    option3: "trci"
+    option4: "peva"
     correctOptionIndex: 0
   - id: quiz-06
-    sentenceWithBlank: ___ si?
-    option1: KAko
-    option2: GdE
-    option3: KAda
-    option4: "ZA\u0161to"
+    sentenceWithBlank: "___ si?"
+    option1: "K<b>a</b>ko"
+    option2: "Gd<b>e</b>"
+    option3: "K<b>a</b>da"
+    option4: "Z<b>a</b><b>\u0161</b>to"
     correctOptionIndex: 0
   - id: quiz-07
-    sentenceWithBlank: ___ sam
-    option1: DObro
-    option2: KnjIga
-    option3: StOlica
-    option4: PrOzor
+    sentenceWithBlank: "___ sam"
+    option1: "D<b>o</b>bro"
+    option2: "Knj<b>i</b>ga"
+    option3: "St<b>o</b>lica"
+    option4: "Pr<b>o</b>zor"
     correctOptionIndex: 0
   - id: quiz-08
-    sentenceWithBlank: "OsE\u0107am se ___"
-    option1: dObro
-    option2: brzo
-    option3: tiho
-    option4: dalEko
+    sentenceWithBlank: "Os<b>e</b><b>\u0107</b>am se ___"
+    option1: "d<b>o</b>bro"
+    option2: "brzo"
+    option3: "tiho"
+    option4: "dal<b>e</b>ko"
     correctOptionIndex: 0
+

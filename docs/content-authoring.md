@@ -39,7 +39,7 @@ Each topic should produce content for all four mini-games:
 ### Serbian Text
 
 - Script: always **Latin** (never Cyrillic)
-- Stress marks: use capital letters in stressed syllables
+- Stress marks: use bold letters in stressed syllables (for example: `d<b>o</b>bro`)
 - Diacritics: use proper Serbian Latin (`č, ć, š, ž, đ, lj, nj, dž`)
 - In Unity YAML: encode non-ASCII symbols as `\uXXXX` in double-quoted strings
 
@@ -99,7 +99,7 @@ Fields:
 ## Workflow: Adding a New Topic
 
 1. Collect vocabulary from a `44serbia.ru` topic page.
-2. Convert Serbian entries to Latin script and preserve stress-mark capitals.
+2. Convert Serbian entries to Latin script and mark stress with bold letters.
 3. Create folder `Assets/Resources/Topics/{TopicName}/`.
 4. Create/fill all 4 assets (`seed_words`, `questions`, `puzzles`, `pairs`).
 5. Add topic entry to `Assets/Resources/Topics/topic_registry.asset`:

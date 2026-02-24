@@ -155,6 +155,7 @@ namespace BalkanSpeak.Quiz
         private Button nextQuestionButton;
 
         private QuizQuestionRecord currentQuestion;
+        private readonly int[] displayedOptionOrder = { 0, 1, 2, 3 };
         private bool answerLocked;
         private bool initialized;
 
@@ -228,6 +229,24 @@ namespace BalkanSpeak.Quiz
                 titleText.text = title;
             }
 
+            if (questionText != null)
+            {
+                questionText.richText = true;
+            }
+
+            if (statusText != null)
+            {
+                statusText.richText = true;
+            }
+
+            for (int i = 0; i < optionLabels.Length; i++)
+            {
+                if (optionLabels[i] != null)
+                {
+                    optionLabels[i].richText = true;
+                }
+            }
+
             return questionText != null
                    && statusText != null
                    && nextQuestionButton != null
@@ -275,7 +294,9 @@ namespace BalkanSpeak.Quiz
             }
 
             answerLocked = true;
-            bool isCorrect = selectedIndex == currentQuestion.CorrectOptionIndex;
+            int selectedOptionIndex = displayedOptionOrder[selectedIndex];
+            bool isCorrect = selectedOptionIndex == currentQuestion.CorrectOptionIndex;
+            int displayedCorrectIndex = FindDisplayedIndex(currentQuestion.CorrectOptionIndex);
 
             for (int i = 0; i < optionButtons.Length; i++)
             {
@@ -289,7 +310,7 @@ namespace BalkanSpeak.Quiz
                     continue;
                 }
 
-                if (i == currentQuestion.CorrectOptionIndex)
+                if (i == displayedCorrectIndex)
                 {
                     optionBackgrounds[i].color = correctOptionColor;
                 }
@@ -394,6 +415,7 @@ namespace BalkanSpeak.Quiz
 
             currentQuestion = questions[nextIndex];
             answerLocked = false;
+            ShuffleDisplayedOptionOrder();
             questionText.text = currentQuestion.SentenceWithBlank;
             SetStatus("Choose the missing word.", false);
 
@@ -411,7 +433,8 @@ namespace BalkanSpeak.Quiz
 
                 if (optionLabels[i] != null)
                 {
-                    optionLabels[i].text = currentQuestion.GetOption(i);
+                    int optionIndex = displayedOptionOrder[i];
+                    optionLabels[i].text = currentQuestion.GetOption(optionIndex);
                 }
 
                 if (optionBackgrounds[i] != null)
@@ -432,6 +455,33 @@ namespace BalkanSpeak.Quiz
             statusText.color = isError
                 ? new Color(1f, 0.62f, 0.62f, 1f)
                 : new Color(0.75f, 0.98f, 0.79f, 1f);
+        }
+
+        private void ShuffleDisplayedOptionOrder()
+        {
+            for (int i = 0; i < displayedOptionOrder.Length; i++)
+            {
+                displayedOptionOrder[i] = i;
+            }
+
+            for (int i = displayedOptionOrder.Length - 1; i > 0; i--)
+            {
+                int swapIndex = UnityEngine.Random.Range(0, i + 1);
+                (displayedOptionOrder[i], displayedOptionOrder[swapIndex]) = (displayedOptionOrder[swapIndex], displayedOptionOrder[i]);
+            }
+        }
+
+        private int FindDisplayedIndex(int optionIndex)
+        {
+            for (int i = 0; i < displayedOptionOrder.Length; i++)
+            {
+                if (displayedOptionOrder[i] == optionIndex)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
         }
 
         private void BuildUi()
@@ -547,7 +597,7 @@ namespace BalkanSpeak.Quiz
             text.fontSize = fontSize;
             text.alignment = ConvertAlignment(alignment);
             text.text = content;
-            text.richText = false;
+            text.richText = true;
             text.enableWordWrapping = true;
             text.overflowMode = TextOverflowModes.Overflow;
             return text;

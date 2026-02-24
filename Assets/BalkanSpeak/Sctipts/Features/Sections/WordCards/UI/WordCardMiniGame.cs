@@ -16,7 +16,7 @@ namespace BalkanSpeak.WordCards
         [SerializeField] private string seedConfigResourcePath = "WordCards/seed_words";
         [SerializeField] private string userWordsFileName = "wordcards_user_words.json";
         [SerializeField] private string title = "Word Cards";
-        [SerializeField] private int cardFontSize = 42;
+        [SerializeField] private int cardFontSize = 65;
         [SerializeField] private Color frontColor = new Color(0.12f, 0.26f, 0.45f, 1f);
         [SerializeField] private Color backColor = new Color(0.22f, 0.45f, 0.22f, 1f);
 
@@ -97,6 +97,10 @@ namespace BalkanSpeak.WordCards
             statusText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "StatusText");
             currentWordText = FindComponentInChildrenByName<TextMeshProUGUI>(transform, "CurrentWordText");
             currentCardBackground = currentCardButton == null ? null : currentCardButton.GetComponent<Image>();
+            if (currentWordText != null)
+            {
+                currentWordText.richText = true;
+            }
 
             return currentCardButton != null
                    && nextWordButton != null
@@ -154,7 +158,7 @@ namespace BalkanSpeak.WordCards
             panelRect.anchorMax = new Vector2(0.94f, 0.94f);
             panelRect.offsetMin = Vector2.zero;
             panelRect.offsetMax = Vector2.zero;
-            MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 12f, 12f);
+            MobileUiLayout.AttachSafeArea(panelObject, 12f, 12f, 60f, 12f);
 
             Image panelBackground = panelObject.AddComponent<Image>();
             panelBackground.color = new Color(0.05f, 0.08f, 0.12f, 0.92f);
@@ -442,7 +446,7 @@ namespace BalkanSpeak.WordCards
             text.alignment = ConvertAlignment(alignment);
             text.text = content;
             text.color = Color.white;
-            text.richText = false;
+            text.richText = true;
             text.enableWordWrapping = true;
             text.overflowMode = TextOverflowModes.Overflow;
             return text;

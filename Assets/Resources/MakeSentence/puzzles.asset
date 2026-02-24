@@ -51,83 +51,83 @@ MonoBehaviour:
   - id: ms-06
     prompt: "\u041A\u0430\u043A \u0442\u044B?"
     words:
-    - KAko
+    - "K<b>a</b>ko"
     - si?
   - id: ms-07
     prompt: "\u0423 \u043C\u0435\u043D\u044F \u0432\u0441\u0435 \u0445\u043E\u0440\u043E\u0448\u043E"
     words:
-    - DObro
+    - "D<b>o</b>bro"
     - sam
   - id: ms-08
     prompt: "\u0427\u0443\u0432\u0441\u0442\u0432\u0443\u044E \u0441\u0435\u0431\u044F \u0445\u043E\u0440\u043E\u0448\u043E"
     words:
-    - "OsE\u0107am"
+    - "Os<b>e</b>\u0107am"
     - se
-    - dObro
+    - "d<b>o</b>bro"
   - id: ms-09
     prompt: "\u041C\u043D\u0435 \u043D\u0443\u0436\u0435\u043D \u043E\u0442\u0434\u044B\u0445"
     words:
-    - MOram
+    - "M<b>o</b>ram"
     - da
-    - odmOrim
+    - "odm<b>o</b>rim"
   - id: ms-10
     prompt: "\u042F \u0432 \u0441\u0442\u0440\u0435\u0441\u0441\u0435"
     words:
     - Ja
     - sam
     - u
-    - strEsu
+    - "str<b>e</b>su"
   - id: ms-11
     prompt: "\u041E\u0441\u0442\u0430\u0432\u044C \u043C\u0435\u043D\u044F \u0432 \u043F\u043E\u043A\u043E\u0435"
     words:
-    - OstAvi
+    - "Ost<b>a</b>vi"
     - me
     - na
-    - mIru
+    - "m<b>i</b>ru"
   - id: ms-12
     prompt: "\u0414\u0430\u0439\u0442\u0435 \u043C\u043D\u0435 \u043E\u0434\u0438\u043D \u043B\u0438\u0442\u0440 \u043C\u043E\u043B\u043E\u043A\u0430"
     words:
-    - DAjte
+    - "D<b>a</b>jte"
     - mi
-    - jEdan
-    - lItar
-    - mlEka
+    - "j<b>e</b>dan"
+    - "l<b>i</b>tar"
+    - "ml<b>e</b>ka"
   - id: ms-13
     prompt: "\u042F \u043B\u044E\u0431\u043B\u044E \u043C\u044F\u0441\u043E \u0441 \u0440\u0435\u0448\u0435\u0442\u043A\u0438"
     words:
     - Ja
-    - vOlim
-    - mEso
+    - "v<b>o</b>lim"
+    - "m<b>e</b>so"
     - sa
-    - "rO\u0161tilja"
+    - "r<b>o</b>\u0161tilja"
   - id: ms-14
     prompt: "\u042D\u0442\u043E \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0436\u0438\u0440\u043D\u043E\u0435 \u043C\u044F\u0441\u043E"
     words:
     - Ovo
-    - mEso
+    - "m<b>e</b>so"
     - je
-    - "prEvi\u0161e"
-    - mAsno
+    - "pr<b>e</b>vi\u0161e"
+    - "m<b>a</b>sno"
   - id: ms-15
     prompt: "\u0414\u0430\u0439\u0442\u0435 \u043E\u0434\u0438\u043D \u043A\u0438\u043B\u043E\u0433\u0440\u0430\u043C\u043C \u044F\u0431\u043B\u043E\u043A"
     words:
-    - DAjte
+    - "D<b>a</b>jte"
     - mi
-    - jEdan
-    - kilOgram
-    - jAbuka
+    - "j<b>e</b>dan"
+    - "kil<b>o</b>gram"
+    - "j<b>a</b>buka"
   - id: ms-16
     prompt: "\u042F \u043F\u044C\u044E \u043A\u043E\u0444\u0435 \u0443\u0442\u0440\u043E\u043C"
     words:
     - Ja
     - pijem
-    - kAfu
+    - "k<b>a</b>fu"
     - ujutru
   - id: ms-17
     prompt: "\u0414\u0430\u0439\u0442\u0435 300 \u0433\u0440\u0430\u043C\u043C \u043E\u0440\u0435\u0445\u043E\u0432"
     words:
-    - DAjte
+    - "D<b>a</b>jte"
     - mi
     - "300"
-    - grAma
+    - "gr<b>a</b>ma"
     - Oraha

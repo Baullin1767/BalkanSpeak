@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -14,58 +14,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questions:
   - id: quiz-22
-    sentenceWithBlank: Imam ____ i ka\u0161alj.
-    option1: temperatUru
-    option2: kafu
-    option3: prodAvnicu
-    option4: rEku
+    sentenceWithBlank: "Imam ____ i ka<b>\u0161</b>alj."
+    option1: "temperat<b>u</b>ru"
+    option2: "kafu"
+    option3: "prod<b>a</b>vnicu"
+    option4: "r<b>e</b>ku"
     correctOptionIndex: 0
   - id: quiz-23
-    sentenceWithBlank: Treba mi ____.
-    option1: karta
-    option2: lekar
-    option3: \u0161uma
-    option4: krompir
+    sentenceWithBlank: "Treba mi ____."
+    option1: "karta"
+    option2: "lekar"
+    option3: "\u0161uma"
+    option4: "krompir"
     correctOptionIndex: 1
   - id: quiz-24
-    sentenceWithBlank: Idem u ____ po lekove.
-    option1: apotEku
-    option2: \u0161kOlu
-    option3: banku
-    option4: prodAvnicu
+    sentenceWithBlank: "Idem u ____ po lekove."
+    option1: "apot<b>e</b>ku"
+    option2: "\u0161k<b>o</b>lu"
+    option3: "banku"
+    option4: "prod<b>a</b>vnicu"
     correctOptionIndex: 0
   - id: quiz-25
-    sentenceWithBlank: Boli me ____.
-    option1: rEka
-    option2: grAd
-    option3: glAva
-    option4: hleb
+    sentenceWithBlank: "Boli me ____."
+    option1: "r<b>e</b>ka"
+    option2: "gr<b>a</b>d"
+    option3: "gl<b>a</b>va"
+    option4: "hleb"
     correctOptionIndex: 2
   - id: quiz-26
-    sentenceWithBlank: Dajte mi jednu ____.
-    option1: tablEtu
-    option2: jabuku
-    option3: knjigu
-    option4: stazu
+    sentenceWithBlank: "Dajte mi jednu ____."
+    option1: "tabl<b>e</b>tu"
+    option2: "jabuku"
+    option3: "knjigu"
+    option4: "stazu"
     correctOptionIndex: 0
   - id: quiz-27
-    sentenceWithBlank: Ako je lo\u0161e, zovi ____.
-    option1: kom\u0161iju
-    option2: hItnu pOmo\u0107
-    option3: pijacu
-    option4: sneg
+    sentenceWithBlank: "Ako je lo<b>\u0161</b>e, zovi ____."
+    option1: "kom<b>\u0161</b>iju"
+    option2: "h<b>i</b>tnu p<b>o</b>mo<b>\u0107</b>"
+    option3: "pijacu"
+    option4: "sneg"
     correctOptionIndex: 1
   - id: quiz-28
-    sentenceWithBlank: Posle terapije mi je ____.
-    option1: skupo
-    option2: hladno
-    option3: bOlje
-    option4: mokro
+    sentenceWithBlank: "Posle terapije mi je ____."
+    option1: "skupo"
+    option2: "hladno"
+    option3: "b<b>o</b>lje"
+    option4: "mokro"
     correctOptionIndex: 2
   - id: quiz-29
-    sentenceWithBlank: ____ je mesto gde rade doktori.
-    option1: Pijaca
-    option2: Bolnica
-    option3: \u0160uma
-    option4: Prodavnica
+    sentenceWithBlank: "____ je mesto gde rade doktori."
+    option1: "Pijaca"
+    option2: "Bolnica"
+    option3: "\u0160uma"
+    option4: "Prodavnica"
     correctOptionIndex: 1
+
