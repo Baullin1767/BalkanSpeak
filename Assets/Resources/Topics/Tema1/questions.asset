@@ -13,73 +13,346 @@ MonoBehaviour:
   m_Name: questions
   m_EditorClassIdentifier: 
   questions:
-  - id: quiz-01
+  - id: quiz-001
     sentenceWithBlank: "\u0418 \u0458\u0430 \u0441\u0430\u043c ____ \u0434\u043e\u0431\u0440\u043e!"
     option1: "\u0442\u0430\u043a\u043e\u0452\u0435"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0437\u0438\u0434"
+    option3: "\u0431\u0440\u0430\u0447\u043d\u0438, -\u0430, -\u043e"
+    option4: "\u0428\u0442\u0430 \u0458\u0435 \u0442\u043e?"
     correctOptionIndex: 0
-  - id: quiz-02
+  - id: quiz-002
     sentenceWithBlank: "\u041e\u0432\u043e \u0458\u0435 \u043c\u043e\u0458\u0430 ____ \u0409\u0443\u0431\u0438\u0446\u0430."
     option1: "\u0441\u0435\u0441\u0442\u0440\u0430"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0434\u0435\u0447\u0458\u0438, -\u0430, -\u0435"
+    option3: "\u0441\u043e\u0431\u0430"
+    option4: "\u043f\u043b\u0430\u0432, -\u0438, -\u0430, -\u043e"
     correctOptionIndex: 0
-  - id: quiz-03
+  - id: quiz-003
     sentenceWithBlank: "____ \u043c\u0438 \u0458\u0435."
     option1: "\u0414\u0440\u0430\u0433\u043e"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0441\u0442\u0443\u0434\u0438\u0440\u0430\u0442\u0438 (\u0441\u0442\u0443\u0434\u0438\u0440\u0430\u043c)"
+    option3: "\u0443\u0433\u0430\u043e"
+    option4: "\u0458\u0430\u043d\u0443\u0430\u0440"
     correctOptionIndex: 0
-  - id: quiz-04
+  - id: quiz-004
     sentenceWithBlank: "\u0418 \u043c\u0435\u043d\u0438 ____!"
     option1: "\u0442\u0430\u043a\u043e\u0452\u0435"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0458\u0443\u043b"
+    option3: "\u043a\u0443\u043f\u0430\u0442\u0438\u043b\u043e"
+    option4: "\u0442\u0435\u0440\u0430\u0441\u0430"
     correctOptionIndex: 0
-  - id: quiz-05
+  - id: quiz-005
     sentenceWithBlank: "\u041e\u0432\u043e \u0458\u0435 \u043c\u043e\u0458 \u0443\u0447\u0435\u043d\u0438\u043a \u0408\u043e\u0432\u0430\u043d ____"
     option1: "\u0421\u0442\u043e\u0458\u0430\u043d\u043e\u0432\u0438\u045b"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0437\u0435\u043b\u0435\u043d, -\u0438, -\u0430, -\u043e"
+    option3: "\u0434\u043d\u0435\u0432\u043d\u0438, -\u0430, -\u043e"
+    option4: "\u0431\u0435||\u043e, -\u043b\u0438, -\u043b\u0430, -\u043b\u043e"
     correctOptionIndex: 0
-  - id: quiz-06
+  - id: quiz-006
     sentenceWithBlank: "\u041e\u043d \u0458\u0435 \u0438\u0437 ____."
     option1: "\u0411\u0435\u043e\u0433\u0440\u0430\u0434\u0430"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0441\u043e\u0431\u0430"
+    option3: "\u043f\u0440\u0438\u0458\u0430\u0442\u0435\u0459"
+    option4: "\u0443\u0434\u043e\u0431||\u0430\u043d, -\u043d\u0438, -\u043d\u0430, -\u043d\u043e"
     correctOptionIndex: 0
-  - id: quiz-07
+  - id: quiz-007
     sentenceWithBlank: "\u0408\u043e\u0432\u0430\u043d \u0458\u0435 \u0441\u0442\u0443\u0434\u0435\u043d\u0442 ____ \u0444\u0430\u043a\u0443\u043b\u0442\u0435\u0442\u0430."
     option1: "\u0438\u0441\u0442\u043e\u0440\u0438\u0458\u0441\u043a\u043e\u0433"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0441\u043b\u0438\u043a\u0430"
+    option3: "\u017eut taksi"
+    option4: "\u0431\u0430\u0448\u0442\u0430"
     correctOptionIndex: 0
-  - id: quiz-08
+  - id: quiz-008
     sentenceWithBlank: "\u041e\u043d \u0458\u0435 \u0432\u0440\u0435\u0434\u0430\u043d \u0438 ____ \u0441\u0442\u0443\u0434\u0435\u043d\u0442."
     option1: "\u043e\u0434\u043b\u0438\u0447\u0430\u043d"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0446\u0440\u043d, -\u0438, -\u0430, -\u043e"
+    option3: "\u0446\u0440\u0432\u0435\u043d, -\u0438, -\u0430, -\u043e"
+    option4: "\u043a\u0443\u0445\u0438\u045a\u0441\u043a\u0438, -\u0430, -\u043e"
     correctOptionIndex: 0
-  - id: quiz-09
+  - id: quiz-009
     sentenceWithBlank: "\u0408\u043e\u0432\u0430\u043d\u043e\u0432\u0430 \u0441\u0435\u0441\u0442\u0440\u0430 \u0408\u0435\u043b\u0435\u043d\u0430 \u0458\u0435 \u0442\u0430\u043a\u043e\u0452\u0435 ____."
     option1: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442\u043a\u0438\u045a\u0430"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "\u0445\u0430\u0458\u0434\u0435\u043c\u043e!"
+    option3: "j\u0435\u0441\u0435\u043d"
+    option4: "\u0444\u0440\u0438\u0436\u0438\u0434\u0435\u0440"
     correctOptionIndex: 0
-  - id: quiz-10
+  - id: quiz-010
     sentenceWithBlank: "\u0408\u0435\u043b\u0435\u043d\u0430 \u0458\u0435 \u043c\u043b\u0430\u0434\u0430 \u0438 \u043b\u0435\u043f\u0430 ____."
     option1: "\u0434\u0435\u0432\u043e\u0458\u043a\u0430"
-    option2: "\u0418"
-    option3: "\u0458\u0430"
-    option4: "\u0441\u0430\u043c"
+    option2: "star konj"
+    option3: "\u0431\u0440\u0430\u0447\u043d\u0438 \u043a\u0440\u0435\u0432\u0435\u0442"
+    option4: "\u043b\u0435\u043a\u0430\u0440"
+    correctOptionIndex: 0
+  - id: quiz-011
+    sentenceWithBlank: "____, \u043d\u0438\u0458\u0435 \u043b\u043e\u0448\u0435."
+    option1: "\u0425\u0432\u0430\u043b\u0430"
+    option2: "\u043e\u0440\u0430\u043e"
+    option3: "\u0431\u0435||\u043e, -\u043b\u0438, -\u043b\u0430, -\u043b\u043e"
+    option4: "\u0441\u043f\u0430\u0432\u0430\u045b\u0430 \u0441\u043e\u0431\u0430"
+    correctOptionIndex: 0
+  - id: quiz-012
+    sentenceWithBlank: "\u0408\u0430 \u0441\u0430\u043c ____."
+    option1: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442"
+    option2: "stari medvedi"
+    option3: "\u0442\u0430\u043a\u0432\u0430 \u043a\u045a\u0438\u0433\u0430"
+    option4: "\u043c\u0438\u0441\u0430\u043e"
+    correctOptionIndex: 0
+  - id: quiz-013
+    sentenceWithBlank: "\u0422\u0438 \u0441\u0438 ____"
+    option1: "\u043b\u0435\u043f\u0430"
+    option2: "\u0437\u043e\u0432\u0435 \u0441\u0435"
+    option3: "dobre knjige"
+    option4: "\u043e\u043a\u0440\u0443\u0433||\u0430\u043e, -\u043b\u0438, -\u043b\u0430, -\u043b\u043e"
+    correctOptionIndex: 0
+  - id: quiz-014
+    sentenceWithBlank: "\u041e\u043d \u0458\u0435 ____."
+    option1: "\u043f\u0440\u043e\u0444\u0435\u0441\u043e\u0440"
+    option2: "\u043f\u0435\u043f\u0435\u043e"
+    option3: "crne ma\u010dke"
+    option4: "\u0435\u043d\u0433\u043b\u0435\u0441\u043a\u0438"
+    correctOptionIndex: 0
+  - id: quiz-015
+    sentenceWithBlank: "\u041e\u043d\u0430 \u0458\u0435 ____."
+    option1: "\u043b\u0435\u043a\u0430\u0440"
+    option2: "\u0441\u0442\u043e"
+    option3: "veliko brdo"
+    option4: "veliko jezero"
+    correctOptionIndex: 0
+  - id: quiz-016
+    sentenceWithBlank: "\u041c\u0438 \u0441\u043c\u043e ____."
+    option1: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442\u0438"
+    option2: "\u0434\u0435\u0447\u0458\u0435 \u0438\u0433\u0440\u0430\u043b\u0438\u0448\u0442\u0435"
+    option3: "star rukopis"
+    option4: "velika zgrada"
+    correctOptionIndex: 0
+  - id: quiz-017
+    sentenceWithBlank: "\u0412\u0438 \u0441\u0442\u0435 ____."
+    option1: "\u043f\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438"
+    option2: "\u043f\u043e\u0441\u0443\u0452\u0435"
+    option3: "\u0431\u0440\u0430\u043e\u043d (\u043d\u0435\u0438\u0437\u043c\u0435\u043d.)"
+    option4: "suve grane"
+    correctOptionIndex: 0
+  - id: quiz-018
+    sentenceWithBlank: "\u041e\u043d\u0438 \u0441\u0443 ____"
+    option1: "\u043c\u043b\u0430\u0434\u0438"
+    option2: "\u0411\u043e\u0459\u0435 \u0442\u0435 \u043d\u0430\u0448\u0430\u043e! (\u0411\u043e\u0459\u0435 \u0442\u0435 \u043d\u0430\u0448\u043b\u0430! \u0411\u043e\u0459\u0435 \u0432\u0430\u0441 \u043d\u0430\u0448\u043b\u0438!)"
+    option3: "\u0434\u043d\u0435\u0432\u043d\u0438, -\u0430, -\u043e"
+    option4: "\u0434\u043e\u043c\u0430\u045b\u0438\u0446\u0430"
+    correctOptionIndex: 0
+  - id: quiz-019
+    sentenceWithBlank: "\u041e\u043d\u0435 \u0441\u0443 ____."
+    option1: "\u043b\u0435\u043f\u0435"
+    option2: "\u043e\u0434\u0435\u045b\u0430"
+    option3: "\u0444\u0440\u0438\u0436\u0438\u0434\u0435\u0440"
+    option4: "\u0458\u0430\u043d\u0443\u0430\u0440"
+    correctOptionIndex: 0
+  - id: quiz-020
+    sentenceWithBlank: "____ \u0441\u0430\u043c."
+    option1: "\u0421\u0442\u0443\u0434\u0435\u043d\u0442"
+    option2: "suve grane"
+    option3: "\u017eut trolejbus"
+    option4: "\u0446\u0432\u0435\u045b\u0435"
+    correctOptionIndex: 0
+  - id: quiz-021
+    sentenceWithBlank: "____ \u0441\u0438."
+    option1: "\u041b\u0435\u043f\u0430"
+    option2: "\u0431\u0440\u0430\u0447\u043d\u0438 \u043f\u0430\u0440"
+    option3: "\u0437\u0438\u0434"
+    option4: "\u0434\u043e\u043c\u0430\u045b\u0438\u0446\u0430"
+    correctOptionIndex: 0
+  - id: quiz-022
+    sentenceWithBlank: "____ \u0441\u043c\u043e."
+    option1: "\u0423\u0447\u0435\u043d\u0438\u0446\u0438"
+    option2: "\u043d\u0435\u043c\u0430\u0447\u043a\u0438"
+    option3: "\u0444\u0440\u0430\u043d\u0446\u0443\u0441\u043a\u0438"
+    option4: "\u0441\u0438\u0432, -\u0438, -\u0430, -\u043e"
+    correctOptionIndex: 0
+  - id: quiz-023
+    sentenceWithBlank: "____ \u0441\u0442\u0435."
+    option1: "\u041f\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438"
+    option2: "\u0441\u0443\u0431\u043e\u0442\u0430"
+    option3: "crne ma\u010dke"
+    option4: "veliko brdo"
+    correctOptionIndex: 0
+  - id: quiz-024
+    sentenceWithBlank: "\u0408\u0430 \u043d\u0438\u0441\u0430\u043c ____."
+    option1: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442"
+    option2: "\u017eut trolejbus"
+    option3: "\u043c\u0430\u0440\u0442"
+    option4: "\u0441\u0430\u0432\u0440\u0435\u043c\u0435\u043d, -\u0438, -\u0430, -\u043e"
+    correctOptionIndex: 0
+  - id: quiz-025
+    sentenceWithBlank: "\u0422\u0438 \u043d\u0438\u0441\u0438 ____."
+    option1: "\u043f\u0440\u043e\u0444\u0435\u0441\u043e\u0440"
+    option2: "\u043c\u0430\u0448\u0438\u043d\u0430 \u0437\u0430 \u043f\u0440\u0430\u045a\u0435 \u043f\u043e\u0441\u0443\u0452\u0430"
+    option3: "\u043e\u0440\u043c\u0430\u043d"
+    option4: "\u0434\u0432\u043e\u0440\u0438\u0448\u0442\u0435"
+    correctOptionIndex: 0
+  - id: quiz-026
+    sentenceWithBlank: "\u041e\u043d\u0430 ____ \u043b\u0435\u043f\u0430."
+    option1: "\u043d\u0438\u0458\u0435"
+    option2: "\u0430\u0432\u0433\u0443\u0441\u0442"
+    option3: "\u0434\u0440\u0443\u0433"
+    option4: "\u0443\u0433\u0430\u043e"
+    correctOptionIndex: 0
+  - id: quiz-027
+    sentenceWithBlank: "\u041d\u0438\u0441\u0430\u043c ____."
+    option1: "\u043f\u0440\u043e\u0444\u0435\u0441\u043e\u0440"
+    option2: "\u043f\u0435\u0442\u0430\u043a"
+    option3: "velika zgrada"
+    option4: "\u0441\u0440\u0435\u0434\u0430"
+    correctOptionIndex: 0
+  - id: quiz-028
+    sentenceWithBlank: "____ \u043c\u043e\u0458 \u0431\u0440\u0430\u0442."
+    option1: "\u041d\u0438\u0441\u0438"
+    option2: "\u0443\u0442\u043e\u0440\u0430\u043a"
+    option3: "\u0441\u0432\u0435\u0442||\u0430\u043e, -\u043b\u0438, -\u043b\u0430, -\u043b\u043e"
+    option4: "\u043a\u0443\u0445\u0438\u045a\u0441\u043a\u0438 \u0435\u043b\u0435\u043c\u0435\u043d\u0442\u0438"
+    correctOptionIndex: 0
+  - id: quiz-029
+    sentenceWithBlank: "\u041d\u0438\u0441\u043c\u043e ____."
+    option1: "\u043f\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438"
+    option2: "\u0441\u0443\u043d\u0447\u0430\u043d, -\u0438, -\u0430, -\u043e"
+    option3: "\u0437\u0430\u0442\u0438\u043c"
+    option4: "\u043f\u0440\u0438\u043b\u0438\u0447\u043d\u043e"
+    correctOptionIndex: 0
+  - id: quiz-030
+    sentenceWithBlank: "Mara je moja ____"
+    option1: "prijateljica"
+    option2: "\u0441\u0440\u0435\u0452\u0438\u0432\u0430\u0442\u0438, \u0441\u0440\u0435\u0452\u0443\u0458\u0435\u043c"
+    option3: "\u0441\u043b\u0438\u043a\u0430"
+    option4: "\u0441\u0440\u043f\u0441\u043a\u0438, -\u0430, -\u043e"
+    correctOptionIndex: 0
+  - id: quiz-031
+    sentenceWithBlank: "Dara i Milica su ____."
+    option1: "studentkinje"
+    option2: "\u0441\u0438\u0432, -\u0438, -\u0430, -\u043e"
+    option3: "\u0441\u043e\u0431\u0430"
+    option4: "star deda"
+    correctOptionIndex: 0
+  - id: quiz-032
+    sentenceWithBlank: "Moj ____ je nov."
+    option1: "ud\u017ebenik"
+    option2: "\u0447\u0435\u0442\u0432\u0440\u0442\u0430\u043a"
+    option3: "\u0443\u045b\u0438"
+    option4: "\u0414\u043e\u0431\u0440\u043e \u0434\u043e\u0448\u0430\u043e! (\u0414\u043e\u0431\u0440\u043e \u0434\u043e\u0448\u043b\u0430! \u0414\u043e\u0431\u0440\u043e \u0434\u043e\u0448\u043b\u0438!)"
+    correctOptionIndex: 0
+  - id: quiz-033
+    sentenceWithBlank: "Marko i ti ste ____."
+    option1: "fudbaleri"
+    option2: "\u0434\u043e\u043c\u0430\u045b\u0438\u043d"
+    option3: "\u0441\u0432\u0435\u0442||\u0430\u043e, -\u043b\u0438, -\u043b\u0430, -\u043b\u043e"
+    option4: "\u0444\u043e\u0442\u0435\u0459\u0430"
+    correctOptionIndex: 0
+  - id: quiz-034
+    sentenceWithBlank: "Dragana i ja smo ____."
+    option1: "drugarice"
+    option2: "\u043e\u0432\u043e\u043b\u0438\u043a\u043e \u0434\u0435\u0442\u0435"
+    option3: "\u0437\u0430\u0442\u0438\u043c"
+    option4: "\u043f\u0440\u043e\u043b\u0435\u045b\u0435"
+    correctOptionIndex: 0
+  - id: quiz-035
+    sentenceWithBlank: "Ti si ____, a ja sam Ruskinja."
+    option1: "Srpkinja"
+    option2: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442\u043a\u0438\u045a\u0430"
+    option3: "\u017eut taksi"
+    option4: "\u0437\u0438\u0434"
+    correctOptionIndex: 0
+  - id: quiz-036
+    sentenceWithBlank: "____ \u0441\u0443 \u0432\u0438\u0441\u043e\u043a\u0435."
+    option1: "\u041f\u043b\u0430\u043d\u0438\u043d\u0435"
+    option2: "\u0434\u0432\u043e\u0440\u0438\u0448\u0442\u0435"
+    option3: "\u043a\u043e\u043c\u043e\u0434\u0430"
+    option4: "\u0414\u043e\u0431\u0440\u043e \u0434\u043e\u0448\u0430\u043e! (\u0414\u043e\u0431\u0440\u043e \u0434\u043e\u0448\u043b\u0430! \u0414\u043e\u0431\u0440\u043e \u0434\u043e\u0448\u043b\u0438!)"
+    correctOptionIndex: 0
+  - id: quiz-037
+    sentenceWithBlank: "\u041e\u0432\u0435 ____ \u0441\u0443 \u0432\u0440\u043b\u043e \u043a\u0440\u0430\u0442\u043a\u0435."
+    option1: "\u043f\u0440\u0438\u043f\u043e\u0432\u0435\u0442\u043a\u0435"
+    option2: "\u0458\u0430\u043d\u0443\u0430\u0440"
+    option3: "\u0432\u0440\u0435\u0434||\u0430\u043d, -\u043d\u0438, -\u043d\u0430, -\u043d\u043e"
+    option4: "\u043e\u0432\u0430 \u0434\u0435\u0432\u043e\u0458\u043a\u0430"
+    correctOptionIndex: 0
+  - id: quiz-038
+    sentenceWithBlank: "\u0422\u0435 \u0436\u0435\u043d\u0435 \u0441\u0443 ____."
+    option1: "\u043b\u0435\u043a\u0430\u0440\u0438"
+    option2: "\u0441\u043e\u043a\u043e"
+    option3: "\u0436\u0443\u0442, -\u0438, -\u0430, -\u043e"
+    option4: "\u0434\u043e\u0441\u0442\u0430"
+    correctOptionIndex: 0
+  - id: quiz-039
+    sentenceWithBlank: "\u040a\u0435\u0433\u043e\u0432\u0435 \u0441\u0435\u0441\u0442\u0440\u0435 \u0441\u0443 ____."
+    option1: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442\u043a\u0438\u045a\u0435"
+    option2: "\u041a\u043e \u0458\u0435 \u043e\u043d?"
+    option3: "\u043e\u0434\u043b\u0438\u0447||\u0430\u043d, -\u043d\u0438, -\u043d\u0430, -\u043d\u043e"
+    option4: "\u0442\u0430\u043c\u043e"
+    correctOptionIndex: 0
+  - id: quiz-040
+    sentenceWithBlank: "____ \u0441\u0435\u043b\u0430 \u0441\u0443 \u043b\u0435\u043f\u0430."
+    option1: "\u041d\u0430\u0448\u0430"
+    option2: "\u043e\u0434\u0435\u045b\u0430"
+    option3: "\u043f\u0440\u0438\u043b\u0438\u0447\u043d\u043e"
+    option4: "\u0443\u0442\u043e\u0440\u0430\u043a"
+    correctOptionIndex: 0
+  - id: quiz-041
+    sentenceWithBlank: "\u040a\u0435\u0433\u043e\u0432\u0435 ____ \u0441\u0443 \u043c\u043b\u0430\u0434\u0435."
+    option1: "\u043f\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438\u0446\u0435"
+    option2: "\u043f\u0440\u0438\u0458\u0430\u0442\u0435\u0459"
+    option3: "\u043f\u043e\u043d\u0435\u0434\u0435\u0459\u0430\u043a"
+    option4: "nove sveske"
+    correctOptionIndex: 0
+  - id: quiz-042
+    sentenceWithBlank: "\u0412\u0438 \u0441\u0442\u0435 ____."
+    option1: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442\u0438"
+    option2: "\u043e\u0432\u0430 \u0434\u0435\u0432\u043e\u0458\u043a\u0430"
+    option3: "\u0458\u0443\u043b"
+    option4: "\u0437\u0438\u0434"
+    correctOptionIndex: 0
+  - id: quiz-043
+    sentenceWithBlank: "____ \u0422\u0435\u0441\u043b\u0430 \u0458\u0435 \u0421\u0440\u0431\u0438\u043d."
+    option1: "\u041d\u0438\u043a\u043e\u043b\u0430"
+    option2: "\u0440\u0443\u0441\u043a\u0438"
+    option3: "\u0433\u0438\u043c\u043d\u0430\u0437\u0438\u0458\u0430"
+    option4: "\u0446\u0432\u0435\u045b\u0435"
+    correctOptionIndex: 0
+  - id: quiz-044
+    sentenceWithBlank: "\u0410\u043d\u0430 ____ \u0458\u0435 \u0420\u0443\u0441\u043a\u0438\u045a\u0430."
+    option1: "\u0410\u0445\u043c\u0430\u0442\u043e\u0432\u0430"
+    option2: "\u043e\u0432\u0430\u043a\u0432\u0435 \u043d\u043e\u0432\u0438\u043d\u0435"
+    option3: "\u0431\u0435||\u043e, -\u043b\u0438, -\u043b\u0430, -\u043b\u043e"
+    option4: "lukave lisice"
+    correctOptionIndex: 0
+  - id: quiz-045
+    sentenceWithBlank: "\u0421\u0435\u0440\u0433\u0435\u0458 ____ \u0438 \u041d\u0438\u043a\u043e\u043b\u0430\u0458 \u0420\u0443\u0431\u0446\u043e\u0432 \u0441\u0443 \u0420\u0443\u0441\u0438."
+    option1: "\u0408\u0435\u0441\u0435\u045a\u0438\u043d"
+    option2: "\u0441\u043e\u043a\u043e"
+    option3: "\u043f\u043b\u0430\u0432, -\u0438, -\u0430, -\u043e"
+    option4: "\u0446\u0440\u0432\u0435\u043d, -\u0438, -\u0430, -\u043e"
+    correctOptionIndex: 0
+  - id: quiz-046
+    sentenceWithBlank: "____ \u0428\u0435\u043a\u0441\u043f\u0438\u0440 \u0458\u0435 \u0415\u043d\u0433\u043b\u0435\u0437."
+    option1: "\u0412\u0438\u043b\u0438\u0458\u0430\u043c"
+    option2: "\u0428\u0442\u0430 \u0458\u0435 \u0442\u043e?"
+    option3: "\u043a\u045a\u0438\u0436\u0435\u0432\u043d\u043e\u0441\u0442"
+    option4: "\u043a\u0443\u0445\u0438\u045a\u0441\u043a\u0438, -\u0430, -\u043e"
+    correctOptionIndex: 0
+  - id: quiz-047
+    sentenceWithBlank: "\u0402\u0443\u0437\u0435\u043f\u0435 \u0412\u0435\u0440\u0434\u0438 \u0438 \u0402\u0430\u043a\u043e\u043c\u043e \u041f\u0443\u0447\u0438\u043d\u0438 \u0441\u0443 ____."
+    option1: "\u0418\u0442\u0430\u043b\u0438\u0458\u0430\u043d\u0438"
+    option2: "\u043e\u0434\u043b\u0438\u0447||\u0430\u043d, -\u043d\u0438, -\u043d\u0430, -\u043d\u043e"
+    option3: "\u043f\u0440\u043e\u043b\u0435\u045b\u0435"
+    option4: "\u043e\u0433\u043b\u0435\u0434\u0430\u043b\u043e"
+    correctOptionIndex: 0
+  - id: quiz-048
+    sentenceWithBlank: "\u0408\u043e\u0432\u0430\u043d\u043a\u0430 \u041e\u0440\u043b\u0435\u0430\u043d\u043a\u0430 \u0458\u0435 ____."
+    option1: "\u0424\u0440\u0430\u043d\u0446\u0443\u0441\u043a\u0438\u045a\u0430"
+    option2: "\u0441\u0443\u043d\u0447\u0430\u043d, -\u0438, -\u0430, -\u043e"
+    option3: "\u0442\u0430\u043c\u043e"
+    option4: "\u043e\u0442\u0430\u0446"
+    correctOptionIndex: 0
+  - id: quiz-049
+    sentenceWithBlank: "\u041b\u0443\u0434\u0432\u0438\u0433 \u0432\u0430\u043d ____ \u0458\u0435 \u041d\u0435\u043c\u0430\u0446."
+    option1: "\u0411\u0435\u0442\u043e\u0432\u0435\u043d"
+    option2: "\u0438\u0437\u0432\u043e\u043b\u0438\u0442\u0435"
+    option3: "\u0441\u043e\u0431\u0430"
+    option4: "\u0438\u0441\u043f\u0440\u0435\u0434"
     correctOptionIndex: 0
