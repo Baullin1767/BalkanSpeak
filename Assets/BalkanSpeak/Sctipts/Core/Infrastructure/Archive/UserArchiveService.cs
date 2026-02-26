@@ -86,6 +86,61 @@ namespace BalkanSpeak.Archive
             return true;
         }
 
+        public static bool IsWordArchived(string serbian, string russian)
+        {
+            EnsureLoaded();
+
+            string normalizedSerbian = Normalize(serbian);
+            string normalizedRussian = Normalize(russian);
+            if (string.IsNullOrWhiteSpace(normalizedSerbian) || string.IsNullOrWhiteSpace(normalizedRussian))
+            {
+                return false;
+            }
+
+            return ContainsWord(normalizedSerbian, normalizedRussian);
+        }
+
+        public static bool IsSentenceArchived(string serbianSentence, string russianSentence = "")
+        {
+            EnsureLoaded();
+
+            string normalizedSerbian = Normalize(serbianSentence);
+            if (string.IsNullOrWhiteSpace(normalizedSerbian))
+            {
+                return false;
+            }
+
+            string normalizedRussian = Normalize(russianSentence);
+            return ContainsSentence(normalizedSerbian, normalizedRussian);
+        }
+
+        public static bool IsSerbianWordArchived(string serbian)
+        {
+            EnsureLoaded();
+
+            string normalizedSerbian = Normalize(serbian);
+            if (string.IsNullOrWhiteSpace(normalizedSerbian))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < cache.archivedWords.Count; i++)
+            {
+                ArchivedWord item = cache.archivedWords[i];
+                if (item == null)
+                {
+                    continue;
+                }
+
+                if (string.Equals(item.serbian, normalizedSerbian, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private static int IncrementProgress(string progressKey)
         {
             ArchiveProgressRecord record = FindProgressRecord(progressKey);

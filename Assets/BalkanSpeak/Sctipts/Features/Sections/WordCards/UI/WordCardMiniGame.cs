@@ -322,21 +322,54 @@ namespace BalkanSpeak.WordCards
                 return;
             }
 
-            int nextIndex = UnityEngine.Random.Range(0, words.Count);
-            if (avoidCurrentWord && words.Count > 1 && currentWord != null)
+            List<int> availableIndices = new List<int>();
+            for (int i = 0; i < words.Count; i++)
+            {
+                WordRecord candidate = words[i];
+                if (candidate == null)
+                {
+                    continue;
+                }
+
+                if (UserArchiveService.IsWordArchived(candidate.Serbian, candidate.Russian))
+                {
+                    continue;
+                }
+
+                availableIndices.Add(i);
+            }
+
+            if (availableIndices.Count == 0)
+            {
+                currentWord = null;
+                currentCardButton.interactable = false;
+                nextWordButton.interactable = false;
+                if (addToArchiveButton != null)
+                {
+                    addToArchiveButton.interactable = false;
+                }
+
+                currentWordText.text = "All words are archived.";
+                currentCardBackground.color = frontColor;
+                return;
+            }
+
+            int selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
+            if (avoidCurrentWord && availableIndices.Count > 1 && currentWord != null)
             {
                 int safeGuard = 0;
-                while (words[nextIndex].Id == currentWord.Id && safeGuard < 20)
+                while (words[availableIndices[selectedAvailableIndex]].Id == currentWord.Id && safeGuard < 20)
                 {
-                    nextIndex = UnityEngine.Random.Range(0, words.Count);
+                    selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
                     safeGuard++;
                 }
             }
 
+            int nextIndex = availableIndices[selectedAvailableIndex];
             currentWord = words[nextIndex];
             isFrontSide = true;
             currentCardButton.interactable = true;
-            nextWordButton.interactable = words.Count > 1;
+            nextWordButton.interactable = availableIndices.Count > 1;
             if (addToArchiveButton != null)
             {
                 addToArchiveButton.interactable = true;

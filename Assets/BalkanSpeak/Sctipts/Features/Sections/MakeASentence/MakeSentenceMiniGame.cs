@@ -247,17 +247,44 @@ namespace BalkanSpeak.MakeSentence
                 return;
             }
 
-            int nextIndex = UnityEngine.Random.Range(0, puzzles.Count);
-            if (avoidCurrentPuzzle && puzzles.Count > 1 && currentPuzzle != null)
+            List<int> availableIndices = new List<int>();
+            for (int i = 0; i < puzzles.Count; i++)
+            {
+                MakeSentencePuzzleRecord candidate = puzzles[i];
+                if (candidate == null || IsPuzzleArchived(candidate))
+                {
+                    continue;
+                }
+
+                availableIndices.Add(i);
+            }
+
+            if (availableIndices.Count == 0)
+            {
+                currentPuzzle = null;
+                selectedTokenIndices.Clear();
+                ClearTokenWidgets();
+                sentenceLineText.text = "-";
+                promptText.text = "No available sentences.";
+                SetStatus("All sentences are archived.", false);
+                undoButton.interactable = false;
+                clearButton.interactable = false;
+                nextSentenceButton.interactable = false;
+                return;
+            }
+
+            int selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
+            if (avoidCurrentPuzzle && availableIndices.Count > 1 && currentPuzzle != null)
             {
                 int guard = 0;
-                while (puzzles[nextIndex].Id == currentPuzzle.Id && guard < 20)
+                while (puzzles[availableIndices[selectedAvailableIndex]].Id == currentPuzzle.Id && guard < 20)
                 {
-                    nextIndex = UnityEngine.Random.Range(0, puzzles.Count);
+                    selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
                     guard++;
                 }
             }
 
+            int nextIndex = availableIndices[selectedAvailableIndex];
             currentPuzzle = puzzles[nextIndex];
             selectedTokenIndices.Clear();
             BuildWordBankForCurrentPuzzle();
@@ -267,6 +294,30 @@ namespace BalkanSpeak.MakeSentence
             undoButton.interactable = false;
             clearButton.interactable = false;
             nextSentenceButton.interactable = true;
+        }
+
+        private static bool IsPuzzleArchived(MakeSentencePuzzleRecord puzzle)
+        {
+            if (puzzle == null)
+            {
+                return true;
+            }
+
+            string sentence = string.Join(" ", puzzle.Words);
+            if (UserArchiveService.IsSentenceArchived(sentence, puzzle.Prompt))
+            {
+                return true;
+            }
+
+            for (int i = 0; i < puzzle.Words.Length; i++)
+            {
+                if (UserArchiveService.IsSerbianWordArchived(puzzle.Words[i]))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void ShowEmptyConfigState()
