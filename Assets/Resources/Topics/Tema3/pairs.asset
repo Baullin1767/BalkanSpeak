@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4777628a16a999745a19e9bd9b9560d0, type: 3}
+  m_Name: pairs
+  m_EditorClassIdentifier: 
+  pairs:
+  - id: ct-01
+    serbian: "\u0434\u0432\u043e\u0440\u0438\u0448\u0442\u0435"
+    russian: "\u0434\u0432\u043e\u0440"
+  - id: ct-02
+    serbian: "\u0437\u0438\u0434"
+    russian: "\u0441\u0442\u0435\u043d\u0430"
+  - id: ct-03
+    serbian: "\u0458\u043e\u0448"
+    russian: "\u0435\u0449\u0435"
+  - id: ct-04
+    serbian: "\u043a\u043e\u043c\u043e\u0434\u0430"
+    russian: "\u043a\u043e\u043c\u043e\u0434"
+  - id: ct-05
+    serbian: "\u043a\u0440\u0435\u0432\u0435\u0442"
+    russian: "\u043a\u0440\u043e\u0432\u0430\u0442\u044c"
+  - id: ct-06
+    serbian: "\u043a\u0443\u043f\u0430\u0442\u0438\u043b\u043e"
+    russian: "\u0432\u0430\u043d\u043d\u0430\u044f"
+  - id: ct-07
+    serbian: "\u043a\u0443\u0445\u0438\u045a\u0430"
+    russian: "\u043a\u0443\u0445\u043d\u044f"
+  - id: ct-08
+    serbian: "\u043a\u0443\u045b\u0430"
+    russian: "\u0434\u043e\u043c"
+  - id: ct-09
+    serbian: "\u043d\u0430\u043c\u0435\u0448\u0442\u0430\u0458"
+    russian: "\u043c\u0435\u0431\u0435\u043b\u044c"
+  - id: ct-10
+    serbian: "\u043e\u0433\u043b\u0435\u0434\u0430\u043b\u043e"
+    russian: "\u0437\u0435\u0440\u043a\u0430\u043b\u043e"
+  - id: ct-11
+    serbian: "\u043e\u0434\u0435\u045b\u0430"
+    russian: "\u043e\u0434\u0435\u0436\u0434\u0430"
+  - id: ct-12
+    serbian: "\u043e\u0440\u043c\u0430\u043d"
+    russian: "\u0448\u043a\u0430\u0444"
+  - id: ct-13
+    serbian: "\u043f\u043e\u0434"
+    russian: "\u043f\u043e\u043b"
+  - id: ct-14
+    serbian: "\u043f\u043e\u0441\u0443\u0452\u0435"
+    russian: "\u043f\u043e\u0441\u0443\u0434\u0430"
+  - id: ct-15
+    serbian: "\u043f\u0440\u043e\u0437\u043e\u0440"
+    russian: "\u043e\u043a\u043d\u043e"
+  - id: ct-16
+    serbian: "\u0441\u043b\u0438\u043a\u0430"
+    russian: "\u043a\u0430\u0440\u0442\u0438\u043d\u0430"
+  - id: ct-17
+    serbian: "\u0441\u043e\u0431\u0430"
+    russian: "\u043a\u043e\u043c\u043d\u0430\u0442\u0430"
+  - id: ct-18
+    serbian: "\u0441\u043f\u0440\u0430\u0442"
+    russian: "\u044d\u0442\u0430\u0436"
+  - id: ct-19
+    serbian: "\u0441\u0442\u0430\u043d"
+    russian: "\u043a\u0432\u0430\u0440\u0442\u0438\u0440\u0430"
+  - id: ct-20
+    serbian: "\u0441\u0442\u043e"
+    russian: "\u0441\u0442\u043e\u043b"
+  - id: ct-21
+    serbian: "\u0441\u0442\u043e\u043b\u0438\u0446\u0430"
+    russian: "\u0441\u0442\u0443\u043b"
+  - id: ct-22
+    serbian: "\u0441\u0442\u043e\u0447\u0438\u045b"
+    russian: "\u0441\u0442\u043e\u043b\u0438\u043a"
+  - id: ct-23
+    serbian: "\u0442\u0435\u043f\u0438\u0445"
+    russian: "\u043a\u043e\u0432\u0435\u0440"
+  - id: ct-24
+    serbian: "\u0442\u0435\u0440\u0430\u0441\u0430"
+    russian: "\u0431\u0430\u043b\u043a\u043e\u043d"
+  - id: ct-25
+    serbian: "\u0442\u0440\u0435\u045b\u0438"
+    russian: "\u0442\u0440\u0435\u0442\u0438\u0438\u0306"
+  - id: ct-26
+    serbian: "\u0442\u0440\u043e\u0441\u0435\u0434"
+    russian: "\u0434\u0438\u0432\u0430\u043d"
+  - id: ct-27
+    serbian: "\u0443\u0433\u0430\u043e"
+    russian: "\u0443\u0433\u043e\u043b"
+  - id: ct-28
+    serbian: "\u0445\u0430\u0458\u0434\u0435\u043c\u043e!"
+    russian: "\u043f\u043e\u0438\u0306\u0434\u0435\u043c\u0442\u0435!"
+  - id: ct-29
+    serbian: "\u0444\u043e\u0442\u0435\u0459\u0430"
+    russian: "\u043a\u0440\u0435\u0441\u043b\u043e"
+  - id: ct-30
+    serbian: "\u0444\u0440\u0438\u0436\u0438\u0434\u0435\u0440"
+    russian: "\u0445\u043e\u043b\u043e\u0434\u0438\u043b\u044c\u043d\u0438\u043a"
+  - id: ct-31
+    serbian: "\u0446\u0432\u0435\u045b\u0435"
+    russian: "\u0446\u0432\u0435\u0442\u044b"
+  - id: ct-32
+    serbian: "\u0448\u043f\u043e\u0440\u0435\u0442"
+    russian: "\u043f\u043b\u0438\u0442\u0430"
+  - id: ct-33
+    serbian: "\u0441\u0440\u043f\u0441\u043a\u0438"
+    russian: "\u043f\u043e-\u0441\u0435\u0440\u0431\u0441\u043a\u0438"
+  - id: ct-34
+    serbian: "\u0440\u0443\u0441\u043a\u0438"
+    russian: "\u043f\u043e-\u0440\u0443\u0441\u0441\u043a\u0438"
+  - id: ct-35
+    serbian: "\u0435\u043d\u0433\u043b\u0435\u0441\u043a\u0438"
+    russian: "\u043f\u043e-\u0430\u043d\u0433\u043b\u0438\u0438\u0306\u0441\u043a\u0438"
+  - id: ct-36
+    serbian: "\u043d\u0435\u043c\u0430\u0447\u043a\u0438"
+    russian: "\u043f\u043e-\u043d\u0435\u043c\u0435\u0446\u043a\u0438"
+  - id: ct-37
+    serbian: "\u0444\u0440\u0430\u043d\u0446\u0443\u0441\u043a\u0438"
+    russian: "\u043f\u043e-\u0444\u0440\u0430\u043d\u0446\u0443\u0437\u0441\u043a\u0438"
+  - id: ct-38
+    serbian: "\u043f\u0440\u043e\u043b\u0435\u045b\u0435"
+    russian: "\u0432\u0435\u0441\u043d\u0430"
+  - id: ct-39
+    serbian: "\u043b\u0435\u0442\u043e"
+    russian: "\u043b\u0435\u0442\u043e"
+  - id: ct-40
+    serbian: "j\u0435\u0441\u0435\u043d"
+    russian: "\u043e\u0441\u0435\u043d\u044c"
+  - id: ct-41
+    serbian: "\u0437\u0438\u043c\u0430"
+    russian: "\u0437\u0438\u043c\u0430"

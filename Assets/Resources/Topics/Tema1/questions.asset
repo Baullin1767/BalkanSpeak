@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c827e51c75328cf4c919be52dc6b92fa, type: 3}
+  m_Name: questions
+  m_EditorClassIdentifier: 
+  questions:
+  - id: quiz-01
+    sentenceWithBlank: "\u0418 \u0458\u0430 \u0441\u0430\u043c ____ \u0434\u043e\u0431\u0440\u043e!"
+    option1: "\u0442\u0430\u043a\u043e\u0452\u0435"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-02
+    sentenceWithBlank: "\u041e\u0432\u043e \u0458\u0435 \u043c\u043e\u0458\u0430 ____ \u0409\u0443\u0431\u0438\u0446\u0430."
+    option1: "\u0441\u0435\u0441\u0442\u0440\u0430"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-03
+    sentenceWithBlank: "____ \u043c\u0438 \u0458\u0435."
+    option1: "\u0414\u0440\u0430\u0433\u043e"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-04
+    sentenceWithBlank: "\u0418 \u043c\u0435\u043d\u0438 ____!"
+    option1: "\u0442\u0430\u043a\u043e\u0452\u0435"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-05
+    sentenceWithBlank: "\u041e\u0432\u043e \u0458\u0435 \u043c\u043e\u0458 \u0443\u0447\u0435\u043d\u0438\u043a \u0408\u043e\u0432\u0430\u043d ____"
+    option1: "\u0421\u0442\u043e\u0458\u0430\u043d\u043e\u0432\u0438\u045b"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-06
+    sentenceWithBlank: "\u041e\u043d \u0458\u0435 \u0438\u0437 ____."
+    option1: "\u0411\u0435\u043e\u0433\u0440\u0430\u0434\u0430"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-07
+    sentenceWithBlank: "\u0408\u043e\u0432\u0430\u043d \u0458\u0435 \u0441\u0442\u0443\u0434\u0435\u043d\u0442 ____ \u0444\u0430\u043a\u0443\u043b\u0442\u0435\u0442\u0430."
+    option1: "\u0438\u0441\u0442\u043e\u0440\u0438\u0458\u0441\u043a\u043e\u0433"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-08
+    sentenceWithBlank: "\u041e\u043d \u0458\u0435 \u0432\u0440\u0435\u0434\u0430\u043d \u0438 ____ \u0441\u0442\u0443\u0434\u0435\u043d\u0442."
+    option1: "\u043e\u0434\u043b\u0438\u0447\u0430\u043d"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-09
+    sentenceWithBlank: "\u0408\u043e\u0432\u0430\u043d\u043e\u0432\u0430 \u0441\u0435\u0441\u0442\u0440\u0430 \u0408\u0435\u043b\u0435\u043d\u0430 \u0458\u0435 \u0442\u0430\u043a\u043e\u0452\u0435 ____."
+    option1: "\u0441\u0442\u0443\u0434\u0435\u043d\u0442\u043a\u0438\u045a\u0430"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
+  - id: quiz-10
+    sentenceWithBlank: "\u0408\u0435\u043b\u0435\u043d\u0430 \u0458\u0435 \u043c\u043b\u0430\u0434\u0430 \u0438 \u043b\u0435\u043f\u0430 ____."
+    option1: "\u0434\u0435\u0432\u043e\u0458\u043a\u0430"
+    option2: "\u0418"
+    option3: "\u0458\u0430"
+    option4: "\u0441\u0430\u043c"
+    correctOptionIndex: 0
