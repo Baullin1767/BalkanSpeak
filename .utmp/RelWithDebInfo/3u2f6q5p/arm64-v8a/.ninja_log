@@ -1,12 +1,23 @@
 # ninja log v5
+14	1978	7932956112147412	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	a6e7ed1846ff8103
 58	450	7932956096974894	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	79e66ee4f071a12e
+7	1601	7932956108274496	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	13048cc6723b7880
+42	1516	7932956107517926	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	36c666903e4e65ee
 452	624	7932956098626944	D:/Unity/_Projects/BalkanSpeak/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/3u2f6q5p/obj/arm64-v8a/libswappywrapper.so	5245e68680326a3a
 27	1461	7932956107021785	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	fe0bbfce336124bc
 21	1474	7932956107001356	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	627b3dd5323fd5de
-42	1516	7932956107517926	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	36c666903e4e65ee
-0	1520	7932956107598156	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	15450434c33aca3f
-7	1601	7932956108274496	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	13048cc6723b7880
 50	1852	7932956110950137	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	7dfad75e5bc2ac17
+0	1520	7932956107598156	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	15450434c33aca3f
 34	1877	7932956111172693	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	45023034eb62937f
-14	1978	7932956112147412	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	a6e7ed1846ff8103
 1978	2095	7932956113426813	D:/Unity/_Projects/BalkanSpeak/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/3u2f6q5p/obj/arm64-v8a/libgame.so	d35580f425367a6
+44	308	7938456414144154	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	79e66ee4f071a12e
+308	452	7938456415567338	D:/Unity/_Projects/BalkanSpeak/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/3u2f6q5p/obj/arm64-v8a/libswappywrapper.so	5245e68680326a3a
+10	1294	7938456423976946	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	fe0bbfce336124bc
+24	1295	7938456423992014	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	627b3dd5323fd5de
+5	1313	7938456424172738	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	15450434c33aca3f
+29	1333	7938456424378905	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	36c666903e4e65ee
+19	1371	7938456424762070	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	13048cc6723b7880
+33	1509	7938456426139126	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	45023034eb62937f
+15	1589	7938456426915282	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	a6e7ed1846ff8103
+39	1602	7938456427050614	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	7dfad75e5bc2ac17
+1602	1682	7938456427879921	D:/Unity/_Projects/BalkanSpeak/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/3u2f6q5p/obj/arm64-v8a/libgame.so	d35580f425367a6
