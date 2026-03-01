@@ -164,6 +164,11 @@ namespace BalkanSpeak.Quiz
             InitializeModule();
         }
 
+        private void OnEnable()
+        {
+            InitializeModule();
+        }
+
         public void InitializeModule()
         {
             if (initialized)

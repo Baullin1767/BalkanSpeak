@@ -128,6 +128,11 @@ namespace BalkanSpeak.CompareTranslation
             InitializeModule();
         }
 
+        private void OnEnable()
+        {
+            InitializeModule();
+        }
+
         public void InitializeModule()
         {
             if (initialized)

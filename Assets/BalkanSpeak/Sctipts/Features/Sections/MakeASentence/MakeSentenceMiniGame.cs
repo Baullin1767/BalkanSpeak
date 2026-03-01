@@ -135,6 +135,11 @@ namespace BalkanSpeak.MakeSentence
             InitializeModule();
         }
 
+        private void OnEnable()
+        {
+            InitializeModule();
+        }
+
         public void InitializeModule()
         {
             if (initialized)
