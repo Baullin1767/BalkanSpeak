@@ -14,6 +14,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     [SerializeField] private string placeholderTextName = "PlaceholderText";
     [SerializeField] private string backToMenuButtonName = "BackToMenuButton";
     [SerializeField] private string changeTopicButtonName = "ChangeTopicButton";
+    [SerializeField] private string changeTopicButtonText = "Change Topic";
 
     [SerializeField] private string openWordCardsButtonName = "OpenWordCardsButton";
     [SerializeField] private string openQuizButtonName = "OpenQuizButton";
@@ -40,6 +41,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     private MakeSentenceMiniGame makeSentenceModule;
     private CompareTranslationMiniGame compareTranslationModule;
     private TopicSelectionManager topicSelectionModule;
+    private bool hasConfirmedTopics;
     private bool initialized;
 
     private void Start()
@@ -77,6 +79,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         placeholderText = FindComponentByName<TextMeshProUGUI>(placeholderTextName);
         backToMenuButton = FindComponentByName<Button>(backToMenuButtonName);
         changeTopicButton = FindComponentByName<Button>(changeTopicButtonName);
+        EnsureChangeTopicButton();
 
         openWordCardsButton = FindComponentByName<Button>(openWordCardsButtonName);
         openQuizButton = FindComponentByName<Button>(openQuizButtonName);
@@ -198,6 +201,43 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         RebindButton(changeTopicButton, ShowTopicSelection);
     }
 
+    private void EnsureChangeTopicButton()
+    {
+        if (changeTopicButton != null || backToMenuButton == null)
+        {
+            return;
+        }
+
+        Transform parent = backToMenuButton.transform.parent;
+        if (parent == null)
+        {
+            return;
+        }
+
+        GameObject clone = Instantiate(backToMenuButton.gameObject, parent);
+        clone.name = changeTopicButtonName;
+
+        RectTransform backRect = backToMenuButton.GetComponent<RectTransform>();
+        RectTransform cloneRect = clone.GetComponent<RectTransform>();
+        if (backRect != null && cloneRect != null)
+        {
+            cloneRect.anchorMin = backRect.anchorMin;
+            cloneRect.anchorMax = backRect.anchorMax;
+            cloneRect.pivot = backRect.pivot;
+            cloneRect.sizeDelta = backRect.sizeDelta;
+            cloneRect.anchoredPosition = backRect.anchoredPosition + new Vector2(0f, -backRect.rect.height - 20f);
+        }
+
+        TextMeshProUGUI label = clone.GetComponentInChildren<TextMeshProUGUI>(true);
+        if (label != null)
+        {
+            label.text = changeTopicButtonText;
+        }
+
+        changeTopicButton = clone.GetComponent<Button>();
+        clone.SetActive(false);
+    }
+
     private static void RebindButton(Button button, UnityEngine.Events.UnityAction callback)
     {
         if (button == null)
@@ -211,6 +251,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
 
     private void OnTopicsConfirmed()
     {
+        hasConfirmedTopics = true;
         ResetAllModules();
         ShowMainMenu();
     }
@@ -243,6 +284,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, false);
+        SetActiveSafe(changeTopicButton == null ? null : changeTopicButton.gameObject, false);
 
         if (wordCardsModule != null)
         {
@@ -276,6 +318,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, true);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, false);
+        SetActiveSafe(changeTopicButton == null ? null : changeTopicButton.gameObject, hasConfirmedTopics);
 
         if (topicSelectionModule != null)
         {
@@ -308,6 +351,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
+        SetActiveSafe(changeTopicButton == null ? null : changeTopicButton.gameObject, hasConfirmedTopics);
 
         if (topicSelectionModule != null)
         {
@@ -340,6 +384,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
+        SetActiveSafe(changeTopicButton == null ? null : changeTopicButton.gameObject, hasConfirmedTopics);
 
         if (topicSelectionModule != null)
         {
@@ -372,6 +417,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
+        SetActiveSafe(changeTopicButton == null ? null : changeTopicButton.gameObject, hasConfirmedTopics);
 
         if (topicSelectionModule != null)
         {
@@ -404,6 +450,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
+        SetActiveSafe(changeTopicButton == null ? null : changeTopicButton.gameObject, hasConfirmedTopics);
 
         if (topicSelectionModule != null)
         {
@@ -436,6 +483,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, true);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
+        SetActiveSafe(changeTopicButton == null ? null : changeTopicButton.gameObject, hasConfirmedTopics);
 
         if (topicSelectionModule != null)
         {
