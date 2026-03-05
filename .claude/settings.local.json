@@ -14,7 +14,8 @@
       "WebFetch(domain:44serbia.ru)",
       "WebSearch",
       "Bash(find:*)",
-      "Bash(tail:*)"
+      "Bash(tail:*)",
+      "Bash(python:*)"
     ]
   }
 }
