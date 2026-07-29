@@ -334,14 +334,18 @@ namespace BalkanSpeak.Quiz
                 ArchiveUpdateResult archiveResult = UserArchiveService.RegisterCorrectSentence(
                     $"quiz:{currentQuestion.Id}",
                     BuildResolvedSentence(currentQuestion));
+                TopicActivityUpdateResult progress = TopicProgressService.RecordSelectedActivity(
+                    TopicActivity.Quiz,
+                    currentQuestion.Id);
+                string progressFeedback = TopicProgressService.FormatProgressFeedback(progress);
 
                 if (archiveResult.AddedToArchive)
                 {
-                    SetStatus("Correct! Sentence added to archive.", false);
+                    SetStatus("Correct! Sentence added to archive." + progressFeedback, false);
                 }
                 else
                 {
-                    SetStatus("Correct!", false);
+                    SetStatus("Correct!" + progressFeedback, false);
                 }
             }
             else
@@ -407,17 +411,37 @@ namespace BalkanSpeak.Quiz
                 return;
             }
 
-            int nextIndex = UnityEngine.Random.Range(0, questions.Count);
-            if (avoidCurrentQuestion && questions.Count > 1 && currentQuestion != null)
+            List<int> selectionPool = new List<int>();
+            for (int i = 0; i < questions.Count; i++)
+            {
+                if (!TopicProgressService.IsSelectedActivityItemRecorded(
+                        TopicActivity.Quiz,
+                        questions[i].Id))
+                {
+                    selectionPool.Add(i);
+                }
+            }
+
+            if (selectionPool.Count == 0)
+            {
+                for (int i = 0; i < questions.Count; i++)
+                {
+                    selectionPool.Add(i);
+                }
+            }
+
+            int selectedPoolIndex = UnityEngine.Random.Range(0, selectionPool.Count);
+            if (avoidCurrentQuestion && selectionPool.Count > 1 && currentQuestion != null)
             {
                 int guard = 0;
-                while (questions[nextIndex].Id == currentQuestion.Id && guard < 20)
+                while (questions[selectionPool[selectedPoolIndex]].Id == currentQuestion.Id && guard < 20)
                 {
-                    nextIndex = UnityEngine.Random.Range(0, questions.Count);
+                    selectedPoolIndex = UnityEngine.Random.Range(0, selectionPool.Count);
                     guard++;
                 }
             }
 
+            int nextIndex = selectionPool[selectedPoolIndex];
             currentQuestion = questions[nextIndex];
             answerLocked = false;
             ShuffleDisplayedOptionOrder();

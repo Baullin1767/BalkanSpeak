@@ -278,18 +278,31 @@ namespace BalkanSpeak.MakeSentence
                 return;
             }
 
-            int selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
-            if (avoidCurrentPuzzle && availableIndices.Count > 1 && currentPuzzle != null)
+            List<int> progressCandidates = new List<int>();
+            for (int i = 0; i < availableIndices.Count; i++)
+            {
+                int puzzleIndex = availableIndices[i];
+                if (!TopicProgressService.IsSelectedActivityItemRecorded(
+                        TopicActivity.MakeSentence,
+                        puzzles[puzzleIndex].Id))
+                {
+                    progressCandidates.Add(puzzleIndex);
+                }
+            }
+
+            List<int> selectionPool = progressCandidates.Count > 0 ? progressCandidates : availableIndices;
+            int selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
+            if (avoidCurrentPuzzle && selectionPool.Count > 1 && currentPuzzle != null)
             {
                 int guard = 0;
-                while (puzzles[availableIndices[selectedAvailableIndex]].Id == currentPuzzle.Id && guard < 20)
+                while (puzzles[selectionPool[selectedAvailableIndex]].Id == currentPuzzle.Id && guard < 20)
                 {
-                    selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
+                    selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
                     guard++;
                 }
             }
 
-            int nextIndex = availableIndices[selectedAvailableIndex];
+            int nextIndex = selectionPool[selectedAvailableIndex];
             currentPuzzle = puzzles[nextIndex];
             selectedTokenIndices.Clear();
             BuildWordBankForCurrentPuzzle();
@@ -468,14 +481,18 @@ namespace BalkanSpeak.MakeSentence
                     $"makesentence:{currentPuzzle.Id}",
                     resolvedSentence,
                     currentPuzzle.Prompt);
+                TopicActivityUpdateResult progress = TopicProgressService.RecordSelectedActivity(
+                    TopicActivity.MakeSentence,
+                    currentPuzzle.Id);
+                string progressFeedback = TopicProgressService.FormatProgressFeedback(progress);
 
                 if (archiveResult.AddedToArchive)
                 {
-                    SetStatus("Correct sentence! Added to archive.", false);
+                    SetStatus("Correct sentence! Added to archive." + progressFeedback, false);
                 }
                 else
                 {
-                    SetStatus("Correct sentence!", false);
+                    SetStatus("Correct sentence!" + progressFeedback, false);
                 }
             }
             else

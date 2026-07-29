@@ -348,6 +348,12 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
 
     public void ShowWordCards()
     {
+        if (!CanOpenSelectedTopics())
+        {
+            ShowTopicSelection();
+            return;
+        }
+
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
@@ -381,6 +387,12 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
 
     public void ShowQuiz()
     {
+        if (!CanOpenSelectedTopics())
+        {
+            ShowTopicSelection();
+            return;
+        }
+
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
@@ -414,6 +426,12 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
 
     public void ShowMakeSentence()
     {
+        if (!CanOpenSelectedTopics())
+        {
+            ShowTopicSelection();
+            return;
+        }
+
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
@@ -447,6 +465,12 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
 
     public void ShowCompareTranslation()
     {
+        if (!CanOpenSelectedTopics())
+        {
+            ShowTopicSelection();
+            return;
+        }
+
         SetActiveSafe(mainMenuPanel, false);
         SetActiveSafe(placeholderPanel, false);
         SetActiveSafe(backToMenuButton == null ? null : backToMenuButton.gameObject, true);
@@ -514,6 +538,12 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         {
             placeholderText.text = $"{gameName}\nComing soon";
         }
+    }
+
+    private static bool CanOpenSelectedTopics()
+    {
+        return TopicSelectionState.HasSelection
+               && TopicProgressService.AreAllUnlocked(TopicSelectionState.SelectedTopics);
     }
 
     private GameObject FindObjectByName(string objectName)

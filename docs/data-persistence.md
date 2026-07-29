@@ -120,6 +120,27 @@ Resources.Load<TConfig>(path)
 
 ## User Data Persistence
 
+### Topic Progress
+
+Topic unlock and per-activity completion data is stored separately from the
+archive:
+
+```
+{Application.persistentDataPath}/balkanspeak_topic_progress.json
+```
+
+The JSON uses stable topic IDs and stable content-record IDs. It stores
+unlocked topic IDs, completed topic IDs, and the unique item IDs credited for
+each mini-game track. Writes use a temporary file and keep a `.bak` copy of
+the previous valid state. A missing, empty, or older file safely defaults to
+all `AlwaysUnlocked` topics plus the first topic of every sequential category.
+Unknown IDs are preserved but never grant access to a registered locked topic.
+
+Adding or renaming content does not reset completed topics because completion
+is keyed by topic ID (`podo-day-01` … `podo-day-30`), not by Russian display
+text. Existing archive and `wordcards_user_words.json` data are not migrated
+or rewritten by this system.
+
 ### UserWordStorage
 
 **File:** `Core/Infrastructure/WordCards/UserWordStorage.cs` (87 lines)

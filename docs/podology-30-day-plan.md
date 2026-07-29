@@ -11,15 +11,17 @@ The podology course mirrors the 30-day plan at the end of
 with complete content for WordCards, Quiz, MakeSentence, and
 CompareTranslation.
 
-No unlock logic is implemented here. The ordered entries in
-`topic_registry.asset`, numeric topic IDs, and folder names provide the stable
-sequence for a later progression feature.
+The ordered entries in `topic_registry.asset` are now the canonical
+progression sequence. Each entry carries an explicit category, order, and
+unlock mode; runtime code never infers progression from display names or
+folder names. See [Topic Categories & Progression](./topic-progression.md).
 
 ## Data Contract
 
 - Topic IDs: `podo-day-01` … `podo-day-30`
 - Resource folders: `Topics/PodoDay01` … `Topics/PodoDay30`
 - Registry order: days 01–30 immediately after the legacy topics
+- Category: `Podology`; unlock mode: `Sequential`; order: 1–30
 - Standard day coverage: 12 WordCards, 4 Quiz, 4 MakeSentence, 8 pairs
 - Day 30 coverage: 12 WordCards, 5 Quiz, 5 MakeSentence, 8 pairs
 - New ID ranges: `quiz-1001` … `quiz-1295`,

@@ -283,8 +283,20 @@ namespace BalkanSpeak.WordCards
                 return;
             }
 
+            bool revealedTranslation = isFrontSide;
             isFrontSide = !isFrontSide;
             ApplyCurrentWordState();
+            if (revealedTranslation)
+            {
+                TopicActivityUpdateResult progress = TopicProgressService.RecordSelectedActivity(
+                    TopicActivity.WordCards,
+                    currentWord.Id);
+                string feedback = TopicProgressService.FormatProgressFeedback(progress);
+                if (!string.IsNullOrWhiteSpace(feedback))
+                {
+                    SetStatus("\u041F\u0435\u0440\u0435\u0432\u043E\u0434 \u043E\u0442\u043A\u0440\u044B\u0442." + feedback, false);
+                }
+            }
         }
 
         private void OnNextWordClicked()
@@ -359,18 +371,31 @@ namespace BalkanSpeak.WordCards
                 return;
             }
 
-            int selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
-            if (avoidCurrentWord && availableIndices.Count > 1 && currentWord != null)
+            List<int> progressCandidates = new List<int>();
+            for (int i = 0; i < availableIndices.Count; i++)
+            {
+                int wordIndex = availableIndices[i];
+                if (!TopicProgressService.IsSelectedActivityItemRecorded(
+                        TopicActivity.WordCards,
+                        words[wordIndex].Id))
+                {
+                    progressCandidates.Add(wordIndex);
+                }
+            }
+
+            List<int> selectionPool = progressCandidates.Count > 0 ? progressCandidates : availableIndices;
+            int selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
+            if (avoidCurrentWord && selectionPool.Count > 1 && currentWord != null)
             {
                 int safeGuard = 0;
-                while (words[availableIndices[selectedAvailableIndex]].Id == currentWord.Id && safeGuard < 20)
+                while (words[selectionPool[selectedAvailableIndex]].Id == currentWord.Id && safeGuard < 20)
                 {
-                    selectedAvailableIndex = UnityEngine.Random.Range(0, availableIndices.Count);
+                    selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
                     safeGuard++;
                 }
             }
 
-            int nextIndex = availableIndices[selectedAvailableIndex];
+            int nextIndex = selectionPool[selectedAvailableIndex];
             currentWord = words[nextIndex];
             isFrontSide = true;
             currentCardButton.interactable = true;

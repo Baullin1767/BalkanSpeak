@@ -291,13 +291,27 @@ namespace BalkanSpeak.CompareTranslation
 
             activeRowCount = Mathf.Min(RowsPerRound, allPairs.Count);
             currentRoundPairs.Clear();
-            List<int> pool = new List<int>(allPairs.Count);
+            List<int> unseenPool = new List<int>(allPairs.Count);
+            List<int> seenPool = new List<int>(allPairs.Count);
             for (int i = 0; i < allPairs.Count; i++)
             {
-                pool.Add(i);
+                if (TopicProgressService.IsSelectedActivityItemRecorded(
+                        TopicActivity.CompareTranslation,
+                        allPairs[i].Id))
+                {
+                    seenPool.Add(i);
+                }
+                else
+                {
+                    unseenPool.Add(i);
+                }
             }
 
-            Shuffle(pool);
+            Shuffle(unseenPool);
+            Shuffle(seenPool);
+            List<int> pool = new List<int>(allPairs.Count);
+            pool.AddRange(unseenPool);
+            pool.AddRange(seenPool);
             for (int i = 0; i < activeRowCount; i++)
             {
                 currentRoundPairs.Add(allPairs[pool[i]]);
@@ -391,21 +405,20 @@ namespace BalkanSpeak.CompareTranslation
                     $"compare:{matchedPair.Id}",
                     matchedPair.Serbian,
                     matchedPair.Russian);
-
-                if (archiveResult.AddedToArchive)
-                {
-                    SetStatus("Correct match. Word added to archive.", false);
-                }
-                else
-                {
-                    SetStatus("Correct match.", false);
-                }
+                TopicActivityUpdateResult progress = TopicProgressService.RecordSelectedActivity(
+                    TopicActivity.CompareTranslation,
+                    matchedPair.Id);
+                string progressFeedback = TopicProgressService.FormatProgressFeedback(progress);
+                string successMessage = archiveResult.AddedToArchive
+                    ? "Correct match. Word added to archive."
+                    : "Correct match.";
 
                 if (IsRoundComplete())
                 {
-                    SetStatus("Round complete. Press Next Round.", false);
+                    successMessage = "Round complete. Press Next Round.";
                 }
 
+                SetStatus(successMessage + progressFeedback, false);
                 selectedLeftIndex = -1;
                 selectedRightIndex = -1;
                 wrongLeftIndex = -1;

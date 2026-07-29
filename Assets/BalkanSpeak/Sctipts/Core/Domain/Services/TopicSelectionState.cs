@@ -14,9 +14,23 @@ namespace BalkanSpeak.Topics
         public static void SetSelection(IEnumerable<TopicEntry> topics)
         {
             selectedTopics.Clear();
-            if (topics != null)
+            if (topics == null)
             {
-                selectedTopics.AddRange(topics);
+                return;
+            }
+
+            HashSet<string> selectedIds = new HashSet<string>(System.StringComparer.Ordinal);
+            foreach (TopicEntry requestedTopic in topics)
+            {
+                if (requestedTopic == null
+                    || !TopicProgressService.TryGetTopic(requestedTopic.Id, out TopicEntry canonicalTopic)
+                    || !TopicProgressService.IsUnlocked(canonicalTopic)
+                    || !selectedIds.Add(canonicalTopic.Id))
+                {
+                    continue;
+                }
+
+                selectedTopics.Add(canonicalTopic);
             }
         }
 

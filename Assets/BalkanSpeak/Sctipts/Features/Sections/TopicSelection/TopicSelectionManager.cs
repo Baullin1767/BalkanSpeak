@@ -17,11 +17,13 @@ namespace BalkanSpeak.Topics
         [SerializeField] private string confirmButtonText = "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C";
         [SerializeField] private Color toggleOnColor = new Color(0.22f, 0.52f, 0.28f, 1f);
         [SerializeField] private Color toggleOffColor = new Color(0.17f, 0.38f, 0.56f, 1f);
+        [SerializeField] private Color toggleLockedColor = new Color(0.18f, 0.20f, 0.23f, 0.85f);
 
         private TopicRegistry registry;
         private readonly List<TopicToggle> toggles = new List<TopicToggle>();
         private Button confirmButton;
         private TextMeshProUGUI confirmButtonLabel;
+        private TextMeshProUGUI progressHint;
         private bool initialized;
 
         public event Action OnTopicsConfirmed;
@@ -50,13 +52,21 @@ namespace BalkanSpeak.Topics
             }
 
             BindUiEvents();
+            TopicProgressService.ProgressChanged -= OnProgressChanged;
+            TopicProgressService.ProgressChanged += OnProgressChanged;
             UpdateStartButtonState();
+        }
+
+        private void OnDestroy()
+        {
+            TopicProgressService.ProgressChanged -= OnProgressChanged;
         }
 
         public void ResetModule()
         {
             for (int i = 0; i < toggles.Count; i++)
             {
+                toggles[i].IsUnlocked = TopicProgressService.IsUnlocked(toggles[i].Topic);
                 toggles[i].IsSelected = false;
                 UpdateToggleVisual(toggles[i]);
             }
@@ -118,6 +128,16 @@ namespace BalkanSpeak.Topics
             panelLayout.childForceExpandHeight = false;
 
             CreateTextElement("TopicSelectionTitle", panelObject.transform, title, font, 40, TextAnchor.MiddleCenter, Color.white, 80f);
+            progressHint = CreateTextObject(
+                "TopicProgressHint",
+                panelObject.transform,
+                "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043E\u0434\u043D\u0443 \u0438\u043B\u0438 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0445 \u0442\u0435\u043C.",
+                font,
+                24,
+                TextAnchor.MiddleCenter);
+            progressHint.color = new Color(0.82f, 0.9f, 1f, 1f);
+            LayoutElement progressHintLayout = progressHint.gameObject.AddComponent<LayoutElement>();
+            progressHintLayout.preferredHeight = 72f;
 
             GameObject scrollArea = CreateUiObject("TopicScrollArea", panelObject.transform);
             LayoutElement scrollLayout = scrollArea.AddComponent<LayoutElement>();
@@ -163,10 +183,26 @@ namespace BalkanSpeak.Topics
 
             if (registry != null)
             {
-                for (int i = 0; i < registry.Topics.Count; i++)
+                TopicCategory[] categories =
                 {
-                    TopicEntry topic = registry.Topics[i];
-                    CreateTopicToggle(content.transform, font, topic, i);
+                    TopicCategory.Everyday,
+                    TopicCategory.Podology
+                };
+
+                for (int categoryIndex = 0; categoryIndex < categories.Length; categoryIndex++)
+                {
+                    TopicCategory category = categories[categoryIndex];
+                    List<TopicEntry> categoryTopics = registry.GetTopics(category);
+                    if (categoryTopics.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    CreateCategoryHeader(content.transform, font, TopicEntry.GetCategoryNameRussian(category));
+                    for (int i = 0; i < categoryTopics.Count; i++)
+                    {
+                        CreateTopicToggle(content.transform, font, categoryTopics[i]);
+                    }
                 }
             }
 
@@ -186,7 +222,22 @@ namespace BalkanSpeak.Topics
             confirmButton.onClick.AddListener(OnConfirmClicked);
         }
 
-        private void CreateTopicToggle(Transform parent, TMP_FontAsset font, TopicEntry topic, int index)
+        private void CreateCategoryHeader(Transform parent, TMP_FontAsset font, string categoryName)
+        {
+            TextMeshProUGUI header = CreateTextObject(
+                "CategoryHeader",
+                parent,
+                categoryName,
+                font,
+                32,
+                TextAnchor.MiddleLeft);
+            header.color = new Color(0.95f, 0.82f, 0.42f, 1f);
+            LayoutElement layout = header.gameObject.AddComponent<LayoutElement>();
+            layout.preferredHeight = 70f;
+            layout.minHeight = 60f;
+        }
+
+        private void CreateTopicToggle(Transform parent, TMP_FontAsset font, TopicEntry topic)
         {
             GameObject buttonObj = CreateUiObject($"TopicToggle_{topic.Id}", parent);
             Image background = buttonObj.AddComponent<Image>();
@@ -199,14 +250,17 @@ namespace BalkanSpeak.Topics
             layout.preferredHeight = 160f;
             layout.minHeight = 80f;
 
-            TextMeshProUGUI label = CreateTextObject("Label", buttonObj.transform, topic.NameRussian, font, 55, TextAnchor.MiddleCenter);
+            TextMeshProUGUI label = CreateTextObject("Label", buttonObj.transform, topic.NameRussian, font, 44, TextAnchor.MiddleCenter);
             label.color = Color.white;
+            label.richText = true;
             StretchRect(label.rectTransform);
 
             TopicToggle toggle = new TopicToggle(topic, button, background, label);
             toggles.Add(toggle);
+            toggle.IsUnlocked = TopicProgressService.IsUnlocked(topic);
+            UpdateToggleVisual(toggle);
 
-            int capturedIndex = index;
+            int capturedIndex = toggles.Count - 1;
             button.onClick.AddListener(() => OnToggleClicked(capturedIndex));
         }
 
@@ -218,6 +272,13 @@ namespace BalkanSpeak.Topics
             }
 
             TopicToggle toggle = toggles[index];
+            if (!toggle.IsUnlocked)
+            {
+                SetProgressHint(
+                    $"\u0422\u0435\u043C\u0430 \u00AB{toggle.Topic.NameRussian}\u00BB \u043F\u043E\u043A\u0430 \u0437\u0430\u043A\u0440\u044B\u0442\u0430. \u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u0435 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0439 \u0434\u0435\u043D\u044C.");
+                return;
+            }
+
             toggle.IsSelected = !toggle.IsSelected;
             UpdateToggleVisual(toggle);
             UpdateStartButtonState();
@@ -225,9 +286,45 @@ namespace BalkanSpeak.Topics
 
         private void UpdateToggleVisual(TopicToggle toggle)
         {
+            if (!toggle.IsUnlocked)
+            {
+                toggle.IsSelected = false;
+                if (toggle.Background != null)
+                {
+                    toggle.Background.color = toggleLockedColor;
+                }
+
+                if (toggle.Button != null)
+                {
+                    toggle.Button.interactable = false;
+                }
+
+                if (toggle.Label != null)
+                {
+                    toggle.Label.color = new Color(0.68f, 0.7f, 0.74f, 1f);
+                    toggle.Label.text =
+                        $"\uD83D\uDD12 {toggle.Topic.NameRussian}\n<size=70%>\u0417\u0430\u043A\u0440\u044B\u0442\u043E: \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u0435 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0439 \u0434\u0435\u043D\u044C</size>";
+                }
+
+                return;
+            }
+
+            if (toggle.Button != null)
+            {
+                toggle.Button.interactable = true;
+            }
+
             if (toggle.Background != null)
             {
                 toggle.Background.color = toggle.IsSelected ? toggleOnColor : toggleOffColor;
+            }
+
+            if (toggle.Label != null)
+            {
+                toggle.Label.color = Color.white;
+                toggle.Label.text = TopicProgressService.IsCompleted(toggle.Topic)
+                    ? $"\u2713 {toggle.Topic.NameRussian}"
+                    : toggle.Topic.NameRussian;
             }
         }
 
@@ -246,6 +343,15 @@ namespace BalkanSpeak.Topics
             if (confirmButton != null)
             {
                 confirmButton.interactable = anySelected;
+            }
+
+            if (anySelected)
+            {
+                SetProgressHint("\u0412\u044B\u0431\u043E\u0440 \u0433\u043E\u0442\u043E\u0432. \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u00AB\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C\u00BB.");
+            }
+            else
+            {
+                SetProgressHint("\u0417\u0430\u043A\u0440\u044B\u0442\u044B\u0435 \u0434\u043D\u0438 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u043F\u043E \u043E\u0434\u043D\u043E\u043C\u0443 \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0433\u043E \u0434\u043D\u044F.");
             }
         }
 
@@ -272,7 +378,34 @@ namespace BalkanSpeak.Topics
             }
 
             TopicSelectionState.SetSelection(selected);
+            if (!TopicSelectionState.HasSelection)
+            {
+                SetProgressHint("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C \u0432\u044B\u0431\u043E\u0440. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u0443\u044E \u0442\u0435\u043C\u0443.");
+                UpdateStartButtonState();
+                return;
+            }
+
             OnTopicsConfirmed?.Invoke();
+        }
+
+        private void OnProgressChanged()
+        {
+            for (int i = 0; i < toggles.Count; i++)
+            {
+                toggles[i].IsUnlocked = TopicProgressService.IsUnlocked(toggles[i].Topic);
+                UpdateToggleVisual(toggles[i]);
+            }
+
+            UpdateStartButtonState();
+            SetProgressHint("\u041F\u0440\u043E\u0433\u0440\u0435\u0441\u0441 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D. \u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0434\u0435\u043D\u044C \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D.");
+        }
+
+        private void SetProgressHint(string message)
+        {
+            if (progressHint != null)
+            {
+                progressHint.text = message;
+            }
         }
 
         private void CreateTextElement(
@@ -431,6 +564,7 @@ namespace BalkanSpeak.Topics
                 Background = background;
                 Label = label;
                 IsSelected = false;
+                IsUnlocked = true;
             }
 
             public TopicEntry Topic { get; }
@@ -438,6 +572,7 @@ namespace BalkanSpeak.Topics
             public Image Background { get; }
             public TextMeshProUGUI Label { get; }
             public bool IsSelected { get; set; }
+            public bool IsUnlocked { get; set; }
         }
     }
 }
