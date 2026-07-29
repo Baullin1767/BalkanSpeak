@@ -95,7 +95,7 @@ namespace BalkanSpeak.MakeSentence
                         string.Join("\u001f", source.Words))
                     : source.Id.Trim();
 
-                string prompt = string.IsNullOrWhiteSpace(source.Prompt) ? "Arrange the sentence:" : source.Prompt.Trim();
+            string prompt = string.IsNullOrWhiteSpace(source.Prompt) ? "Составьте предложение:" : source.Prompt.Trim();
                 string[] words = new string[source.Words.Length];
                 for (int j = 0; j < source.Words.Length; j++)
                 {
@@ -112,7 +112,7 @@ namespace BalkanSpeak.MakeSentence
     public sealed class MakeSentenceMiniGame : MonoBehaviour
     {
         [SerializeField] private string configResourcePath = "MakeSentence/puzzles";
-        [SerializeField] private string title = "Make a Sentence";
+        [SerializeField] private string title = "Составь предложение";
         [SerializeField] private Color tokenDefaultColor = new Color(0.17f, 0.38f, 0.56f, 1f);
         [SerializeField] private Color tokenUsedColor = new Color(0.10f, 0.24f, 0.36f, 1f);
 
@@ -287,8 +287,8 @@ namespace BalkanSpeak.MakeSentence
                 selectedTokenIndices.Clear();
                 ClearTokenWidgets();
                 sentenceLineText.text = "-";
-                promptText.text = "No valid sentences configured.";
-                SetStatus("Sentence selection is unavailable.", true);
+                promptText.text = "Нет корректно настроенных предложений.";
+                SetStatus("Не удалось выбрать предложение.", true);
                 undoButton.interactable = false;
                 clearButton.interactable = false;
                 nextSentenceButton.interactable = false;
@@ -299,7 +299,7 @@ namespace BalkanSpeak.MakeSentence
             selectedTokenIndices.Clear();
             BuildWordBankForCurrentPuzzle();
             UpdateSentenceLine();
-            SetStatus("Tap words in correct order.", false);
+            SetStatus("Нажимайте на слова в правильном порядке.", false);
             promptText.text = currentPuzzle.Prompt;
             undoButton.interactable = false;
             clearButton.interactable = false;
@@ -312,8 +312,8 @@ namespace BalkanSpeak.MakeSentence
             selectedTokenIndices.Clear();
             ClearTokenWidgets();
             sentenceLineText.text = "-";
-            promptText.text = "No make-sentence puzzles configured.";
-            SetStatus("Add puzzles to Assets/Resources/MakeSentence/puzzles.asset", true);
+            promptText.text = "Предложения для мини-игры не настроены.";
+            SetStatus("Добавьте предложения в настройки мини-игры.", true);
             undoButton.interactable = false;
             clearButton.interactable = false;
             nextSentenceButton.interactable = false;
@@ -403,7 +403,7 @@ namespace BalkanSpeak.MakeSentence
             selectedTokenIndices.RemoveAt(selectedTokenIndices.Count - 1);
             UpdateTokenButtonsState();
             UpdateSentenceLine();
-            SetStatus("Keep going.", false);
+            SetStatus("Продолжайте.", false);
             undoButton.interactable = selectedTokenIndices.Count > 0;
             clearButton.interactable = selectedTokenIndices.Count > 0;
         }
@@ -418,7 +418,7 @@ namespace BalkanSpeak.MakeSentence
             selectedTokenIndices.Clear();
             UpdateTokenButtonsState();
             UpdateSentenceLine();
-            SetStatus("Selection cleared.", false);
+            SetStatus("Выбор очищен.", false);
             undoButton.interactable = false;
             clearButton.interactable = false;
         }
@@ -456,11 +456,11 @@ namespace BalkanSpeak.MakeSentence
 
                 if (archiveResult.AddedToArchive)
                 {
-                    SetStatus("Correct sentence! Mastered; review scheduled." + progressFeedback, false);
+                    SetStatus("Предложение составлено правильно! Оно изучено и запланировано для повторения." + progressFeedback, false);
                 }
                 else
                 {
-                    SetStatus("Correct sentence!" + progressFeedback, false);
+                    SetStatus("Предложение составлено правильно!" + progressFeedback, false);
                 }
             }
             else
@@ -469,7 +469,7 @@ namespace BalkanSpeak.MakeSentence
                     ReviewItemKey.MakeSentence(currentPuzzle.Id),
                     string.Join(" ", currentPuzzle.Words),
                     currentPuzzle.Prompt);
-                SetStatus("Wrong order. Use Undo/Clear or Next.", true);
+                SetStatus("Неверный порядок. Используйте «Отменить», «Очистить» или перейдите к следующему предложению.", true);
             }
         }
 
@@ -591,7 +591,7 @@ namespace BalkanSpeak.MakeSentence
             CreateText(
                 "PromptText",
                 panelObject.transform,
-                "Arrange the sentence:",
+                "Составьте предложение:",
                 font,
                 30,
                 TextAnchor.MiddleCenter,
@@ -608,9 +608,9 @@ namespace BalkanSpeak.MakeSentence
             controlsLayout.childForceExpandWidth = true;
             controlsLayout.childForceExpandHeight = false;
 
-            undoButton = CreateActionButton(controlsRow.transform, "UndoButton", "Undo", font);
-            clearButton = CreateActionButton(controlsRow.transform, "ClearButton", "Clear", font);
-            nextSentenceButton = CreateActionButton(controlsRow.transform, "NextSentenceButton", "Next Sentence", font);
+            undoButton = CreateActionButton(controlsRow.transform, "UndoButton", "Отменить", font);
+            clearButton = CreateActionButton(controlsRow.transform, "ClearButton", "Очистить", font);
+            nextSentenceButton = CreateActionButton(controlsRow.transform, "NextSentenceButton", "Следующее предложение", font);
 
             GameObject bankArea = CreateUiObject("WordBankArea", panelObject.transform);
             LayoutElement bankAreaLayout = bankArea.AddComponent<LayoutElement>();
@@ -636,7 +636,7 @@ namespace BalkanSpeak.MakeSentence
             statusText = CreateText(
                 "MakeSentenceStatusText",
                 panelObject.transform,
-                "Tap words in correct order.",
+                "Нажимайте на слова в правильном порядке.",
                 font,
                 20,
                 TextAnchor.MiddleCenter,

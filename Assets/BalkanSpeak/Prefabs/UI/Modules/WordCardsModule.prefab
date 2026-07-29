@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   seedConfigResourcePath: WordCards/seed_words
   userWordsFileName: wordcards_user_words.json
-  title: Word Cards
+  title: Карточки слов
   cardFontSize: 65
   frontColor: {r: 0.12, g: 0.26, b: 0.45, a: 1}
   backColor: {r: 0.22, g: 0.45, b: 0.22, a: 1}

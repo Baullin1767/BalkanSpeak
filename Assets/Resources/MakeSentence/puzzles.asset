@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   puzzles:
   - id: ms-01
-    prompt: 'Build: I learn Serbian every day.'
+    prompt: 'Составьте: Я учу сербский каждый день.'
     words:
     - Ja
     - ucim
@@ -22,27 +22,27 @@ MonoBehaviour:
     - svaki
     - dan
   - id: ms-02
-    prompt: 'Build: We drink coffee in the morning.'
+    prompt: 'Составьте: Мы пьём кофе утром.'
     words:
     - Mi
     - pijemo
     - kafu
     - ujutru
   - id: ms-03
-    prompt: 'Build: She writes a letter.'
+    prompt: 'Составьте: Она пишет письмо.'
     words:
     - Ona
     - pise
     - pismo
   - id: ms-04
-    prompt: 'Build: They work in school.'
+    prompt: 'Составьте: Они работают в школе.'
     words:
     - Oni
     - rade
     - u
     - skoli
   - id: ms-05
-    prompt: 'Build: You read a good book.'
+    prompt: 'Составьте: Ты читаешь хорошую книгу.'
     words:
     - Ti
     - citas

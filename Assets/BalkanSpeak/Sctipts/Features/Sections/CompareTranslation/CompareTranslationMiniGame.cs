@@ -93,7 +93,7 @@ namespace BalkanSpeak.CompareTranslation
     public sealed class CompareTranslationMiniGame : MonoBehaviour
     {
         [SerializeField] private string configResourcePath = "CompareTranslation/pairs";
-        [SerializeField] private string title = "Compare Translation";
+        [SerializeField] private string title = "Сравни перевод";
         [SerializeField] private Color defaultButtonColor = new Color(0.17f, 0.38f, 0.56f, 1f);
         [SerializeField] private Color selectedButtonColor = new Color(0.35f, 0.54f, 0.74f, 1f);
         [SerializeField] private Color correctButtonColor = new Color(0.22f, 0.52f, 0.28f, 1f);
@@ -325,7 +325,7 @@ namespace BalkanSpeak.CompareTranslation
             activeRowCount = currentRoundPairs.Count;
             if (activeRowCount == 0)
             {
-                ShowEmptyState("No valid translation pairs configured.");
+            ShowEmptyState("Нет корректно настроенных пар перевода.");
                 return;
             }
 
@@ -343,7 +343,7 @@ namespace BalkanSpeak.CompareTranslation
             wrongLeftIndex = -1;
             wrongRightIndex = -1;
 
-            SetStatus("Select a Serbian word and its Russian translation.", false);
+            SetStatus("Выберите сербское слово и его русский перевод.", false);
             if (nextRoundButton != null)
             {
                 nextRoundButton.interactable = true;
@@ -422,12 +422,12 @@ namespace BalkanSpeak.CompareTranslation
                     matchedPair.Id);
                 string progressFeedback = TopicProgressService.FormatProgressFeedback(progress);
                 string successMessage = archiveResult.AddedToArchive
-                    ? "Correct match. Word mastered; review scheduled."
-                    : "Correct match.";
+                    ? "Верная пара. Слово изучено и запланировано для повторения."
+                    : "Верная пара.";
 
                 if (IsRoundComplete())
                 {
-                    successMessage = "Round complete. Press Next Round.";
+                    successMessage = "Раунд завершён. Нажмите «Следующий раунд».";
                 }
 
                 SetStatus(successMessage + progressFeedback, false);
@@ -447,7 +447,7 @@ namespace BalkanSpeak.CompareTranslation
                 missedPair.Russian);
             selectedLeftIndex = -1;
             selectedRightIndex = -1;
-            SetStatus("Wrong match. Try again.", true);
+            SetStatus("Неверная пара. Попробуйте ещё раз.", true);
 
             if (wrongFeedbackRoutine != null)
             {
@@ -642,7 +642,7 @@ namespace BalkanSpeak.CompareTranslation
             panelLayout.childForceExpandHeight = false;
 
             CreateText("CompareTranslationTitleText", panelObject.transform, title, font, 40, TextAnchor.MiddleCenter, Color.white, 72f);
-            CreateText("CompareTranslationInstructionText", panelObject.transform, "Match Serbian words with Russian translations.", font, 24, TextAnchor.MiddleCenter, Color.white, 54f);
+            CreateText("CompareTranslationInstructionText", panelObject.transform, "Сопоставьте сербские слова с русскими переводами.", font, 24, TextAnchor.MiddleCenter, Color.white, 54f);
 
             GameObject columnsHeader = CreateUiObject("ColumnsHeader", panelObject.transform);
             HorizontalLayoutGroup headerLayout = columnsHeader.AddComponent<HorizontalLayoutGroup>();
@@ -654,8 +654,8 @@ namespace BalkanSpeak.CompareTranslation
             LayoutElement headersLayout = columnsHeader.AddComponent<LayoutElement>();
             headersLayout.preferredHeight = 44f;
 
-            CreateText("SerbianHeader", columnsHeader.transform, "Serbian", font, 24, TextAnchor.MiddleCenter, Color.white, 44f);
-            CreateText("RussianHeader", columnsHeader.transform, "Russian", font, 24, TextAnchor.MiddleCenter, Color.white, 44f);
+            CreateText("SerbianHeader", columnsHeader.transform, "Сербский", font, 24, TextAnchor.MiddleCenter, Color.white, 44f);
+            CreateText("RussianHeader", columnsHeader.transform, "Русский", font, 24, TextAnchor.MiddleCenter, Color.white, 44f);
 
             GameObject columnsRoot = CreateUiObject("ColumnsRoot", panelObject.transform);
             HorizontalLayoutGroup columnsLayout = columnsRoot.AddComponent<HorizontalLayoutGroup>();
@@ -691,14 +691,14 @@ namespace BalkanSpeak.CompareTranslation
                 CreateChoiceButton(rightColumn.transform, $"RightButton{buttonNumber}", $"RightLabel{buttonNumber}", "-", font);
             }
 
-            Button nextButton = CreateChoiceButton(panelObject.transform, "NextCompareRoundButton", "Label", "Next Round", font);
+            Button nextButton = CreateChoiceButton(panelObject.transform, "NextCompareRoundButton", "Label", "Следующий раунд", font);
             LayoutElement nextLayout = nextButton.gameObject.AddComponent<LayoutElement>();
             nextLayout.preferredHeight = 64f;
 
             CreateText(
                 "CompareTranslationStatusText",
                 panelObject.transform,
-                "Select a pair.",
+                "Выберите пару.",
                 font,
                 20,
                 TextAnchor.MiddleCenter,

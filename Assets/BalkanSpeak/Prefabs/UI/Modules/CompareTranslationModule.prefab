@@ -3569,7 +3569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   configResourcePath: CompareTranslation/pairs
-  title: Compare Translation
+  title: Сравни перевод
   defaultButtonColor: {r: 0.17, g: 0.38, b: 0.56, a: 1}
   selectedButtonColor: {r: 0.35, g: 0.54, b: 0.74, a: 1}
   correctButtonColor: {r: 0.22, g: 0.52, b: 0.28, a: 1}

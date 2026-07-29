@@ -145,7 +145,7 @@ namespace BalkanSpeak.Quiz
     public sealed class QuizMiniGame : MonoBehaviour
     {
         [SerializeField] private string configResourcePath = "Quiz/questions";
-        [SerializeField] private string title = "Quiz";
+        [SerializeField] private string title = "Викторина";
 
         [SerializeField] private Color defaultOptionColor = new Color(0.17f, 0.38f, 0.56f, 1f);
         [SerializeField] private Color correctOptionColor = new Color(0.22f, 0.52f, 0.28f, 1f);
@@ -349,11 +349,11 @@ namespace BalkanSpeak.Quiz
 
                 if (archiveResult.AddedToArchive)
                 {
-                    SetStatus("Correct! Sentence mastered; review scheduled." + progressFeedback, false);
+                    SetStatus("Правильно! Фраза изучена и запланирована для повторения." + progressFeedback, false);
                 }
                 else
                 {
-                    SetStatus("Correct!" + progressFeedback, false);
+                    SetStatus("Правильно!" + progressFeedback, false);
                 }
             }
             else
@@ -361,7 +361,7 @@ namespace BalkanSpeak.Quiz
                 UserArchiveService.RegisterIncorrectSentence(
                     ReviewItemKey.Quiz(currentQuestion.Id),
                     BuildResolvedSentence(currentQuestion));
-                SetStatus("Wrong. Try next question.", true);
+                SetStatus("Неверно. Перейдите к следующему вопросу.", true);
             }
         }
 
@@ -394,8 +394,8 @@ namespace BalkanSpeak.Quiz
             if (questions.Count == 0)
             {
                 currentQuestion = null;
-                questionText.text = "No quiz questions configured.";
-                SetStatus("Add questions to Assets/Resources/Quiz/questions.asset", true);
+                questionText.text = "Вопросы викторины не настроены.";
+                SetStatus("Добавьте вопросы в настройки викторины.", true);
                 if (nextQuestionButton != null)
                 {
                     nextQuestionButton.interactable = false;
@@ -446,8 +446,8 @@ namespace BalkanSpeak.Quiz
             if (nextIndex < 0 || nextIndex >= questions.Count)
             {
                 currentQuestion = null;
-                questionText.text = "No valid quiz questions configured.";
-                SetStatus("Quiz selection is unavailable.", true);
+                questionText.text = "Нет корректно настроенных вопросов викторины.";
+                SetStatus("Не удалось выбрать вопрос.", true);
                 return;
             }
 
@@ -455,7 +455,7 @@ namespace BalkanSpeak.Quiz
             answerLocked = false;
             ShuffleDisplayedOptionOrder();
             questionText.text = currentQuestion.SentenceWithBlank;
-            SetStatus("Choose the missing word.", false);
+            SetStatus("Выберите пропущенное слово.", false);
 
             if (nextQuestionButton != null)
             {
@@ -564,14 +564,14 @@ namespace BalkanSpeak.Quiz
                 CreateOptionButton(panelObject.transform, font, optionNumber);
             }
 
-            Button nextButton = CreateButton(panelObject.transform, "NextQuestionButton", "Next Question", font, 22);
+            Button nextButton = CreateButton(panelObject.transform, "NextQuestionButton", "Следующий вопрос", font, 22);
             LayoutElement nextLayout = nextButton.gameObject.AddComponent<LayoutElement>();
             nextLayout.preferredHeight = 64f;
 
             CreateText(
                 "QuizStatusText",
                 panelObject.transform,
-                "Choose the missing word.",
+                "Выберите пропущенное слово.",
                 font,
                 20,
                 TextAnchor.MiddleCenter,

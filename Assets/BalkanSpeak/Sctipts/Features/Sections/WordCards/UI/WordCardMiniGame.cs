@@ -15,7 +15,7 @@ namespace BalkanSpeak.WordCards
     {
         [SerializeField] private string seedConfigResourcePath = "WordCards/seed_words";
         [SerializeField] private string userWordsFileName = "wordcards_user_words.json";
-        [SerializeField] private string title = "Word Cards";
+        [SerializeField] private string title = "Карточки слов";
         [SerializeField] private int cardFontSize = 65;
         [SerializeField] private Color frontColor = new Color(0.12f, 0.26f, 0.45f, 1f);
         [SerializeField] private Color backColor = new Color(0.22f, 0.45f, 0.22f, 1f);
@@ -80,7 +80,7 @@ namespace BalkanSpeak.WordCards
 
             BindUiEvents();
             ShowRandomWord(false);
-            SetStatus($"Loaded {wordDeckService.Words.Count} words. User data: {storagePath}", false);
+            SetStatus($"Загружено слов: {wordDeckService.Words.Count}.", false);
         }
 
         public void ResetModule()
@@ -225,14 +225,14 @@ namespace BalkanSpeak.WordCards
             actionRowElement.preferredHeight = 64f;
             actionRowElement.minHeight = 64f;
 
-            nextWordButton = CreateButton(actionRow.transform, "NextWordButton", "Next Word", out TextMeshProUGUI nextWordLabel);
+            nextWordButton = CreateButton(actionRow.transform, "NextWordButton", "Следующее слово", out TextMeshProUGUI nextWordLabel);
             nextWordLabel.fontSize = 35;
             LayoutElement nextButtonLayout = nextWordButton.gameObject.AddComponent<LayoutElement>();
             nextButtonLayout.preferredHeight = 100f;
             nextButtonLayout.minHeight = 100f;
             nextButtonLayout.flexibleWidth = 1f;
 
-            addToArchiveButton = CreateButton(actionRow.transform, "AddToArchiveButton", "Add to Archive", out TextMeshProUGUI archiveLabel);
+            addToArchiveButton = CreateButton(actionRow.transform, "AddToArchiveButton", "Добавить в архив", out TextMeshProUGUI archiveLabel);
             archiveLabel.fontSize = 35;
             LayoutElement archiveButtonLayout = addToArchiveButton.gameObject.AddComponent<LayoutElement>();
             archiveButtonLayout.preferredHeight = 100f;
@@ -250,7 +250,7 @@ namespace BalkanSpeak.WordCards
             sectionLayout.childControlHeight = true;
             sectionLayout.childForceExpandHeight = false;
 
-            TextMeshProUGUI sectionTitle = CreateText("AddTitle", addSection.transform, "Add New Word", 26, TextAnchor.MiddleCenter);
+            TextMeshProUGUI sectionTitle = CreateText("AddTitle", addSection.transform, "Добавить новое слово", 26, TextAnchor.MiddleCenter);
             sectionTitle.color = new Color(0.9f, 0.95f, 1f, 1f);
 
             GameObject inputRow = CreateUiObject("InputRow", addSection.transform);
@@ -261,16 +261,16 @@ namespace BalkanSpeak.WordCards
             inputRowLayout.childForceExpandWidth = true;
             inputRowLayout.childForceExpandHeight = false;
 
-            serbianInput = CreateInputField(inputRow.transform, "SerbianInput", "Serbian word");
-            russianInput = CreateInputField(inputRow.transform, "RussianInput", "Russian translation");
+            serbianInput = CreateInputField(inputRow.transform, "SerbianInput", "Сербское слово");
+            russianInput = CreateInputField(inputRow.transform, "RussianInput", "Русский перевод");
 
-            addWordButton = CreateButton(inputRow.transform, "AddWordButton", "Add Word", out TextMeshProUGUI buttonText);
+            addWordButton = CreateButton(inputRow.transform, "AddWordButton", "Добавить слово", out TextMeshProUGUI buttonText);
             buttonText.fontSize = 20;
             LayoutElement addButtonLayout = addWordButton.gameObject.AddComponent<LayoutElement>();
             addButtonLayout.preferredWidth = 180f;
             addButtonLayout.minHeight = 54f;
 
-            statusText = CreateText("StatusText", addSection.transform, "Ready", 18, TextAnchor.MiddleCenter);
+            statusText = CreateText("StatusText", addSection.transform, "Готово", 18, TextAnchor.MiddleCenter);
             statusText.color = new Color(0.75f, 0.98f, 0.79f, 1f);
             statusText.enableWordWrapping = true;
             statusText.overflowMode = TextOverflowModes.Truncate;
@@ -308,7 +308,7 @@ namespace BalkanSpeak.WordCards
         {
             if (currentWord == null)
             {
-                SetStatus("No word selected.", true);
+                SetStatus("Слово не выбрано.", true);
                 return;
             }
 
@@ -320,11 +320,11 @@ namespace BalkanSpeak.WordCards
             if (added)
             {
                 addToArchiveButton.interactable = false;
-                SetStatus("Word mastered. It will return for spaced review.", false);
+                SetStatus("Слово изучено. Оно будет периодически появляться для повторения.", false);
                 return;
             }
 
-            SetStatus("Word is already mastered and scheduled for review.", false);
+            SetStatus("Слово уже изучено и запланировано для повторения.", false);
         }
 
         private void ShowRandomWord(bool avoidCurrentWord)
@@ -376,7 +376,7 @@ namespace BalkanSpeak.WordCards
                 currentCardButton.interactable = false;
                 nextWordButton.interactable = false;
                 addToArchiveButton.interactable = false;
-                currentWordText.text = "No valid words configured.";
+            currentWordText.text = "Нет корректно настроенных слов.";
                 currentCardBackground.color = frontColor;
                 return;
             }
@@ -427,7 +427,7 @@ namespace BalkanSpeak.WordCards
                 addToArchiveButton.interactable = true;
             }
             ApplyCurrentWordState();
-            SetStatus($"Added: {result.Word.Serbian} -> {result.Word.Russian}", false);
+            SetStatus($"Добавлено: {result.Word.Serbian} → {result.Word.Russian}", false);
         }
 
         private void SetStatus(string message, bool isError)

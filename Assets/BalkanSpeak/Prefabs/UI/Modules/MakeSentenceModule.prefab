@@ -1556,7 +1556,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   configResourcePath: MakeSentence/puzzles
-  title: Make a Sentence
+  title: Составь предложение
   tokenDefaultColor: {r: 0.17, g: 0.38, b: 0.56, a: 1}
   tokenUsedColor: {r: 0.1, g: 0.24, b: 0.36, a: 1}
 --- !u!1 &8366132226735566655

@@ -29,17 +29,17 @@ namespace BalkanSpeak.WordCards
 
             if (string.IsNullOrWhiteSpace(normalizedSerbian))
             {
-                return AddWordResult.Failed(AddWordStatus.SerbianRequired, "Serbian word is required.");
+                return AddWordResult.Failed(AddWordStatus.SerbianRequired, "Введите сербское слово.");
             }
 
             if (string.IsNullOrWhiteSpace(normalizedRussian))
             {
-                return AddWordResult.Failed(AddWordStatus.RussianRequired, "Russian translation is required.");
+                return AddWordResult.Failed(AddWordStatus.RussianRequired, "Введите русский перевод.");
             }
 
             if (ContainsSerbianWord(normalizedSerbian))
             {
-                return AddWordResult.Failed(AddWordStatus.DuplicateSerbian, $"Word '{normalizedSerbian}' already exists.");
+                return AddWordResult.Failed(AddWordStatus.DuplicateSerbian, $"Слово «{normalizedSerbian}» уже существует.");
             }
 
             WordRecord newWord = new WordRecord(Guid.NewGuid().ToString("N"), normalizedSerbian, normalizedRussian, WordSource.User);
@@ -50,7 +50,7 @@ namespace BalkanSpeak.WordCards
             {
                 userWords.RemoveAt(userWords.Count - 1);
                 mergedWords.RemoveAt(mergedWords.Count - 1);
-                return AddWordResult.Failed(AddWordStatus.SaveFailed, "Word was added in memory but could not be saved to disk.");
+                return AddWordResult.Failed(AddWordStatus.SaveFailed, "Слово добавлено, но сохранить его на диск не удалось.");
             }
 
             return AddWordResult.Succeeded(newWord);

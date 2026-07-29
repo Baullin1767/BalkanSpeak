@@ -14,7 +14,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
     [SerializeField] private string placeholderTextName = "PlaceholderText";
     [SerializeField] private string backToMenuButtonName = "BackToMenuButton";
     [SerializeField] private string changeTopicButtonName = "ChangeTopicButton";
-    [SerializeField] private string changeTopicButtonText = "Change Topic";
+    private const string ChangeTopicButtonText = "Сменить тему";
 
     [SerializeField] private string openWordCardsButtonName = "OpenWordCardsButton";
     [SerializeField] private string openQuizButtonName = "OpenQuizButton";
@@ -231,7 +231,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
         TextMeshProUGUI label = clone.GetComponentInChildren<TextMeshProUGUI>(true);
         if (label != null)
         {
-            label.text = changeTopicButtonText;
+            label.text = ChangeTopicButtonText;
         }
 
         changeTopicButton = clone.GetComponent<Button>();
@@ -536,7 +536,7 @@ public sealed class MainSceneWindowsManager : MonoBehaviour
 
         if (placeholderText != null)
         {
-            placeholderText.text = $"{gameName}\nComing soon";
+            placeholderText.text = $"{gameName}\nСкоро будет";
         }
     }
 

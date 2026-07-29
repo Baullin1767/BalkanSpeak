@@ -17,7 +17,7 @@ namespace BalkanSpeak.WordCards
 
         public static AddWordResult Succeeded(WordRecord word)
         {
-            return new AddWordResult(true, AddWordStatus.Success, "Word added.", word);
+            return new AddWordResult(true, AddWordStatus.Success, "Слово добавлено.", word);
         }
 
         public static AddWordResult Failed(AddWordStatus status, string message)

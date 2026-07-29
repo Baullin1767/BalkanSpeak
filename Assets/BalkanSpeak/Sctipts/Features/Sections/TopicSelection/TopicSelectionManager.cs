@@ -13,17 +13,26 @@ namespace BalkanSpeak.Topics
     public sealed class TopicSelectionManager : MonoBehaviour
     {
         [SerializeField] private string registryResourcePath = "Topics/topic_registry";
-        [SerializeField] private string title = "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u0435\u043C\u0443";
+        [SerializeField] private string categoryTitle = "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044E";
+        [SerializeField] private string topicTitle = "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u0435\u043C\u0443";
         [SerializeField] private string confirmButtonText = "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C";
+        [SerializeField] private string backToCategoriesText = "\u2190 \u041A \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u043C";
         [SerializeField] private Color toggleOnColor = new Color(0.22f, 0.52f, 0.28f, 1f);
         [SerializeField] private Color toggleOffColor = new Color(0.17f, 0.38f, 0.56f, 1f);
         [SerializeField] private Color toggleLockedColor = new Color(0.18f, 0.20f, 0.23f, 0.85f);
+        [SerializeField] private Color everydayCategoryColor = new Color(0.17f, 0.38f, 0.56f, 1f);
+        [SerializeField] private Color podologyCategoryColor = new Color(0.22f, 0.52f, 0.28f, 1f);
 
         private TopicRegistry registry;
         private readonly List<TopicToggle> toggles = new List<TopicToggle>();
         private Button confirmButton;
         private TextMeshProUGUI confirmButtonLabel;
         private TextMeshProUGUI progressHint;
+        private TextMeshProUGUI titleLabel;
+        private Transform contentRoot;
+        private ScrollRect topicScrollRect;
+        private Button backToCategoriesButton;
+        private TopicCategory? activeCategory;
         private bool initialized;
 
         public event Action OnTopicsConfirmed;
@@ -64,14 +73,7 @@ namespace BalkanSpeak.Topics
 
         public void ResetModule()
         {
-            for (int i = 0; i < toggles.Count; i++)
-            {
-                toggles[i].IsUnlocked = TopicProgressService.IsUnlocked(toggles[i].Topic);
-                toggles[i].IsSelected = false;
-                UpdateToggleVisual(toggles[i]);
-            }
-
-            UpdateStartButtonState();
+            ShowCategorySelection();
         }
 
         private void LoadRegistry()
@@ -127,11 +129,21 @@ namespace BalkanSpeak.Topics
             panelLayout.childControlHeight = true;
             panelLayout.childForceExpandHeight = false;
 
-            CreateTextElement("TopicSelectionTitle", panelObject.transform, title, font, 40, TextAnchor.MiddleCenter, Color.white, 80f);
+            titleLabel = CreateTextObject(
+                "TopicSelectionTitle",
+                panelObject.transform,
+                categoryTitle,
+                font,
+                40,
+                TextAnchor.MiddleCenter);
+            titleLabel.color = Color.white;
+            LayoutElement titleLayout = titleLabel.gameObject.AddComponent<LayoutElement>();
+            titleLayout.preferredHeight = 80f;
+
             progressHint = CreateTextObject(
                 "TopicProgressHint",
                 panelObject.transform,
-                "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043E\u0434\u043D\u0443 \u0438\u043B\u0438 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0445 \u0442\u0435\u043C.",
+                "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u0434\u0435\u043B \u043B\u0435\u043A\u0441\u0438\u043A\u0438.",
                 font,
                 24,
                 TextAnchor.MiddleCenter);
@@ -147,9 +159,9 @@ namespace BalkanSpeak.Topics
             Image scrollBackground = scrollArea.AddComponent<Image>();
             scrollBackground.color = new Color(0.09f, 0.15f, 0.24f, 0.6f);
 
-            ScrollRect scrollRect = scrollArea.AddComponent<ScrollRect>();
-            scrollRect.horizontal = false;
-            scrollRect.vertical = true;
+            topicScrollRect = scrollArea.AddComponent<ScrollRect>();
+            topicScrollRect.horizontal = false;
+            topicScrollRect.vertical = true;
 
             GameObject viewport = CreateUiObject("Viewport", scrollArea.transform);
             RectTransform viewportRect = viewport.GetComponent<RectTransform>();
@@ -178,33 +190,28 @@ namespace BalkanSpeak.Topics
             ContentSizeFitter fitter = content.AddComponent<ContentSizeFitter>();
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            scrollRect.viewport = viewportRect;
-            scrollRect.content = contentRect;
+            topicScrollRect.viewport = viewportRect;
+            topicScrollRect.content = contentRect;
+            contentRoot = content.transform;
 
-            if (registry != null)
-            {
-                TopicCategory[] categories =
-                {
-                    TopicCategory.Everyday,
-                    TopicCategory.Podology
-                };
-
-                for (int categoryIndex = 0; categoryIndex < categories.Length; categoryIndex++)
-                {
-                    TopicCategory category = categories[categoryIndex];
-                    List<TopicEntry> categoryTopics = registry.GetTopics(category);
-                    if (categoryTopics.Count == 0)
-                    {
-                        continue;
-                    }
-
-                    CreateCategoryHeader(content.transform, font, TopicEntry.GetCategoryNameRussian(category));
-                    for (int i = 0; i < categoryTopics.Count; i++)
-                    {
-                        CreateTopicToggle(content.transform, font, categoryTopics[i]);
-                    }
-                }
-            }
+            GameObject backButtonObj = CreateUiObject("BackToCategoriesButton", panelObject.transform);
+            Image backBackground = backButtonObj.AddComponent<Image>();
+            backBackground.color = new Color(0.14f, 0.25f, 0.38f, 1f);
+            backToCategoriesButton = backButtonObj.AddComponent<Button>();
+            backToCategoriesButton.targetGraphic = backBackground;
+            LayoutElement backLayout = backButtonObj.AddComponent<LayoutElement>();
+            backLayout.preferredHeight = 92f;
+            backLayout.minHeight = 64f;
+            TextMeshProUGUI backLabel = CreateTextObject(
+                "Label",
+                backButtonObj.transform,
+                backToCategoriesText,
+                font,
+                34,
+                TextAnchor.MiddleCenter);
+            backLabel.color = Color.white;
+            StretchRect(backLabel.rectTransform);
+            backToCategoriesButton.onClick.AddListener(ShowCategorySelection);
 
             GameObject confirmButtonObj = CreateUiObject("TopicConfirmButton", panelObject.transform);
             Image startBg = confirmButtonObj.AddComponent<Image>();
@@ -220,21 +227,119 @@ namespace BalkanSpeak.Topics
             StretchRect(confirmButtonLabel.rectTransform);
 
             confirmButton.onClick.AddListener(OnConfirmClicked);
+            ShowCategorySelection();
         }
 
-        private void CreateCategoryHeader(Transform parent, TMP_FontAsset font, string categoryName)
+        private void ShowCategorySelection()
         {
-            TextMeshProUGUI header = CreateTextObject(
-                "CategoryHeader",
-                parent,
-                categoryName,
+            activeCategory = null;
+            toggles.Clear();
+            ClearContent();
+
+            if (titleLabel != null)
+            {
+                titleLabel.text = categoryTitle;
+            }
+
+            SetProgressHint("\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0440\u0430\u0437\u0434\u0435\u043B \u043B\u0435\u043A\u0441\u0438\u043A\u0438.");
+            SetActive(backToCategoriesButton, false);
+            SetActive(confirmButton, false);
+
+            if (registry == null || contentRoot == null)
+            {
+                return;
+            }
+
+            TMP_FontAsset font = ResolveDefaultFont();
+            CreateCategoryButton(TopicCategory.Everyday, font);
+            CreateCategoryButton(TopicCategory.Podology, font);
+            ResetScrollPosition();
+        }
+
+        private void CreateCategoryButton(TopicCategory category, TMP_FontAsset font)
+        {
+            List<TopicEntry> categoryTopics = registry.GetTopics(category);
+            if (categoryTopics.Count == 0)
+            {
+                return;
+            }
+
+            int unlockedCount = 0;
+            int completedCount = 0;
+            for (int i = 0; i < categoryTopics.Count; i++)
+            {
+                if (TopicProgressService.IsUnlocked(categoryTopics[i]))
+                {
+                    unlockedCount++;
+                }
+
+                if (TopicProgressService.IsCompleted(categoryTopics[i]))
+                {
+                    completedCount++;
+                }
+            }
+
+            GameObject buttonObject = CreateUiObject($"TopicCategory_{category}", contentRoot);
+            Image background = buttonObject.AddComponent<Image>();
+            background.color = category == TopicCategory.Podology
+                ? podologyCategoryColor
+                : everydayCategoryColor;
+
+            Button button = buttonObject.AddComponent<Button>();
+            button.targetGraphic = background;
+            LayoutElement layout = buttonObject.AddComponent<LayoutElement>();
+            layout.preferredHeight = 220f;
+            layout.minHeight = 150f;
+
+            string categoryName = TopicEntry.GetCategoryNameRussian(category);
+            string summary = category == TopicCategory.Podology
+                ? $"\u041E\u0442\u043A\u0440\u044B\u0442\u043E {unlockedCount} \u0438\u0437 {categoryTopics.Count}  \u2022  \u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E {completedCount}"
+                : $"\u0422\u0435\u043C: {categoryTopics.Count}";
+            TextMeshProUGUI label = CreateTextObject(
+                "Label",
+                buttonObject.transform,
+                $"{categoryName}\n<size=65%>{summary}</size>",
                 font,
-                32,
-                TextAnchor.MiddleLeft);
-            header.color = new Color(0.95f, 0.82f, 0.42f, 1f);
-            LayoutElement layout = header.gameObject.AddComponent<LayoutElement>();
-            layout.preferredHeight = 70f;
-            layout.minHeight = 60f;
+                42,
+                TextAnchor.MiddleCenter);
+            label.color = Color.white;
+            label.richText = true;
+            StretchRect(label.rectTransform);
+
+            button.onClick.AddListener(() => ShowTopicSelection(category));
+        }
+
+        private void ShowTopicSelection(TopicCategory category)
+        {
+            activeCategory = category;
+            toggles.Clear();
+            ClearContent();
+
+            if (titleLabel != null)
+            {
+                titleLabel.text = topicTitle;
+            }
+
+            SetProgressHint(
+                $"\u041A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F: {TopicEntry.GetCategoryNameRussian(category)}. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u0435\u043C\u0443.");
+            SetActive(backToCategoriesButton, true);
+            SetActive(confirmButton, true);
+
+            if (registry == null || contentRoot == null)
+            {
+                UpdateStartButtonState();
+                return;
+            }
+
+            TMP_FontAsset font = ResolveDefaultFont();
+            List<TopicEntry> categoryTopics = registry.GetTopics(category);
+            for (int i = 0; i < categoryTopics.Count; i++)
+            {
+                CreateTopicToggle(contentRoot, font, categoryTopics[i]);
+            }
+
+            ResetScrollPosition();
+            UpdateStartButtonState();
         }
 
         private void CreateTopicToggle(Transform parent, TMP_FontAsset font, TopicEntry topic)
@@ -330,6 +435,16 @@ namespace BalkanSpeak.Topics
 
         private void UpdateStartButtonState()
         {
+            if (!activeCategory.HasValue)
+            {
+                if (confirmButton != null)
+                {
+                    confirmButton.interactable = false;
+                }
+
+                return;
+            }
+
             bool anySelected = false;
             for (int i = 0; i < toggles.Count; i++)
             {
@@ -368,6 +483,12 @@ namespace BalkanSpeak.Topics
 
         private void OnConfirmClicked()
         {
+            if (!activeCategory.HasValue)
+            {
+                SetProgressHint("\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044E.");
+                return;
+            }
+
             List<TopicEntry> selected = new List<TopicEntry>();
             for (int i = 0; i < toggles.Count; i++)
             {
@@ -390,6 +511,12 @@ namespace BalkanSpeak.Topics
 
         private void OnProgressChanged()
         {
+            if (!activeCategory.HasValue)
+            {
+                ShowCategorySelection();
+                return;
+            }
+
             for (int i = 0; i < toggles.Count; i++)
             {
                 toggles[i].IsUnlocked = TopicProgressService.IsUnlocked(toggles[i].Topic);
@@ -408,20 +535,50 @@ namespace BalkanSpeak.Topics
             }
         }
 
-        private void CreateTextElement(
-            string objectName,
-            Transform parent,
-            string content,
-            TMP_FontAsset font,
-            int fontSize,
-            TextAnchor alignment,
-            Color color,
-            float preferredHeight)
+        private void ClearContent()
         {
-            TextMeshProUGUI text = CreateTextObject(objectName, parent, content, font, fontSize, alignment);
-            text.color = color;
-            LayoutElement layout = text.gameObject.AddComponent<LayoutElement>();
-            layout.preferredHeight = preferredHeight;
+            if (contentRoot == null)
+            {
+                return;
+            }
+
+            for (int i = contentRoot.childCount - 1; i >= 0; i--)
+            {
+                GameObject child = contentRoot.GetChild(i).gameObject;
+                child.SetActive(false);
+                if (Application.isPlaying)
+                {
+                    Destroy(child);
+                }
+                else
+                {
+                    DestroyImmediate(child);
+                }
+            }
+        }
+
+        private void ResetScrollPosition()
+        {
+            Canvas.ForceUpdateCanvases();
+            RectTransform contentRect = contentRoot as RectTransform;
+            if (contentRect != null)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
+            }
+
+            Canvas.ForceUpdateCanvases();
+            if (topicScrollRect != null)
+            {
+                topicScrollRect.verticalNormalizedPosition = 1f;
+            }
+        }
+
+        private static void SetActive(Component component, bool active)
+        {
+            if (component != null)
+            {
+                component.gameObject.SetActive(active);
+            }
         }
 
         private static TextMeshProUGUI CreateTextObject(
