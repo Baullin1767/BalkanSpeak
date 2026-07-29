@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c827e51c75328cf4c919be52dc6b92fa, type: 3}
+  m_Name: questions
+  m_EditorClassIdentifier: 
+  questions:
+  - id: quiz-1061
+    sentenceWithBlank: "____ dan!"
+    option1: "Dobar"
+    option2: "dan"
+    option3: "Izvolite"
+    option4: "Skinite"
+    correctOptionIndex: 0
+  - id: quiz-1062
+    sentenceWithBlank: "____, u\u0111ite."
+    option1: "Dobar"
+    option2: "Izvolite"
+    option3: "u\u0111ite"
+    option4: "Skinite"
+    correctOptionIndex: 1
+  - id: quiz-1063
+    sentenceWithBlank: "Skinite obu\u0107u i \u010darape i ____ se udobno."
+    option1: "Dobar"
+    option2: "Izvolite"
+    option3: "smestite"
+    option4: "Skinite"
+    correctOptionIndex: 2
+  - id: quiz-1064
+    sentenceWithBlank: "Pre nego \u0161to po\u010dnemo, ____ vam nekoliko pitanja."
+    option1: "Dobar"
+    option2: "Izvolite"
+    option3: "Skinite"
+    option4: "postavi\u0107u"
+    correctOptionIndex: 3

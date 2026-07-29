@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b23338907afe4db959fb3f17c785f, type: 3}
+  m_Name: puzzles
+  m_EditorClassIdentifier: 
+  puzzles:
+  - id: ms-1221
+    prompt: "\u0421\u0435\u0433\u043e\u0434\u043d\u044f \u043c\u044b \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0430\u0435\u043c \u043d\u043e\u0433\u0442\u0438 \u0438 \u043a\u043e\u0436\u0443."
+    words:
+    - "Danas"
+    - "\u0107emo"
+    - "obraditi"
+    - "nokte"
+    - "i"
+    - "ko\u017eu."
+  - id: ms-1222
+    prompt: "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u044f \u0443\u043a\u043e\u0440\u043e\u0447\u0443 \u043d\u043e\u0433\u0442\u0438."
+    words:
+    - "Prvo"
+    - "\u0107u"
+    - "skratiti"
+    - "nokte."
+  - id: ms-1223
+    prompt: "\u0417\u0430\u0442\u0435\u043c \u044f \u043e\u0447\u0438\u0449\u0443 \u043a\u043e\u0436\u0443 \u0432\u043e\u043a\u0440\u0443\u0433 \u043d\u043e\u0433\u0442\u044f."
+    words:
+    - "Zatim"
+    - "\u0107u"
+    - "o\u010distiti"
+    - "ko\u017eu"
+    - "oko"
+    - "nokta."
+  - id: ms-1224
+    prompt: "\u041f\u043e\u0441\u043b\u0435 \u044d\u0442\u043e\u0433\u043e \u044f \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0430\u044e \u0443\u0442\u043e\u043b\u0449\u0435\u043d\u0438\u044f."
+    words:
+    - "Posle"
+    - "toga"
+    - "\u0107u"
+    - "obraditi"
+    - "zadebljanja."

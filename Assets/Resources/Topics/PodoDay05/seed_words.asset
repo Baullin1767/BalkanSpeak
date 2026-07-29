@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed5b29a0e84b9c41a11df716352de6c, type: 3}
+  m_Name: seed_words
+  m_EditorClassIdentifier: 
+  words:
+  - id: seed-podo-day-05-01
+    serbian: "zdrav nokat"
+    russian: "\u0437\u0434\u043e\u0440\u043e\u0432\u044b\u0439 \u043d\u043e\u0433\u043e\u0442\u044c"
+    source: 0
+  - id: seed-podo-day-05-02
+    serbian: "distrofija nokta"
+    russian: "\u0434\u0438\u0441\u0442\u0440\u043e\u0444\u0438\u044f \u043d\u043e\u0433\u0442\u044f"
+    source: 0
+  - id: seed-podo-day-05-03
+    serbian: "tanak nokat"
+    russian: "\u0442\u043e\u043d\u043a\u0438\u0439 \u043d\u043e\u0433\u043e\u0442\u044c"
+    source: 0
+  - id: seed-podo-day-05-04
+    serbian: "traumatska distrofija"
+    russian: "\u0442\u0440\u0430\u0432\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0434\u0438\u0441\u0442\u0440\u043e\u0444\u0438\u044f"
+    source: 0
+  - id: seed-podo-day-05-05
+    serbian: "debeo nokat"
+    russian: "\u0442\u043e\u043b\u0441\u0442\u044b\u0439 \u043d\u043e\u0433\u043e\u0442\u044c"
+    source: 0
+  - id: seed-podo-day-05-06
+    serbian: "popre\u010dna brazda"
+    russian: "\u043f\u043e\u043f\u0435\u0440\u0435\u0447\u043d\u0430\u044f \u0431\u043e\u0440\u043e\u0437\u0434\u0430"
+    source: 0
+  - id: seed-podo-day-05-07
+    serbian: "zadebljao nokat"
+    russian: "\u0443\u0442\u043e\u043b\u0449\u0451\u043d\u043d\u044b\u0439 \u043d\u043e\u0433\u043e\u0442\u044c"
+    source: 0
+  - id: seed-podo-day-05-08
+    serbian: "uzdu\u017ena brazda"
+    russian: "\u043f\u0440\u043e\u0434\u043e\u043b\u044c\u043d\u0430\u044f \u0431\u043e\u0440\u043e\u0437\u0434\u0430"
+    source: 0
+  - id: seed-podo-day-05-09
+    serbian: "suv nokat"
+    russian: "\u0441\u0443\u0445\u043e\u0439 \u043d\u043e\u0433\u043e\u0442\u044c"
+    source: 0
+  - id: seed-podo-day-05-10
+    serbian: "rascep nokta"
+    russian: "\u0440\u0430\u0441\u0449\u0435\u043f\u043b\u0435\u043d\u0438\u0435 \u043d\u043e\u0433\u0442\u044f"
+    source: 0
+  - id: seed-podo-day-05-11
+    serbian: "lomljiv nokat"
+    russian: "\u043b\u043e\u043c\u043a\u0438\u0439 \u043d\u043e\u0433\u043e\u0442\u044c"
+    source: 0
+  - id: seed-podo-day-05-12
+    serbian: "listanje nokta"
+    russian: "\u0440\u0430\u0441\u0441\u043b\u0430\u0438\u0432\u0430\u043d\u0438\u0435 \u043d\u043e\u0433\u0442\u044f"
+    source: 0

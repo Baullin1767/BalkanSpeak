@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed5b29a0e84b9c41a11df716352de6c, type: 3}
+  m_Name: seed_words
+  m_EditorClassIdentifier: 
+  words:
+  - id: seed-podo-day-07-01
+    serbian: "Dobar dan!"
+    russian: "\u0414\u043e\u0431\u0440\u044b\u0439 \u0434\u0435\u043d\u044c!"
+    source: 0
+  - id: seed-podo-day-07-02
+    serbian: "Izvolite, u\u0111ite."
+    russian: "\u041f\u0440\u043e\u0445\u043e\u0434\u0438\u0442\u0435."
+    source: 0
+  - id: seed-podo-day-07-03
+    serbian: "Skinite obu\u0107u i \u010darape i smestite se udobno."
+    russian: "\u0421\u043d\u0438\u043c\u0438\u0442\u0435 \u043e\u0431\u0443\u0432\u044c \u0438 \u043d\u043e\u0441\u043a\u0438 \u0438 \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u0441\u044c \u0443\u0434\u043e\u0431\u043d\u043e."
+    source: 0
+  - id: seed-podo-day-07-04
+    serbian: "Pre nego \u0161to po\u010dnemo, postavi\u0107u vam nekoliko pitanja."
+    russian: "\u041f\u0435\u0440\u0435\u0434 \u043d\u0430\u0447\u0430\u043b\u043e\u043c \u044f \u0437\u0430\u0434\u0430\u043c \u0432\u0430\u043c \u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0432\u043e\u043f\u0440\u043e\u0441\u043e\u0432."
+    source: 0
+  - id: seed-podo-day-07-05
+    serbian: "\u0160ta vas danas najvi\u0161e mu\u010di?"
+    russian: "\u0427\u0442\u043e \u0432\u0430\u0441 \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u0431\u0435\u0441\u043f\u043e\u043a\u043e\u0438\u0442 \u0431\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e?"
+    source: 0
+  - id: seed-podo-day-07-06
+    serbian: "Kada ste prvi put primetili problem?"
+    russian: "\u041a\u043e\u0433\u0434\u0430 \u0432\u044b \u0432\u043f\u0435\u0440\u0432\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u0438\u043b\u0438 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0443?"
+    source: 0
+  - id: seed-podo-day-07-07
+    serbian: "Da li vas boli prilikom hodanja ili samo na pritisak?"
+    russian: "\u0411\u043e\u043b\u0438\u0442 \u043f\u0440\u0438 \u0445\u043e\u0434\u044c\u0431\u0435 \u0438\u043b\u0438 \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0438 \u043d\u0430\u0434\u0430\u0432\u043b\u0438\u0432\u0430\u043d\u0438\u0438?"
+    source: 0
+  - id: seed-podo-day-07-08
+    serbian: "Da li ste ranije ne\u0161to nanosili ili poku\u0161avali sami da obradite ovo mesto?"
+    russian: "\u0412\u044b \u0440\u0430\u043d\u044c\u0448\u0435 \u0447\u0442\u043e-\u043d\u0438\u0431\u0443\u0434\u044c \u043d\u0430\u043d\u043e\u0441\u0438\u043b\u0438 \u0438\u043b\u0438 \u043f\u044b\u0442\u0430\u043b\u0438\u0441\u044c \u0441\u0430\u043c\u043e\u0441\u0442\u043e\u044f\u0442\u0435\u043b\u044c\u043d\u043e \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u044d\u0442\u043e \u043c\u0435\u0441\u0442\u043e?"
+    source: 0
+  - id: seed-podo-day-07-09
+    serbian: "Sada \u0107u pregledati ko\u017eu i nokte na oba stopala."
+    russian: "\u0421\u0435\u0439\u0447\u0430\u0441 \u044f \u043e\u0441\u043c\u043e\u0442\u0440\u044e \u043a\u043e\u0436\u0443 \u0438 \u043d\u043e\u0433\u0442\u0438 \u043d\u0430 \u043e\u0431\u0435\u0438\u0445 \u0441\u0442\u043e\u043f\u0430\u0445."
+    source: 0
+  - id: seed-podo-day-07-10
+    serbian: "Blago \u0107u pritisnuti ovo mesto."
+    russian: "\u042f \u0441\u043b\u0435\u0433\u043a\u0430 \u043d\u0430\u0434\u0430\u0432\u043b\u044e \u043d\u0430 \u044d\u0442\u043e \u043c\u0435\u0441\u0442\u043e."
+    source: 0
+  - id: seed-podo-day-07-11
+    serbian: "Recite mi ako osetite bol."
+    russian: "\u0421\u043a\u0430\u0436\u0438\u0442\u0435, \u0435\u0441\u043b\u0438 \u043f\u043e\u0447\u0443\u0432\u0441\u0442\u0432\u0443\u0435\u0442\u0435 \u0431\u043e\u043b\u044c."
+    source: 0
+  - id: seed-podo-day-07-12
+    serbian: "Ovde vidim zadebljanje koje je najverovatnije nastalo zbog dugotrajnog pritiska."
+    russian: "\u0417\u0434\u0435\u0441\u044c \u044f \u0432\u0438\u0436\u0443 \u0443\u0442\u043e\u043b\u0449\u0435\u043d\u0438\u0435, \u043a\u043e\u0442\u043e\u0440\u043e\u0435, \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u0435\u0435 \u0432\u0441\u0435\u0433\u043e, \u0432\u043e\u0437\u043d\u0438\u043a\u043b\u043e \u0438\u0437-\u0437\u0430 \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0434\u0430\u0432\u043b\u0435\u043d\u0438\u044f."
+    source: 0

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c827e51c75328cf4c919be52dc6b92fa, type: 3}
+  m_Name: questions
+  m_EditorClassIdentifier: 
+  questions:
+  - id: quiz-1281
+    sentenceWithBlank: "Da li imate jo\u0161 neko ____?"
+    option1: "pitanje"
+    option2: "imate"
+    option3: "Dobar"
+    option4: "vam"
+    correctOptionIndex: 0
+  - id: quiz-1282
+    sentenceWithBlank: "____ dan!"
+    option1: "imate"
+    option2: "Dobar"
+    option3: "dan"
+    option4: "vam"
+    correctOptionIndex: 1
+  - id: quiz-1283
+    sentenceWithBlank: "Da li vam je sve jasno u vezi sa ____ kod ku\u0107e?"
+    option1: "imate"
+    option2: "Dobar"
+    option3: "negom"
+    option4: "vam"
+    correctOptionIndex: 2
+  - id: quiz-1284
+    sentenceWithBlank: "____, u\u0111ite."
+    option1: "imate"
+    option2: "Dobar"
+    option3: "vam"
+    option4: "Izvolite"
+    correctOptionIndex: 3

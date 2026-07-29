@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4777628a16a999745a19e9bd9b9560d0, type: 3}
+  m_Name: pairs
+  m_EditorClassIdentifier: 
+  pairs:
+  - id: ct-1281
+    serbian: "Da li imate jo\u0161 neko pitanje?"
+    russian: "\u0423 \u0432\u0430\u0441 \u043e\u0441\u0442\u0430\u043b\u0438\u0441\u044c \u0432\u043e\u043f\u0440\u043e\u0441\u044b?"
+  - id: ct-1282
+    serbian: "Dobar dan!"
+    russian: "\u0414\u043e\u0431\u0440\u044b\u0439 \u0434\u0435\u043d\u044c!"
+  - id: ct-1283
+    serbian: "Da li vam je sve jasno u vezi sa negom kod ku\u0107e?"
+    russian: "\u0412\u0430\u043c \u0432\u0441\u0451 \u043f\u043e\u043d\u044f\u0442\u043d\u043e \u043e\u0442\u043d\u043e\u0441\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u0434\u043e\u043c\u0430\u0448\u043d\u0435\u0433\u043e \u0443\u0445\u043e\u0434\u0430?"
+  - id: ct-1284
+    serbian: "Izvolite, u\u0111ite."
+    russian: "\u041f\u0440\u043e\u0445\u043e\u0434\u0438\u0442\u0435."
+  - id: ct-1285
+    serbian: "Ponovi\u0107u vam najva\u017enije preporuke."
+    russian: "\u042f \u043f\u043e\u0432\u0442\u043e\u0440\u044e \u0441\u0430\u043c\u044b\u0435 \u0432\u0430\u0436\u043d\u044b\u0435 \u0440\u0435\u043a\u043e\u043c\u0435\u043d\u0434\u0430\u0446\u0438\u0438."
+  - id: ct-1286
+    serbian: "Skinite obu\u0107u i \u010darape i smestite se udobno."
+    russian: "\u0421\u043d\u0438\u043c\u0438\u0442\u0435 \u043e\u0431\u0443\u0432\u044c \u0438 \u043d\u043e\u0441\u043a\u0438 \u0438 \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u0441\u044c \u0443\u0434\u043e\u0431\u043d\u043e."
+  - id: ct-1287
+    serbian: "Preporuke \u0107u vam poslati i u poruci."
+    russian: "\u042f \u0442\u0430\u043a\u0436\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u044e \u0432\u0430\u043c \u0440\u0435\u043a\u043e\u043c\u0435\u043d\u0434\u0430\u0446\u0438\u0438 \u0432 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0438."
+  - id: ct-1288
+    serbian: "Pre nego \u0161to po\u010dnemo, postavi\u0107u vam nekoliko pitanja."
+    russian: "\u041f\u0435\u0440\u0435\u0434 \u043d\u0430\u0447\u0430\u043b\u043e\u043c \u044f \u0437\u0430\u0434\u0430\u043c \u0432\u0430\u043c \u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0432\u043e\u043f\u0440\u043e\u0441\u043e\u0432."

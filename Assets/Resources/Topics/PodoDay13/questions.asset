@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c827e51c75328cf4c919be52dc6b92fa, type: 3}
+  m_Name: questions
+  m_EditorClassIdentifier: 
+  questions:
+  - id: quiz-1121
+    sentenceWithBlank: "Da li imate ____?"
+    option1: "dijabetes"
+    option2: "imate"
+    option3: "insulinsku"
+    option4: "probleme"
+    correctOptionIndex: 0
+  - id: quiz-1122
+    sentenceWithBlank: "Da li imate insulinsku ____?"
+    option1: "imate"
+    option2: "rezistenciju"
+    option3: "insulinsku"
+    option4: "probleme"
+    correctOptionIndex: 1
+  - id: quiz-1123
+    sentenceWithBlank: "Da li imate probleme sa ____?"
+    option1: "imate"
+    option2: "insulinsku"
+    option3: "cirkulacijom"
+    option4: "probleme"
+    correctOptionIndex: 2
+  - id: quiz-1124
+    sentenceWithBlank: "Da li imate ____ vene?"
+    option1: "imate"
+    option2: "insulinsku"
+    option3: "probleme"
+    option4: "pro\u0161irene"
+    correctOptionIndex: 3

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4777628a16a999745a19e9bd9b9560d0, type: 3}
+  m_Name: pairs
+  m_EditorClassIdentifier: 
+  pairs:
+  - id: ct-1131
+    serbian: "\u0160ta vas danas dovodi kod nas?"
+    russian: "\u0421 \u0447\u0435\u043c \u0432\u044b \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u043a \u043d\u0430\u043c \u043f\u0440\u0438\u0448\u043b\u0438?"
+  - id: ct-1132
+    serbian: "\u0160ta vam trenutno najvi\u0161e smeta?"
+    russian: "\u0427\u0442\u043e \u0432\u0430\u0441 \u0441\u0435\u0439\u0447\u0430\u0441 \u0431\u0435\u0441\u043f\u043e\u043a\u043e\u0438\u0442 \u0431\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e?"
+  - id: ct-1133
+    serbian: "Koji problem \u017eelite da re\u0161imo?"
+    russian: "\u041a\u0430\u043a\u0443\u044e \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0443 \u0432\u044b \u0445\u043e\u0442\u0438\u0442\u0435 \u0440\u0435\u0448\u0438\u0442\u044c?"
+  - id: ct-1134
+    serbian: "Kada ste prvi put primetili ovaj problem?"
+    russian: "\u041a\u043e\u0433\u0434\u0430 \u0432\u044b \u0432\u043f\u0435\u0440\u0432\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u0438\u043b\u0438 \u044d\u0442\u0443 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0443?"
+  - id: ct-1135
+    serbian: "Koliko dugo ovo traje?"
+    russian: "\u041a\u0430\u043a \u0434\u043e\u043b\u0433\u043e \u044d\u0442\u043e \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u0442\u0441\u044f?"
+  - id: ct-1136
+    serbian: "Da li se problem ponavlja?"
+    russian: "\u041f\u0440\u043e\u0431\u043b\u0435\u043c \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0435\u0442\u0441\u044f?"
+  - id: ct-1137
+    serbian: "Da li se stanje pogor\u0161ava?"
+    russian: "\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0443\u0445\u0443\u0434\u0448\u0430\u0435\u0442\u0441\u044f?"
+  - id: ct-1138
+    serbian: "Da li ste ranije imali sli\u010dan problem?"
+    russian: "\u0420\u0430\u043d\u044c\u0448\u0435 \u0443 \u0432\u0430\u0441 \u0431\u044b\u043b\u0430 \u043f\u043e\u0445\u043e\u0436\u0430\u044f \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0430?"

@@ -26,6 +26,11 @@ Examples:
 - `https://44serbia.ru/tema-17-magazin-rynok/`
 - `https://44serbia.ru/tema-26-priroda/`
 
+The podology course is sourced from `Сербский для подолога.docx` and follows
+the ordered mapping in [Podology 30-Day Content Plan](./podology-30-day-plan.md).
+Its topic IDs are `podo-day-01` through `podo-day-30`, and its resource folders
+are `Topics/PodoDay01` through `Topics/PodoDay30`.
+
 Each topic should produce content for all four mini-games:
 - ~20 word cards
 - ~8 quiz questions
@@ -110,6 +115,10 @@ Fields:
 7. Refresh Unity and check Console for deserialization warnings.
 8. Test in Play mode via Topic Selection UI.
 
+For an ordered course, keep entries in learning order in `topic_registry.asset`.
+The current runtime uses registry order only for display; progression and
+unlocking are intentionally outside the content-authoring layer.
+
 ---
 
 ## Validation
@@ -119,3 +128,13 @@ Validation rules are unchanged:
 - Quiz: sentence and all 4 options required; `correctOptionIndex` in range 0-3
 - MakeSentence: at least 2 non-empty words
 - CompareTranslation: Serbian + Russian must be non-empty
+
+The editor validator also checks:
+- every registry topic has all four config assets
+- topic IDs and resource folders are unique
+- `quiz-*`, `ms-*`, and `ct-*` IDs are globally unique
+- quiz blanks/options and MakeSentence prompts are structurally usable
+- CompareTranslation Serbian values are unique within each topic
+- podology Serbian text contains no Cyrillic characters
+- each podology day has at least 12 WordCards, 4 Quiz questions,
+  4 MakeSentence puzzles, and 8 CompareTranslation pairs

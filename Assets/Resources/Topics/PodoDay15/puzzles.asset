@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b23338907afe4db959fb3f17c785f, type: 3}
+  m_Name: puzzles
+  m_EditorClassIdentifier: 
+  puzzles:
+  - id: ms-1141
+    prompt: "\u0421\u0442\u0435\u0440\u0436\u043d\u0435\u0432\u0430\u044f \u043c\u043e\u0437\u043e\u043b\u044c \u043f\u043e\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0438\u0437-\u0437\u0430 \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0434\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u0438\u043b\u0438 \u0442\u0440\u0435\u043d\u0438\u044f."
+    words:
+    - "Kurje"
+    - "oko"
+    - "nastaje"
+    - "zbog"
+    - "dugotrajnog"
+    - "pritiska"
+    - "ili"
+    - "trenja."
+  - id: ms-1142
+    prompt: "\u0412 \u0446\u0435\u043d\u0442\u0440\u0435 \u0444\u043e\u0440\u043c\u0438\u0440\u0443\u0435\u0442\u0441\u044f \u0442\u0432\u0451\u0440\u0434\u0430\u044f \u0447\u0430\u0441\u0442\u044c, \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u0434\u0430\u0432\u0438\u0442 \u043d\u0430 \u0431\u043e\u043b\u0435\u0435 \u0433\u043b\u0443\u0431\u043e\u043a\u0438\u0435 \u0442\u043a\u0430\u043d\u0438."
+    words:
+    - "U"
+    - "sredini"
+    - "se"
+    - "formira"
+    - "tvrd"
+    - "deo"
+    - "koji"
+    - "pritiska"
+    - "dublja"
+    - "tkiva."
+  - id: ms-1143
+    prompt: "\u041f\u043e\u044d\u0442\u043e\u043c\u0443 \u043f\u043e\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u043e\u0449\u0443\u0449\u0435\u043d\u0438\u0435, \u0441\u043b\u043e\u0432\u043d\u043e \u0432\u044b \u043d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442\u0435 \u043d\u0430 \u043a\u0430\u043c\u0435\u0448\u0435\u043a \u0438\u043b\u0438 \u0438\u0433\u043e\u043b\u043a\u0443."
+    words:
+    - "Zato"
+    - "se"
+    - "javlja"
+    - "ose\u0107aj"
+    - "kao"
+    - "da"
+    - "gazite"
+    - "na"
+    - "kamen\u010di\u0107"
+    - "ili"
+    - "iglu."
+  - id: ms-1144
+    prompt: "\u041f\u0440\u0438\u0447\u0438\u043d\u043e\u0439 \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c \u0442\u0435\u0441\u043d\u0430\u044f \u043e\u0431\u0443\u0432\u044c, \u0434\u0435\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u043f\u0430\u043b\u044c\u0446\u0430 \u0438\u043b\u0438 \u043d\u0435\u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u043d\u0430\u0433\u0440\u0443\u0437\u043a\u0438."
+    words:
+    - "Uzrok"
+    - "mo\u017ee"
+    - "biti"
+    - "tesna"
+    - "obu\u0107a,"
+    - "deformacija"
+    - "prsta"
+    - "ili"
+    - "nepravilna"
+    - "raspodela"
+    - "optere\u0107enja."

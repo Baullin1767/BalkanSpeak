@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4777628a16a999745a19e9bd9b9560d0, type: 3}
+  m_Name: pairs
+  m_EditorClassIdentifier: 
+  pairs:
+  - id: ct-1171
+    serbian: "oniholiza"
+    russian: "\u043e\u043d\u0438\u0445\u043e\u043b\u0438\u0437\u0438\u0441"
+  - id: ct-1172
+    serbian: "odvajanje nokta"
+    russian: "\u043e\u0442\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u043d\u043e\u0433\u0442\u044f"
+  - id: ct-1173
+    serbian: "odvojeni deo nokta"
+    russian: "\u043e\u0442\u0441\u043b\u043e\u0438\u0432\u0448\u0430\u044f\u0441\u044f \u0447\u0430\u0441\u0442\u044c \u043d\u043e\u0433\u0442\u044f"
+  - id: ct-1174
+    serbian: "vazdu\u0161ni prostor"
+    russian: "\u0432\u043e\u0437\u0434\u0443\u0448\u043d\u0430\u044f \u043f\u043e\u043b\u043e\u0441\u0442\u044c"
+  - id: ct-1175
+    serbian: "prazan prostor"
+    russian: "\u043f\u0443\u0441\u0442\u043e\u0435 \u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u043e"
+  - id: ct-1176
+    serbian: "le\u017ei\u0161te nokta"
+    russian: "\u043d\u043e\u0433\u0442\u0435\u0432\u043e\u0435 \u043b\u043e\u0436\u0435"
+  - id: ct-1177
+    serbian: "traumatska oniholiza"
+    russian: "\u0442\u0440\u0430\u0432\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043e\u043d\u0438\u0445\u043e\u043b\u0438\u0437\u0438\u0441"
+  - id: ct-1178
+    serbian: "mehani\u010dka trauma"
+    russian: "\u043c\u0435\u0445\u0430\u043d\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0442\u0440\u0430\u0432\u043c\u0430"

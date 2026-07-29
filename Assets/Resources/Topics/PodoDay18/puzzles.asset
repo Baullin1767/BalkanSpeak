@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b23338907afe4db959fb3f17c785f, type: 3}
+  m_Name: puzzles
+  m_EditorClassIdentifier: 
+  puzzles:
+  - id: ms-1171
+    prompt: "\u041e\u043d\u0438\u0445\u043e\u043b\u0438\u0437\u0438\u0441 \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442, \u0447\u0442\u043e \u043d\u043e\u0433\u0442\u0435\u0432\u0430\u044f \u043f\u043b\u0430\u0441\u0442\u0438\u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u0438\u043b\u0430\u0441\u044c \u043e\u0442 \u043d\u043e\u0433\u0442\u0435\u0432\u043e\u0433\u043e \u043b\u043e\u0436\u0430."
+    words:
+    - "Oniholiza"
+    - "zna\u010di"
+    - "da"
+    - "se"
+    - "nokatna"
+    - "plo\u010da"
+    - "odvojila"
+    - "od"
+    - "le\u017ei\u0161ta"
+    - "nokta."
+  - id: ms-1172
+    prompt: "\u041e\u0442\u0441\u043b\u043e\u0438\u0432\u0448\u0430\u044f\u0441\u044f \u0447\u0430\u0441\u0442\u044c \u0443\u0436\u0435 \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0441\u043d\u043e\u0432\u0430 \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u0438\u0442\u044c\u0441\u044f \u043a \u043b\u043e\u0436\u0443."
+    words:
+    - "Odvojeni"
+    - "deo"
+    - "se"
+    - "vi\u0161e"
+    - "ne"
+    - "mo\u017ee"
+    - "ponovo"
+    - "zalepiti"
+    - "za"
+    - "le\u017ei\u0161te."
+  - id: ms-1173
+    prompt: "\u041d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u043e, \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u0440\u043e\u0441\u043b\u0430 \u043d\u043e\u0432\u0430\u044f \u0437\u0434\u043e\u0440\u043e\u0432\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u043d\u043e\u0433\u0442\u044f."
+    words:
+    - "Potrebno"
+    - "je"
+    - "da"
+    - "izraste"
+    - "novi,"
+    - "zdravi"
+    - "deo"
+    - "nokta."
+  - id: ms-1174
+    prompt: "\u041d\u0430\u0448\u0430 \u0446\u0435\u043b\u044c \u2014 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0442\u044c \u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u043e \u0447\u0438\u0441\u0442\u044b\u043c, \u0441\u0443\u0445\u0438\u043c \u0438 \u0431\u0435\u0437 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0434\u0430\u0432\u043b\u0435\u043d\u0438\u044f."
+    words:
+    - "Na\u0161"
+    - "cilj"
+    - "je"
+    - "da"
+    - "odr\u017eavamo"
+    - "prostor"
+    - "\u010distim,"
+    - "suvim"
+    - "i"
+    - "bez"
+    - "dodatnog"
+    - "pritiska."

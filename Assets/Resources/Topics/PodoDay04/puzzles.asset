@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b23338907afe4db959fb3f17c785f, type: 3}
+  m_Name: puzzles
+  m_EditorClassIdentifier: 
+  puzzles:
+  - id: ms-1031
+    prompt: "\u041a\u043e\u0436\u0430 \u043d\u0430 \u043f\u044f\u0442\u043a\u0430\u0445 \u0441\u0443\u0445\u0430\u044f \u0438 \u0443\u0442\u043e\u043b\u0449\u0451\u043d\u043d\u0430\u044f."
+    words:
+    - "Ko\u017ea"
+    - "na"
+    - "petama"
+    - "je"
+    - "suva"
+    - "i"
+    - "zadebljala."
+  - id: ms-1032
+    prompt: "\u041d\u0430 \u043f\u044f\u0442\u043a\u0435 \u0438\u043c\u0435\u044e\u0442\u0441\u044f \u043f\u043e\u0432\u0435\u0440\u0445\u043d\u043e\u0441\u0442\u043d\u044b\u0435 \u0442\u0440\u0435\u0449\u0438\u043d\u044b."
+    words:
+    - "Na"
+    - "peti"
+    - "postoje"
+    - "povr\u0161inske"
+    - "pukotine."
+  - id: ms-1033
+    prompt: "\u042d\u0442\u0430 \u0442\u0440\u0435\u0449\u0438\u043d\u0430 \u0433\u043b\u0443\u0431\u0436\u0435 \u0438 \u043c\u043e\u0436\u0435\u0442 \u0431\u043e\u043b\u0435\u0442\u044c \u043f\u0440\u0438 \u0445\u043e\u0434\u044c\u0431\u0435."
+    words:
+    - "Ova"
+    - "pukotina"
+    - "je"
+    - "dublja"
+    - "i"
+    - "mo\u017ee"
+    - "da"
+    - "bude"
+    - "bolna"
+    - "prilikom"
+    - "hodanja."
+  - id: ms-1034
+    prompt: "\u041a\u0440\u0430\u044f \u0442\u0440\u0435\u0449\u0438\u043d\u044b \u0442\u0432\u0451\u0440\u0434\u044b\u0435 \u0438 \u0443\u0442\u043e\u043b\u0449\u0451\u043d\u043d\u044b\u0435."
+    words:
+    - "Ivice"
+    - "pukotine"
+    - "su"
+    - "tvrde"
+    - "i"
+    - "zadebljale."

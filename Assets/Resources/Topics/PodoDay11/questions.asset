@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c827e51c75328cf4c919be52dc6b92fa, type: 3}
+  m_Name: questions
+  m_EditorClassIdentifier: 
+  questions:
+  - id: quiz-1101
+    sentenceWithBlank: "Kakvu obu\u0107u ____ nosite?"
+    option1: "naj\u010de\u0161\u0107e"
+    option2: "odgovaraju\u0107a"
+    option3: "udobna"
+    option4: "\u0161iroka"
+    correctOptionIndex: 0
+  - id: quiz-1102
+    sentenceWithBlank: "Koji broj obu\u0107e ____?"
+    option1: "odgovaraju\u0107a"
+    option2: "nosite"
+    option3: "udobna"
+    option4: "\u0161iroka"
+    correctOptionIndex: 1
+  - id: quiz-1103
+    sentenceWithBlank: "Da li vam je obu\u0107a ____?"
+    option1: "odgovaraju\u0107a"
+    option2: "udobna"
+    option3: "tesna"
+    option4: "\u0161iroka"
+    correctOptionIndex: 2
+  - id: quiz-1104
+    sentenceWithBlank: "Da li ose\u0107ate ____ na prste?"
+    option1: "odgovaraju\u0107a"
+    option2: "udobna"
+    option3: "\u0161iroka"
+    option4: "pritisak"
+    correctOptionIndex: 3

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b23338907afe4db959fb3f17c785f, type: 3}
+  m_Name: puzzles
+  m_EditorClassIdentifier: 
+  puzzles:
+  - id: ms-1261
+    prompt: "\u042f \u0440\u0435\u043a\u043e\u043c\u0435\u043d\u0434\u0443\u044e \u043e\u0431\u0440\u0430\u0442\u0438\u0442\u044c\u0441\u044f \u043a \u0434\u0435\u0440\u043c\u0430\u0442\u043e\u043b\u043e\u0433\u0443."
+    words:
+    - "Preporu\u010dujem"
+    - "da"
+    - "se"
+    - "obratite"
+    - "dermatologu."
+  - id: ms-1262
+    prompt: "\u042d\u0442\u0430 \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u0430 \u043d\u0435 \u0437\u0430\u043c\u0435\u043d\u044f\u0435\u0442 \u043e\u0441\u043c\u043e\u0442\u0440 \u0432\u0440\u0430\u0447\u0430."
+    words:
+    - "Ova"
+    - "procedura"
+    - "ne"
+    - "zamenjuje"
+    - "lekarski"
+    - "pregled."
+  - id: ms-1263
+    prompt: "\u0411\u044b\u043b\u043e \u0431\u044b \u0445\u043e\u0440\u043e\u0448\u043e, \u0447\u0442\u043e\u0431\u044b \u0432\u0430\u0441 \u043e\u0441\u043c\u043e\u0442\u0440\u0435\u043b \u0445\u0438\u0440\u0443\u0440\u0433."
+    words:
+    - "Bilo"
+    - "bi"
+    - "dobro"
+    - "da"
+    - "vas"
+    - "pregleda"
+    - "hirurg."
+  - id: ms-1264
+    prompt: "\u042f \u043d\u0435 \u0441\u0442\u0430\u0432\u043b\u044e \u043c\u0435\u0434\u0438\u0446\u0438\u043d\u0441\u043a\u0438\u0439 \u0434\u0438\u0430\u0433\u043d\u043e\u0437 \u0442\u043e\u043b\u044c\u043a\u043e \u043d\u0430 \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0438 \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043e\u0441\u043c\u043e\u0442\u0440\u0430."
+    words:
+    - "Ne"
+    - "postavljam"
+    - "medicinsku"
+    - "dijagnozu"
+    - "samo"
+    - "na"
+    - "osnovu"
+    - "vizuelnog"
+    - "pregleda."

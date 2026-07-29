@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c827e51c75328cf4c919be52dc6b92fa, type: 3}
+  m_Name: questions
+  m_EditorClassIdentifier: 
+  questions:
+  - id: quiz-1031
+    sentenceWithBlank: "Ko\u017ea na petama je suva i ____."
+    option1: "zadebljala"
+    option2: "zdrava"
+    option3: "zadebljanje"
+    option4: "suva"
+    correctOptionIndex: 0
+  - id: quiz-1032
+    sentenceWithBlank: "Na peti postoje ____ pukotine."
+    option1: "zdrava"
+    option2: "povr\u0161inske"
+    option3: "zadebljanje"
+    option4: "suva"
+    correctOptionIndex: 1
+  - id: quiz-1033
+    sentenceWithBlank: "Ova pukotina je dublja i mo\u017ee da bude bolna ____ hodanja."
+    option1: "zdrava"
+    option2: "zadebljanje"
+    option3: "prilikom"
+    option4: "suva"
+    correctOptionIndex: 2
+  - id: quiz-1034
+    sentenceWithBlank: "Ivice pukotine su tvrde i ____."
+    option1: "zdrava"
+    option2: "zadebljanje"
+    option3: "suva"
+    option4: "zadebljale"
+    correctOptionIndex: 3

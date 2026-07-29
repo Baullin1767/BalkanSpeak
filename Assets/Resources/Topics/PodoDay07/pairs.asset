@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4777628a16a999745a19e9bd9b9560d0, type: 3}
+  m_Name: pairs
+  m_EditorClassIdentifier: 
+  pairs:
+  - id: ct-1061
+    serbian: "Dobar dan!"
+    russian: "\u0414\u043e\u0431\u0440\u044b\u0439 \u0434\u0435\u043d\u044c!"
+  - id: ct-1062
+    serbian: "Izvolite, u\u0111ite."
+    russian: "\u041f\u0440\u043e\u0445\u043e\u0434\u0438\u0442\u0435."
+  - id: ct-1063
+    serbian: "Skinite obu\u0107u i \u010darape i smestite se udobno."
+    russian: "\u0421\u043d\u0438\u043c\u0438\u0442\u0435 \u043e\u0431\u0443\u0432\u044c \u0438 \u043d\u043e\u0441\u043a\u0438 \u0438 \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u0441\u044c \u0443\u0434\u043e\u0431\u043d\u043e."
+  - id: ct-1064
+    serbian: "Pre nego \u0161to po\u010dnemo, postavi\u0107u vam nekoliko pitanja."
+    russian: "\u041f\u0435\u0440\u0435\u0434 \u043d\u0430\u0447\u0430\u043b\u043e\u043c \u044f \u0437\u0430\u0434\u0430\u043c \u0432\u0430\u043c \u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0432\u043e\u043f\u0440\u043e\u0441\u043e\u0432."
+  - id: ct-1065
+    serbian: "\u0160ta vas danas najvi\u0161e mu\u010di?"
+    russian: "\u0427\u0442\u043e \u0432\u0430\u0441 \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u0431\u0435\u0441\u043f\u043e\u043a\u043e\u0438\u0442 \u0431\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e?"
+  - id: ct-1066
+    serbian: "Kada ste prvi put primetili problem?"
+    russian: "\u041a\u043e\u0433\u0434\u0430 \u0432\u044b \u0432\u043f\u0435\u0440\u0432\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u0438\u043b\u0438 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0443?"
+  - id: ct-1067
+    serbian: "Da li vas boli prilikom hodanja ili samo na pritisak?"
+    russian: "\u0411\u043e\u043b\u0438\u0442 \u043f\u0440\u0438 \u0445\u043e\u0434\u044c\u0431\u0435 \u0438\u043b\u0438 \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0438 \u043d\u0430\u0434\u0430\u0432\u043b\u0438\u0432\u0430\u043d\u0438\u0438?"
+  - id: ct-1068
+    serbian: "Da li ste ranije ne\u0161to nanosili ili poku\u0161avali sami da obradite ovo mesto?"
+    russian: "\u0412\u044b \u0440\u0430\u043d\u044c\u0448\u0435 \u0447\u0442\u043e-\u043d\u0438\u0431\u0443\u0434\u044c \u043d\u0430\u043d\u043e\u0441\u0438\u043b\u0438 \u0438\u043b\u0438 \u043f\u044b\u0442\u0430\u043b\u0438\u0441\u044c \u0441\u0430\u043c\u043e\u0441\u0442\u043e\u044f\u0442\u0435\u043b\u044c\u043d\u043e \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u044d\u0442\u043e \u043c\u0435\u0441\u0442\u043e?"

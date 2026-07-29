@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4777628a16a999745a19e9bd9b9560d0, type: 3}
+  m_Name: pairs
+  m_EditorClassIdentifier: 
+  pairs:
+  - id: ct-1021
+    serbian: "nokat"
+    russian: "\u043d\u043e\u0433\u043e\u0442\u044c"
+  - id: ct-1022
+    serbian: "nokti"
+    russian: "\u043d\u043e\u0433\u0442\u0438"
+  - id: ct-1023
+    serbian: "nokatna plo\u010da"
+    russian: "\u043d\u043e\u0433\u0442\u0435\u0432\u0430\u044f \u043f\u043b\u0430\u0441\u0442\u0438\u043d\u0430"
+  - id: ct-1024
+    serbian: "le\u017ei\u0161te nokta"
+    russian: "\u043d\u043e\u0433\u0442\u0435\u0432\u043e\u0435 \u043b\u043e\u0436\u0435"
+  - id: ct-1025
+    serbian: "koren nokta"
+    russian: "\u043a\u043e\u0440\u0435\u043d\u044c \u043d\u043e\u0433\u0442\u044f"
+  - id: ct-1026
+    serbian: "matriks"
+    russian: "\u043c\u0430\u0442\u0440\u0438\u043a\u0441"
+  - id: ct-1027
+    serbian: "kutikula"
+    russian: "\u043a\u0443\u0442\u0438\u043a\u0443\u043b\u0430"
+  - id: ct-1028
+    serbian: "zanoktica"
+    russian: "\u0437\u0430\u0443\u0441\u0435\u043d\u0435\u0446"

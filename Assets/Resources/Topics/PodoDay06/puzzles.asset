@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b23338907afe4db959fb3f17c785f, type: 3}
+  m_Name: puzzles
+  m_EditorClassIdentifier: 
+  puzzles:
+  - id: ms-1051
+    prompt: "\u0421\u043d\u0438\u043c\u0438\u0442\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043e\u0431\u0443\u0432\u044c \u0438 \u043d\u043e\u0441\u043a\u0438."
+    words:
+    - "Izvolite,"
+    - "skinite"
+    - "obu\u0107u"
+    - "i"
+    - "\u010darape."
+  - id: ms-1052
+    prompt: "\u041c\u043e\u0436\u0435\u0442\u0435 \u0441\u0435\u0441\u0442\u044c \u0437\u0434\u0435\u0441\u044c."
+    words:
+    - "Mo\u017eete"
+    - "da"
+    - "sednete"
+    - "ovde."
+  - id: ms-1053
+    prompt: "\u0420\u0430\u0441\u043f\u043e\u043b\u0430\u0433\u0430\u0439\u0442\u0435\u0441\u044c \u0443\u0434\u043e\u0431\u043d\u043e."
+    words:
+    - "Izvolite,"
+    - "smestite"
+    - "se"
+    - "udobno."
+  - id: ms-1054
+    prompt: "\u041f\u043e\u0434\u043d\u0438\u043c\u0438\u0442\u0435 \u043d\u043e\u0433\u0443, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430."
+    words:
+    - "Podignite"
+    - "nogu,"
+    - "molim"
+    - "vas."

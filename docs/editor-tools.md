@@ -14,23 +14,21 @@ Unity Editor menu: **Tools > BalkanSpeak > Validate > Validate Minigame Configs*
 
 ### What It Does
 
-Loads all four content config assets from Resources and logs their statistics to the Unity Console:
+Loads `Topics/topic_registry`, then validates all four content config assets
+for every registered topic and logs aggregate statistics to the Unity Console:
 
 ```
-[ConfigValidation] WordCards=42, Quiz=8, MakeSentence=6, CompareTranslation=10.
-FoundAssets: WordCards=true, Quiz=true, MakeSentence=true, CompareTranslation=true
+[ConfigValidation] PASSED. Topics=33, PodologyTopics=30, WordCards=563,
+Quiz=279, MakeSentence=279, CompareTranslation=443. IDs are globally unique;
+all podology Serbian text is Latin.
 ```
 
 ### Checks Performed
 
-| Config | Asset Path | Metric |
-|--------|-----------|--------|
-| WordCards | `WordCards/seed_words` | Number of word entries |
-| Quiz | `Quiz/questions` | Number of questions |
-| MakeSentence | `MakeSentence/puzzles` | Number of puzzles |
-| CompareTranslation | `CompareTranslation/pairs` | Number of pairs |
-
-Also reports whether each asset was successfully found and loaded.
+For each registry entry it verifies asset presence, record validity, ID
+uniqueness, usable quiz blanks/options, MakeSentence prompts, and translation
+pair ambiguity. Podology topics additionally enforce Latin Serbian text and
+minimum per-game coverage.
 
 ### Use Case
 

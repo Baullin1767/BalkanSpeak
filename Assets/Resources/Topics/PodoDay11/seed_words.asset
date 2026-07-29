@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed5b29a0e84b9c41a11df716352de6c, type: 3}
+  m_Name: seed_words
+  m_EditorClassIdentifier: 
+  words:
+  - id: seed-podo-day-11-01
+    serbian: "odgovaraju\u0107a obu\u0107a"
+    russian: "\u043f\u043e\u0434\u0445\u043e\u0434\u044f\u0449\u0430\u044f \u043e\u0431\u0443\u0432\u044c"
+    source: 0
+  - id: seed-podo-day-11-02
+    serbian: "udobna obu\u0107a"
+    russian: "\u0443\u0434\u043e\u0431\u043d\u0430\u044f \u043e\u0431\u0443\u0432\u044c"
+    source: 0
+  - id: seed-podo-day-11-03
+    serbian: "\u0161iroka obu\u0107a"
+    russian: "\u0448\u0438\u0440\u043e\u043a\u0430\u044f \u043e\u0431\u0443\u0432\u044c"
+    source: 0
+  - id: seed-podo-day-11-04
+    serbian: "prednji deo obu\u0107e"
+    russian: "\u043d\u043e\u0441\u043e\u0447\u043d\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u043e\u0431\u0443\u0432\u0438"
+    source: 0
+  - id: seed-podo-day-11-05
+    serbian: "prostor za prste"
+    russian: "\u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u043e \u0434\u043b\u044f \u043f\u0430\u043b\u044c\u0446\u0435\u0432"
+    source: 0
+  - id: seed-podo-day-11-06
+    serbian: "\u0111on"
+    russian: "\u043f\u043e\u0434\u043e\u0448\u0432\u0430"
+    source: 0
+  - id: seed-podo-day-11-07
+    serbian: "ulo\u017eak"
+    russian: "\u0441\u0442\u0435\u043b\u044c\u043a\u0430"
+    source: 0
+  - id: seed-podo-day-11-08
+    serbian: "potpetica"
+    russian: "\u043a\u0430\u0431\u043b\u0443\u043a"
+    source: 0
+  - id: seed-podo-day-11-09
+    serbian: "\u0161av"
+    russian: "\u0448\u043e\u0432"
+    source: 0
+  - id: seed-podo-day-11-10
+    serbian: "rub"
+    russian: "\u043a\u0440\u0430\u0439"
+    source: 0
+  - id: seed-podo-day-11-11
+    serbian: "materijal"
+    russian: "\u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b"
+    source: 0
+  - id: seed-podo-day-11-12
+    serbian: "prozra\u010dna obu\u0107a"
+    russian: "\u0434\u044b\u0448\u0430\u0449\u0430\u044f \u043e\u0431\u0443\u0432\u044c"
+    source: 0

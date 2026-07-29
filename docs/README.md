@@ -16,6 +16,7 @@ BalkanSpeak is a Unity 6 educational language-learning app for **Serbian** and *
 | [Editor Tools](./editor-tools.md) | Config validation menu, UI builders |
 | [Dependencies & Project Settings](./dependencies.md) | Package manifest, Unity version, player settings |
 | [Content Authoring Guide](./content-authoring.md) | Adding vocabulary, text encoding rules, config formats |
+| [Podology 30-Day Content Plan](./podology-30-day-plan.md) | Ordered podology topics, coverage, IDs, and future unlock mapping |
 
 ---
 

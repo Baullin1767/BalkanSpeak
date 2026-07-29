@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c827e51c75328cf4c919be52dc6b92fa, type: 3}
+  m_Name: questions
+  m_EditorClassIdentifier: 
+  questions:
+  - id: quiz-1211
+    sentenceWithBlank: "Molim vas, ____ nogu."
+    option1: "opustite"
+    option2: "pregledati"
+    option3: "pa\u017eljivo"
+    option4: "proceniti"
+    correctOptionIndex: 0
+  - id: quiz-1212
+    sentenceWithBlank: "Nemojte ____ stopalo."
+    option1: "pregledati"
+    option2: "zatezati"
+    option3: "pa\u017eljivo"
+    option4: "proceniti"
+    correctOptionIndex: 1
+  - id: quiz-1213
+    sentenceWithBlank: "____ stopalo malo ka meni."
+    option1: "pregledati"
+    option2: "pa\u017eljivo"
+    option3: "Pomerite"
+    option4: "proceniti"
+    correctOptionIndex: 2
+  - id: quiz-1214
+    sentenceWithBlank: "____ stopalo malo ulevo."
+    option1: "pregledati"
+    option2: "pa\u017eljivo"
+    option3: "proceniti"
+    option4: "Okrenite"
+    correctOptionIndex: 3
