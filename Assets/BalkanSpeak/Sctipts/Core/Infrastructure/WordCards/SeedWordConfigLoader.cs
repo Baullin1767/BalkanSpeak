@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BalkanSpeak.Archive;
 
 namespace BalkanSpeak.WordCards
 {
@@ -51,7 +52,7 @@ namespace BalkanSpeak.WordCards
                 string id = sourceWord.Id;
                 if (string.IsNullOrWhiteSpace(id))
                 {
-                    id = Guid.NewGuid().ToString("N");
+                    id = ReviewItemKey.StableContentId("word", serbian, russian);
                 }
 
                 normalized.Add(new WordRecord(id, serbian, russian, source));

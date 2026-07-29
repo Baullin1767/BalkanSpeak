@@ -312,14 +312,19 @@ namespace BalkanSpeak.WordCards
                 return;
             }
 
-            bool added = UserArchiveService.AddWordToArchive(currentWord.Serbian, currentWord.Russian);
+            string reviewKey = ReviewItemKey.WordCards(currentWord.Id);
+            bool added = UserArchiveService.AddWordToArchive(
+                reviewKey,
+                currentWord.Serbian,
+                currentWord.Russian);
             if (added)
             {
-                SetStatus("Word added to archive.", false);
+                addToArchiveButton.interactable = false;
+                SetStatus("Word mastered. It will return for spaced review.", false);
                 return;
             }
 
-            SetStatus("Word is already in archive.", false);
+            SetStatus("Word is already mastered and scheduled for review.", false);
         }
 
         private void ShowRandomWord(bool avoidCurrentWord)
@@ -339,7 +344,7 @@ namespace BalkanSpeak.WordCards
                 return;
             }
 
-            List<int> availableIndices = new List<int>();
+            ReviewSelectionItem[] selectionItems = new ReviewSelectionItem[words.Count];
             for (int i = 0; i < words.Count; i++)
             {
                 WordRecord candidate = words[i];
@@ -348,61 +353,45 @@ namespace BalkanSpeak.WordCards
                     continue;
                 }
 
-                if (UserArchiveService.IsWordArchived(candidate.Serbian, candidate.Russian))
-                {
-                    continue;
-                }
-
-                availableIndices.Add(i);
+                selectionItems[i] = new ReviewSelectionItem(
+                    ReviewItemKey.WordCards(candidate.Id),
+                    ReviewItemKind.Word,
+                    candidate.Serbian,
+                    candidate.Russian,
+                    !TopicProgressService.IsSelectedActivityItemRecorded(
+                        TopicActivity.WordCards,
+                        candidate.Id));
             }
 
-            if (availableIndices.Count == 0)
+            string excludedKey = avoidCurrentWord && currentWord != null
+                ? ReviewItemKey.WordCards(currentWord.Id)
+                : string.Empty;
+            int nextIndex = UserArchiveService.SelectNextIndex(
+                selectionItems,
+                "wordcards",
+                excludedKey);
+            if (nextIndex < 0 || nextIndex >= words.Count || words[nextIndex] == null)
             {
                 currentWord = null;
                 currentCardButton.interactable = false;
                 nextWordButton.interactable = false;
-                if (addToArchiveButton != null)
-                {
-                    addToArchiveButton.interactable = false;
-                }
-
-                currentWordText.text = "All words are archived.";
+                addToArchiveButton.interactable = false;
+                currentWordText.text = "No valid words configured.";
                 currentCardBackground.color = frontColor;
                 return;
             }
 
-            List<int> progressCandidates = new List<int>();
-            for (int i = 0; i < availableIndices.Count; i++)
-            {
-                int wordIndex = availableIndices[i];
-                if (!TopicProgressService.IsSelectedActivityItemRecorded(
-                        TopicActivity.WordCards,
-                        words[wordIndex].Id))
-                {
-                    progressCandidates.Add(wordIndex);
-                }
-            }
-
-            List<int> selectionPool = progressCandidates.Count > 0 ? progressCandidates : availableIndices;
-            int selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
-            if (avoidCurrentWord && selectionPool.Count > 1 && currentWord != null)
-            {
-                int safeGuard = 0;
-                while (words[selectionPool[selectedAvailableIndex]].Id == currentWord.Id && safeGuard < 20)
-                {
-                    selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
-                    safeGuard++;
-                }
-            }
-
-            int nextIndex = selectionPool[selectedAvailableIndex];
             currentWord = words[nextIndex];
             isFrontSide = true;
             currentCardButton.interactable = true;
-            nextWordButton.interactable = availableIndices.Count > 1;
+            nextWordButton.interactable = words.Count > 1;
             if (addToArchiveButton != null)
             {
-                addToArchiveButton.interactable = true;
+                addToArchiveButton.interactable = !UserArchiveService.IsMastered(
+                    ReviewItemKey.WordCards(currentWord.Id),
+                    ReviewItemKind.Word,
+                    currentWord.Serbian,
+                    currentWord.Russian);
             }
             ApplyCurrentWordState();
         }
@@ -433,6 +422,10 @@ namespace BalkanSpeak.WordCards
             isFrontSide = true;
             nextWordButton.interactable = wordDeckService.Words.Count > 1;
             currentCardButton.interactable = true;
+            if (addToArchiveButton != null)
+            {
+                addToArchiveButton.interactable = true;
+            }
             ApplyCurrentWordState();
             SetStatus($"Added: {result.Word.Serbian} -> {result.Word.Russian}", false);
         }

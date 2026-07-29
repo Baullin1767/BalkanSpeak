@@ -77,7 +77,10 @@ namespace BalkanSpeak.CompareTranslation
                 }
 
                 string id = string.IsNullOrWhiteSpace(source.Id)
-                    ? Guid.NewGuid().ToString("N")
+                    ? ReviewItemKey.StableContentId(
+                        "compare",
+                        source.Serbian,
+                        source.Russian)
                     : source.Id.Trim();
 
                 normalized.Add(new CompareTranslationPairRecord(id, source.Serbian.Trim(), source.Russian.Trim()));
@@ -291,30 +294,39 @@ namespace BalkanSpeak.CompareTranslation
 
             activeRowCount = Mathf.Min(RowsPerRound, allPairs.Count);
             currentRoundPairs.Clear();
-            List<int> unseenPool = new List<int>(allPairs.Count);
-            List<int> seenPool = new List<int>(allPairs.Count);
+            ReviewSelectionItem[] selectionItems = new ReviewSelectionItem[allPairs.Count];
             for (int i = 0; i < allPairs.Count; i++)
             {
-                if (TopicProgressService.IsSelectedActivityItemRecorded(
+                CompareTranslationPairRecord pair = allPairs[i];
+                selectionItems[i] = new ReviewSelectionItem(
+                    ReviewItemKey.CompareTranslation(pair.Id),
+                    ReviewItemKind.Word,
+                    pair.Serbian,
+                    pair.Russian,
+                    !TopicProgressService.IsSelectedActivityItemRecorded(
                         TopicActivity.CompareTranslation,
-                        allPairs[i].Id))
-                {
-                    seenPool.Add(i);
-                }
-                else
-                {
-                    unseenPool.Add(i);
-                }
+                        pair.Id));
             }
 
-            Shuffle(unseenPool);
-            Shuffle(seenPool);
-            List<int> pool = new List<int>(allPairs.Count);
-            pool.AddRange(unseenPool);
-            pool.AddRange(seenPool);
             for (int i = 0; i < activeRowCount; i++)
             {
-                currentRoundPairs.Add(allPairs[pool[i]]);
+                int selectedIndex = UserArchiveService.SelectNextIndex(
+                    selectionItems,
+                    "compare");
+                if (selectedIndex < 0 || selectedIndex >= allPairs.Count)
+                {
+                    break;
+                }
+
+                currentRoundPairs.Add(allPairs[selectedIndex]);
+                selectionItems[selectedIndex] = default;
+            }
+
+            activeRowCount = currentRoundPairs.Count;
+            if (activeRowCount == 0)
+            {
+                ShowEmptyState("No valid translation pairs configured.");
+                return;
             }
 
             rightToPairIndex = new int[activeRowCount];
@@ -402,7 +414,7 @@ namespace BalkanSpeak.CompareTranslation
                 matchedRight[selectedRightIndex] = true;
                 CompareTranslationPairRecord matchedPair = currentRoundPairs[leftPairIndex];
                 ArchiveUpdateResult archiveResult = UserArchiveService.RegisterCorrectWord(
-                    $"compare:{matchedPair.Id}",
+                    ReviewItemKey.CompareTranslation(matchedPair.Id),
                     matchedPair.Serbian,
                     matchedPair.Russian);
                 TopicActivityUpdateResult progress = TopicProgressService.RecordSelectedActivity(
@@ -410,7 +422,7 @@ namespace BalkanSpeak.CompareTranslation
                     matchedPair.Id);
                 string progressFeedback = TopicProgressService.FormatProgressFeedback(progress);
                 string successMessage = archiveResult.AddedToArchive
-                    ? "Correct match. Word added to archive."
+                    ? "Correct match. Word mastered; review scheduled."
                     : "Correct match.";
 
                 if (IsRoundComplete())
@@ -428,6 +440,11 @@ namespace BalkanSpeak.CompareTranslation
 
             wrongLeftIndex = selectedLeftIndex;
             wrongRightIndex = selectedRightIndex;
+            CompareTranslationPairRecord missedPair = currentRoundPairs[leftPairIndex];
+            UserArchiveService.RegisterIncorrectWord(
+                ReviewItemKey.CompareTranslation(missedPair.Id),
+                missedPair.Serbian,
+                missedPair.Russian);
             selectedLeftIndex = -1;
             selectedRightIndex = -1;
             SetStatus("Wrong match. Try again.", true);
@@ -575,20 +592,6 @@ namespace BalkanSpeak.CompareTranslation
             statusText.color = isError
                 ? new Color(1f, 0.62f, 0.62f, 1f)
                 : new Color(0.75f, 0.98f, 0.79f, 1f);
-        }
-
-        private static void Shuffle(IList<int> values)
-        {
-            if (values == null)
-            {
-                return;
-            }
-
-            for (int i = values.Count - 1; i > 0; i--)
-            {
-                int swapIndex = UnityEngine.Random.Range(0, i + 1);
-                (values[i], values[swapIndex]) = (values[swapIndex], values[i]);
-            }
         }
 
         private static void Shuffle(int[] values)

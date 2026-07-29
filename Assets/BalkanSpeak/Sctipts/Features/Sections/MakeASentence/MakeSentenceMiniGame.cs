@@ -89,7 +89,10 @@ namespace BalkanSpeak.MakeSentence
                 }
 
                 string id = string.IsNullOrWhiteSpace(source.Id)
-                    ? Guid.NewGuid().ToString("N")
+                    ? ReviewItemKey.StableContentId(
+                        "makesentence",
+                        source.Prompt,
+                        string.Join("\u001f", source.Words))
                     : source.Id.Trim();
 
                 string prompt = string.IsNullOrWhiteSpace(source.Prompt) ? "Arrange the sentence:" : source.Prompt.Trim();
@@ -252,57 +255,46 @@ namespace BalkanSpeak.MakeSentence
                 return;
             }
 
-            List<int> availableIndices = new List<int>();
+            ReviewSelectionItem[] selectionItems = new ReviewSelectionItem[puzzles.Count];
             for (int i = 0; i < puzzles.Count; i++)
             {
                 MakeSentencePuzzleRecord candidate = puzzles[i];
-                if (candidate == null || IsPuzzleArchived(candidate))
+                if (candidate == null)
                 {
                     continue;
                 }
 
-                availableIndices.Add(i);
+                selectionItems[i] = new ReviewSelectionItem(
+                    ReviewItemKey.MakeSentence(candidate.Id),
+                    ReviewItemKind.Sentence,
+                    string.Join(" ", candidate.Words),
+                    candidate.Prompt,
+                    !TopicProgressService.IsSelectedActivityItemRecorded(
+                        TopicActivity.MakeSentence,
+                        candidate.Id));
             }
 
-            if (availableIndices.Count == 0)
+            string excludedKey = avoidCurrentPuzzle && currentPuzzle != null
+                ? ReviewItemKey.MakeSentence(currentPuzzle.Id)
+                : string.Empty;
+            int nextIndex = UserArchiveService.SelectNextIndex(
+                selectionItems,
+                "makesentence",
+                excludedKey);
+            if (nextIndex < 0 || nextIndex >= puzzles.Count || puzzles[nextIndex] == null)
             {
                 currentPuzzle = null;
                 selectedTokenIndices.Clear();
                 ClearTokenWidgets();
                 sentenceLineText.text = "-";
-                promptText.text = "No available sentences.";
-                SetStatus("All sentences are archived.", false);
+                promptText.text = "No valid sentences configured.";
+                SetStatus("Sentence selection is unavailable.", true);
                 undoButton.interactable = false;
                 clearButton.interactable = false;
                 nextSentenceButton.interactable = false;
                 return;
             }
 
-            List<int> progressCandidates = new List<int>();
-            for (int i = 0; i < availableIndices.Count; i++)
-            {
-                int puzzleIndex = availableIndices[i];
-                if (!TopicProgressService.IsSelectedActivityItemRecorded(
-                        TopicActivity.MakeSentence,
-                        puzzles[puzzleIndex].Id))
-                {
-                    progressCandidates.Add(puzzleIndex);
-                }
-            }
-
-            List<int> selectionPool = progressCandidates.Count > 0 ? progressCandidates : availableIndices;
-            int selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
-            if (avoidCurrentPuzzle && selectionPool.Count > 1 && currentPuzzle != null)
-            {
-                int guard = 0;
-                while (puzzles[selectionPool[selectedAvailableIndex]].Id == currentPuzzle.Id && guard < 20)
-                {
-                    selectedAvailableIndex = UnityEngine.Random.Range(0, selectionPool.Count);
-                    guard++;
-                }
-            }
-
-            int nextIndex = selectionPool[selectedAvailableIndex];
             currentPuzzle = puzzles[nextIndex];
             selectedTokenIndices.Clear();
             BuildWordBankForCurrentPuzzle();
@@ -312,30 +304,6 @@ namespace BalkanSpeak.MakeSentence
             undoButton.interactable = false;
             clearButton.interactable = false;
             nextSentenceButton.interactable = true;
-        }
-
-        private static bool IsPuzzleArchived(MakeSentencePuzzleRecord puzzle)
-        {
-            if (puzzle == null)
-            {
-                return true;
-            }
-
-            string sentence = string.Join(" ", puzzle.Words);
-            if (UserArchiveService.IsSentenceArchived(sentence, puzzle.Prompt))
-            {
-                return true;
-            }
-
-            for (int i = 0; i < puzzle.Words.Length; i++)
-            {
-                if (UserArchiveService.IsSerbianWordArchived(puzzle.Words[i]))
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private void ShowEmptyConfigState()
@@ -478,7 +446,7 @@ namespace BalkanSpeak.MakeSentence
             {
                 string resolvedSentence = string.Join(" ", currentPuzzle.Words);
                 ArchiveUpdateResult archiveResult = UserArchiveService.RegisterCorrectSentence(
-                    $"makesentence:{currentPuzzle.Id}",
+                    ReviewItemKey.MakeSentence(currentPuzzle.Id),
                     resolvedSentence,
                     currentPuzzle.Prompt);
                 TopicActivityUpdateResult progress = TopicProgressService.RecordSelectedActivity(
@@ -488,7 +456,7 @@ namespace BalkanSpeak.MakeSentence
 
                 if (archiveResult.AddedToArchive)
                 {
-                    SetStatus("Correct sentence! Added to archive." + progressFeedback, false);
+                    SetStatus("Correct sentence! Mastered; review scheduled." + progressFeedback, false);
                 }
                 else
                 {
@@ -497,6 +465,10 @@ namespace BalkanSpeak.MakeSentence
             }
             else
             {
+                UserArchiveService.RegisterIncorrectSentence(
+                    ReviewItemKey.MakeSentence(currentPuzzle.Id),
+                    string.Join(" ", currentPuzzle.Words),
+                    currentPuzzle.Prompt);
                 SetStatus("Wrong order. Use Undo/Clear or Next.", true);
             }
         }

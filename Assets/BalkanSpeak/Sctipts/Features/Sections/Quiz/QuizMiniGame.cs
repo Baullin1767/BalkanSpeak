@@ -116,7 +116,14 @@ namespace BalkanSpeak.Quiz
                 }
 
                 string id = string.IsNullOrWhiteSpace(source.Id)
-                    ? Guid.NewGuid().ToString("N")
+                    ? ReviewItemKey.StableContentId(
+                        "quiz",
+                        source.SentenceWithBlank,
+                        source.GetOption(0),
+                        source.GetOption(1),
+                        source.GetOption(2),
+                        source.GetOption(3),
+                        source.CorrectOptionIndex.ToString())
                     : source.Id.Trim();
 
                 QuizQuestionRecord normalizedQuestion = new QuizQuestionRecord(
@@ -331,8 +338,9 @@ namespace BalkanSpeak.Quiz
 
             if (isCorrect)
             {
+                string reviewKey = ReviewItemKey.Quiz(currentQuestion.Id);
                 ArchiveUpdateResult archiveResult = UserArchiveService.RegisterCorrectSentence(
-                    $"quiz:{currentQuestion.Id}",
+                    reviewKey,
                     BuildResolvedSentence(currentQuestion));
                 TopicActivityUpdateResult progress = TopicProgressService.RecordSelectedActivity(
                     TopicActivity.Quiz,
@@ -341,7 +349,7 @@ namespace BalkanSpeak.Quiz
 
                 if (archiveResult.AddedToArchive)
                 {
-                    SetStatus("Correct! Sentence added to archive." + progressFeedback, false);
+                    SetStatus("Correct! Sentence mastered; review scheduled." + progressFeedback, false);
                 }
                 else
                 {
@@ -350,6 +358,9 @@ namespace BalkanSpeak.Quiz
             }
             else
             {
+                UserArchiveService.RegisterIncorrectSentence(
+                    ReviewItemKey.Quiz(currentQuestion.Id),
+                    BuildResolvedSentence(currentQuestion));
                 SetStatus("Wrong. Try next question.", true);
             }
         }
@@ -411,37 +422,35 @@ namespace BalkanSpeak.Quiz
                 return;
             }
 
-            List<int> selectionPool = new List<int>();
+            ReviewSelectionItem[] selectionItems = new ReviewSelectionItem[questions.Count];
             for (int i = 0; i < questions.Count; i++)
             {
-                if (!TopicProgressService.IsSelectedActivityItemRecorded(
+                QuizQuestionRecord question = questions[i];
+                selectionItems[i] = new ReviewSelectionItem(
+                    ReviewItemKey.Quiz(question.Id),
+                    ReviewItemKind.Sentence,
+                    BuildResolvedSentence(question),
+                    string.Empty,
+                    !TopicProgressService.IsSelectedActivityItemRecorded(
                         TopicActivity.Quiz,
-                        questions[i].Id))
-                {
-                    selectionPool.Add(i);
-                }
+                        question.Id));
             }
 
-            if (selectionPool.Count == 0)
+            string excludedKey = avoidCurrentQuestion && currentQuestion != null
+                ? ReviewItemKey.Quiz(currentQuestion.Id)
+                : string.Empty;
+            int nextIndex = UserArchiveService.SelectNextIndex(
+                selectionItems,
+                "quiz",
+                excludedKey);
+            if (nextIndex < 0 || nextIndex >= questions.Count)
             {
-                for (int i = 0; i < questions.Count; i++)
-                {
-                    selectionPool.Add(i);
-                }
+                currentQuestion = null;
+                questionText.text = "No valid quiz questions configured.";
+                SetStatus("Quiz selection is unavailable.", true);
+                return;
             }
 
-            int selectedPoolIndex = UnityEngine.Random.Range(0, selectionPool.Count);
-            if (avoidCurrentQuestion && selectionPool.Count > 1 && currentQuestion != null)
-            {
-                int guard = 0;
-                while (questions[selectionPool[selectedPoolIndex]].Id == currentQuestion.Id && guard < 20)
-                {
-                    selectedPoolIndex = UnityEngine.Random.Range(0, selectionPool.Count);
-                    guard++;
-                }
-            }
-
-            int nextIndex = selectionPool[selectedPoolIndex];
             currentQuestion = questions[nextIndex];
             answerLocked = false;
             ShuffleDisplayedOptionOrder();
