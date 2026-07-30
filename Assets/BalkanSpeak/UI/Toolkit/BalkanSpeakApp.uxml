@@ -1,0 +1,51 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/BalkanSpeak/UI/Toolkit/BalkanSpeakApp.uss" />
+    <ui:VisualElement name="app" class="app-shell">
+        <ui:VisualElement class="ambient ambient--coral" />
+        <ui:VisualElement class="ambient ambient--teal" />
+        <ui:VisualElement name="safe-area" class="safe-area">
+            <ui:VisualElement name="topbar" class="topbar">
+                <ui:Button name="back-button" text="‹" class="icon-button hidden" />
+                <ui:VisualElement class="brand-row">
+                    <ui:Label text="BS" class="brand-mark" />
+                    <ui:Label text="BalkanSpeak" class="brand-name" />
+                </ui:VisualElement>
+                <ui:Button name="change-topic-button" text="Темы" class="ghost-button hidden" />
+            </ui:VisualElement>
+            <ui:VisualElement name="content" class="content">
+                <ui:VisualElement name="topic-screen" class="screen topic-screen-layout">
+                    <ui:VisualElement name="topic-content" class="card panel-card topic-panel">
+                        <ui:VisualElement class="topic-heading">
+                            <ui:Label name="topic-title" text="Что изучаем сегодня?" class="section-title" />
+                            <ui:Label name="topic-subtitle" text="Выберите направление" class="section-copy" />
+                        </ui:VisualElement>
+                        <ui:ScrollView name="topic-list-scroll" class="topic-list-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                            <ui:VisualElement name="topic-list" class="topic-list" />
+                        </ui:ScrollView>
+                        <ui:VisualElement class="topic-actions">
+                            <ui:Button name="confirm-topics-button" text="Продолжить" class="primary-button topic-confirm hidden" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:ScrollView name="menu-screen" class="screen hidden" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                    <ui:VisualElement class="hero hero--compact">
+                        <ui:Label text="Ваша тренировка" class="eyebrow" />
+                        <ui:Label text="Выберите формат" class="hero-title hero-title--small" />
+                        <ui:Label text="Чередуйте задания — так новые слова быстрее переходят в активную речь." class="hero-copy" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="activity-grid">
+                        <ui:Button name="word-cards-button" class="activity-card activity-card--coral"><ui:Label text="Карточки" class="activity-title" /><ui:Label text="Запоминайте слова в своём ритме" class="activity-copy" /><ui:Label text="01  →" class="activity-index" /></ui:Button>
+                        <ui:Button name="quiz-button" class="activity-card activity-card--teal"><ui:Label text="Выбор слова" class="activity-title" /><ui:Label text="Подберите верный ответ в контексте" class="activity-copy" /><ui:Label text="02  →" class="activity-index" /></ui:Button>
+                        <ui:Button name="sentence-button" class="activity-card activity-card--violet"><ui:Label text="Собери фразу" class="activity-title" /><ui:Label text="Постройте предложение из слов" class="activity-copy" /><ui:Label text="03  →" class="activity-index" /></ui:Button>
+                        <ui:Button name="compare-button" class="activity-card activity-card--sand"><ui:Label text="Найди пару" class="activity-title" /><ui:Label text="Соедините слово и перевод" class="activity-copy" /><ui:Label text="04  →" class="activity-index" /></ui:Button>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:VisualElement name="word-screen" class="screen game-screen hidden"><ui:VisualElement class="game-wrap word-game"><ui:Label text="Карточки" class="eyebrow" /><ui:Button name="flash-card" class="flash-card"><ui:Label name="word-serbian" text="Zdravo" class="word-main" /><ui:Label name="word-hint" text="Нажмите, чтобы открыть перевод" class="word-hint" /><ui:Label name="word-russian" text="Здравствуйте" class="word-translation hidden" /></ui:Button><ui:VisualElement class="word-actions"><ui:Button name="word-archive" text="Убрать в архив" class="secondary-button word-archive-button" /><ui:Button name="word-next" text="Следующая карточка" class="primary-button grow" /></ui:VisualElement><ui:Label name="word-archive-status" text="" class="status-label word-archive-status" /></ui:VisualElement></ui:VisualElement>
+                <ui:VisualElement name="quiz-screen" class="screen game-screen hidden"><ui:VisualElement class="game-wrap"><ui:Label text="Выбор слова" class="eyebrow" /><ui:Label name="quiz-progress" text="Вопрос 1" class="progress-label" /><ui:Label name="quiz-question" text="Ja ___ srpski." class="question-card" /><ui:VisualElement name="quiz-options" class="option-list" /><ui:Label name="quiz-status" text="Выберите вариант" class="status-label" /><ui:Button name="quiz-next" text="Следующий вопрос" class="primary-button hidden" /></ui:VisualElement></ui:VisualElement>
+                <ui:VisualElement name="sentence-screen" class="screen game-screen hidden"><ui:VisualElement class="game-wrap sentence-game"><ui:Label text="Собери фразу" class="eyebrow" /><ui:Label name="sentence-prompt" text="Составьте предложение" class="question-card" /><ui:VisualElement name="sentence-answer" class="sentence-answer"><ui:Label text="Нажимайте на слова по порядку" class="answer-placeholder" /></ui:VisualElement><ui:VisualElement name="sentence-tokens" class="token-wrap" /><ui:VisualElement class="button-row"><ui:Button name="sentence-reset" text="Сбросить" class="secondary-button" /><ui:Button name="sentence-check" text="Проверить" class="primary-button grow" /></ui:VisualElement><ui:Label name="sentence-status" text="" class="status-label" /><ui:Button name="sentence-next" text="Следующая фраза" class="primary-button hidden" /></ui:VisualElement></ui:VisualElement>
+                <ui:VisualElement name="compare-screen" class="screen game-screen hidden"><ui:VisualElement class="game-wrap"><ui:Label text="Найди пару" class="eyebrow" /><ui:Label name="compare-progress" text="Раунд 1" class="progress-label" /><ui:Label text="Сопоставьте сербские слова с переводом" class="section-title" /><ui:VisualElement class="pair-head"><ui:Label text="Сербский" /><ui:Label text="Русский" /></ui:VisualElement><ui:VisualElement name="pair-grid" class="pair-grid" /><ui:Label name="compare-status" text="Выберите по одному слову из каждой колонки" class="status-label" /><ui:Button name="compare-next" text="Следующий раунд" class="primary-button hidden" /></ui:VisualElement></ui:VisualElement>
+                <ui:VisualElement name="empty-screen" class="screen hidden"><ui:VisualElement class="card empty-card"><ui:Label text="Пока нет материалов" class="section-title" /><ui:Label name="empty-copy" text="Для выбранной темы это упражнение ещё не заполнено." class="section-copy" /><ui:Button name="empty-back" text="Вернуться к упражнениям" class="primary-button" /></ui:VisualElement></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
