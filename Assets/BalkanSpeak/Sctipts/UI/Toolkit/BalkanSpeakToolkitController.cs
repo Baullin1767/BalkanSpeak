@@ -444,7 +444,6 @@ namespace BalkanSpeak.UI.Toolkit
             List<Button> optionButtons = root.Q("quiz-options").Query<Button>().ToList();
             for (int i = 0; i < optionButtons.Count; i++)
             {
-                optionButtons[i].SetEnabled(false);
                 if (i == question.CorrectOptionIndex)
                 {
                     optionButtons[i].AddToClassList("correct");
@@ -474,7 +473,7 @@ namespace BalkanSpeak.UI.Toolkit
                 return;
             }
 
-            sentenceIndex = 0;
+            sentenceIndex = UnityEngine.Random.Range(0, puzzles.Count);
             DrawSentence();
             ShowOnly(root.Q("sentence-screen"), true, true);
         }
@@ -604,7 +603,12 @@ namespace BalkanSpeak.UI.Toolkit
 
         private void NextSentence()
         {
-            sentenceIndex = (sentenceIndex + 1) % puzzles.Count;
+            if (puzzles.Count > 1)
+            {
+                int randomOffset = UnityEngine.Random.Range(1, puzzles.Count);
+                sentenceIndex = (sentenceIndex + randomOffset) % puzzles.Count;
+            }
+
             DrawSentence();
         }
 
