@@ -20,7 +20,6 @@
 .topbar { height: 70px; flex-direction: row; align-items: center; justify-content: space-between; }
 .brand-row { flex-direction: row; align-items: center; }
 .brand-mark { width: 44px; height: 44px; margin-right: 12px; border-radius: 14px; background-color: var(--navy); color: white; font-size: 16px; -unity-font-style: bold; -unity-text-align: middle-center; }
-.brand-name { font-size: 18px; -unity-font-style: bold; color: var(--ink); }
 .content { position: relative; flex-grow: 1; min-height: 0; }
 .screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .screen > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { align-items: stretch; }
@@ -105,7 +104,7 @@
 .activity-copy { max-width: 350px; margin-top: 10px; color: rgba(20,31,50,0.78); font-size: 15px; white-space: normal; }
 .activity-index { margin-top: auto; font-size: 14px; -unity-font-style: bold; color: var(--navy); }
 .game-screen { overflow: hidden; }
-.game-screen > .game-wrap { flex-grow: 1; min-height: 0; }
+.game-screen > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { align-items: stretch; }
 .game-wrap { max-width: 780px; width: 100%; align-self: center; padding: 26px 0 40px 0; }
 .progress-label { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
 .flash-card { min-height: 330px; padding: 34px; border-width: 1px; border-color: rgba(25,35,54,0.10); border-radius: 26px; background-color: white; align-items: center; justify-content: center; white-space: normal; }
@@ -129,15 +128,17 @@
 .status-label.error { color: var(--danger); }
 .sentence-game > * { flex-shrink: 0; }
 .sentence-answer { min-height: 120px; padding: 14px; border-radius: 18px; border-width: 2px; border-color: rgba(47,157,149,0.30); background-color: white; flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; overflow: hidden; }
-.answer-placeholder { color: var(--muted); }
+.answer-placeholder { width: 100%; color: var(--muted); white-space: normal; }
 .token-wrap { flex-direction: row; flex-wrap: wrap; align-content: flex-start; margin: 12px -4px 0 -4px; }
 .token-button { min-height: 52px; margin: 4px; padding: 0 16px; border-width: 0; border-radius: 13px; background-color: var(--paper-2); color: var(--ink); font-size: 16px; }
 .token-button.used { opacity: 0.35; }
 .answer-token { min-height: 44px; flex-shrink: 0; margin: 4px; padding: 0 13px; border-width: 1px; border-color: rgba(47,157,149,0.18); border-radius: 11px; background-color: rgb(223, 241, 238); color: var(--ink); }
 .answer-token.correct { background-color: rgb(216, 242, 229); border-color: var(--success); color: rgb(28, 105, 75); }
 .answer-token.wrong { background-color: rgb(252, 224, 220); border-color: var(--danger); color: var(--danger); }
-.button-row { flex-direction: row; }
-.button-row > * { margin-right: 8px; }
+.button-row { width: 100%; flex-direction: row; }
+.button-row > * { min-width: 0; flex-basis: 0; flex-grow: 1; margin-right: 0; }
+.sentence-reset-button { margin-right: 4px; }
+.sentence-check-button { margin-left: 4px; }
 .sentence-game .button-row > * { margin-top: 10px; }
 .sentence-game .status-label { min-height: 26px; margin-top: 5px; }
 .sentence-game > .primary-button { min-height: 48px; margin-top: 6px; }
@@ -149,9 +150,8 @@
 .pair-button.selected { background-color: var(--navy); color: white; border-color: var(--navy); }
 .empty-card { max-width: 560px; align-self: center; margin-top: 80px; padding: 35px; }
 .hidden { display: none; }
-.compact .topbar { height: 60px; }
-.compact .brand-mark { width: 40px; height: 40px; margin-right: 9px; font-size: 14px; }
-.compact .brand-name { font-size: 18px; }
+.compact .topbar { height: 50px; }
+.compact .brand-mark { width: 36px; height: 36px; margin-right: 0; border-radius: 11px; font-size: 13px; }
 .compact .hero { padding-top: 20px; padding-bottom: 20px; }
 .compact .hero-title { font-size: 34px; letter-spacing: -0.4px; }
 .compact .hero-title--small { font-size: 30px; }
@@ -166,8 +166,8 @@
 .compact .primary-button,
 .compact .secondary-button,
 .compact .ghost-button,
-.compact .icon-button { min-height: 52px; font-size: 16px; border-radius: 15px; }
-.compact .icon-button { width: 52px; font-size: 30px; }
+.compact .icon-button { min-height: 44px; padding-left: 14px; padding-right: 14px; font-size: 14px; border-radius: 13px; }
+.compact .icon-button { width: 44px; padding-left: 0; padding-right: 0; font-size: 26px; }
 .compact .activity-card { flex-basis: 100%; flex-shrink: 1; min-width: 0; max-width: 100%; min-height: 132px; margin: 6px 0; padding: 18px; }
 .compact .activity-grid { width: 100%; margin: 0; padding-right: 12px; }
 .compact .unity-scroll-view__content-viewport { margin-right: 6px; }
@@ -186,31 +186,37 @@
 .compact .activity-title { font-size: 23px; }
 .compact .activity-copy { font-size: 15px; }
 .compact .activity-index { font-size: 14px; }
-.compact .game-wrap { padding-top: 24px; }
-.compact .game-screen > .game-wrap { padding-top: 12px; padding-bottom: 12px; }
-.compact .eyebrow { font-size: 13px; }
-.compact .progress-label { font-size: 14px; }
-.compact .flash-card { min-height: 270px; padding: 24px; }
-.compact .word-main { font-size: 38px; }
-.compact .word-hint { font-size: 14px; }
-.compact .word-translation { font-size: 23px; }
-.compact .word-game .flash-card { margin-top: 12px; }
-.compact .word-actions > * { min-width: 0; min-height: 52px; padding-left: 6px; padding-right: 6px; font-size: 13px; white-space: normal; }
+.compact .game-wrap { padding-top: 8px; padding-bottom: 10px; }
+.compact .eyebrow { margin-bottom: 5px; font-size: 12px; }
+.compact .progress-label { margin-bottom: 6px; font-size: 13px; }
+.compact .flash-card { min-height: 210px; padding: 18px; }
+.compact .word-main { font-size: 32px; }
+.compact .word-hint { margin-top: 12px; font-size: 13px; }
+.compact .word-translation { margin-top: 12px; font-size: 20px; }
+.compact .word-game .flash-card { margin-top: 8px; }
+.compact .word-actions > * { min-width: 0; min-height: 44px; padding-left: 5px; padding-right: 5px; font-size: 12px; white-space: normal; }
 .compact .word-actions > .word-archive-button { flex-grow: 0.8; }
 .compact .word-actions > .word-next-button { flex-grow: 1.2; }
-.compact .word-archive-status { min-height: 26px; margin-top: 5px; font-size: 14px; }
-.compact .question-card { min-height: 128px; padding: 20px; font-size: 23px; }
-.compact .option-list { margin-left: 0; margin-right: 0; }
-.compact .option-button { width: 100%; max-width: 100%; flex-grow: 0; flex-basis: auto; min-height: 56px; margin-left: 0; margin-right: 0; font-size: 16px; }
-.compact .status-label { font-size: 15px; }
-.compact .sentence-game { padding-top: 8px; padding-bottom: 8px; }
-.compact .sentence-game .question-card { min-height: 96px; padding: 16px; margin-top: 6px; margin-bottom: 10px; font-size: 21px; }
-.compact .sentence-answer { min-height: 132px; padding: 9px; }
-.compact .token-wrap { margin-top: 7px; margin-left: -3px; margin-right: -3px; }
-.compact .token-button { min-height: 42px; margin: 3px; padding-left: 11px; padding-right: 11px; font-size: 14px; }
-.compact .answer-token { min-height: 40px; margin: 3px; padding-left: 10px; padding-right: 10px; font-size: 14px; }
-.compact .sentence-game .button-row > * { min-height: 48px; margin-top: 7px; }
-.compact .sentence-game .status-label { min-height: 24px; margin-top: 3px; font-size: 14px; }
-.compact .sentence-game > .primary-button { min-height: 48px; margin-top: 5px; }
-.compact .pair-head { font-size: 14px; }
-.compact .pair-button { min-height: 60px; font-size: 15px; }
+.compact .word-archive-status { min-height: 22px; margin-top: 4px; font-size: 12px; }
+.compact .question-card { min-height: 84px; padding: 12px; margin-top: 6px; margin-bottom: 10px; font-size: 18px; }
+.compact .option-list { margin: -3px; }
+.compact .option-button { min-height: 46px; flex-basis: 46%; margin: 3px; padding: 8px; font-size: 14px; }
+.compact .status-label { min-height: 24px; margin-top: 6px; font-size: 13px; }
+.compact .sentence-game { padding-top: 6px; padding-bottom: 8px; }
+.compact .sentence-game .question-card { min-height: 76px; padding: 12px; margin-top: 4px; margin-bottom: 7px; font-size: 18px; }
+.compact .sentence-answer { min-height: 88px; padding: 7px; }
+.compact .answer-placeholder { font-size: 13px; }
+.compact .token-wrap { margin-top: 5px; margin-left: -2px; margin-right: -2px; }
+.compact .token-button { min-height: 36px; margin: 2px; padding-left: 9px; padding-right: 9px; font-size: 13px; }
+.compact .answer-token { min-height: 34px; margin: 2px; padding-left: 8px; padding-right: 8px; font-size: 13px; }
+.compact .sentence-game .button-row > * { min-height: 42px; margin-top: 5px; padding-left: 6px; padding-right: 6px; font-size: 13px; }
+.compact .sentence-game .status-label { min-height: 20px; margin-top: 2px; font-size: 12px; }
+.compact .sentence-game > .primary-button { min-height: 42px; margin-top: 4px; }
+.compact .pair-head { margin-top: 10px; margin-bottom: 5px; font-size: 13px; }
+.compact .pair-button { min-height: 46px; margin-top: 3px; margin-bottom: 3px; padding: 6px; font-size: 13px; }
+.short .game-wrap { padding-top: 4px; padding-bottom: 6px; }
+.short .activity-card { min-height: 110px; padding-top: 14px; padding-bottom: 14px; }
+.short .section-title { font-size: 19px; }
+.short .flash-card { min-height: 180px; }
+.short .question-card { min-height: 72px; }
+.short .sentence-answer { min-height: 76px; }

@@ -33,12 +33,12 @@ public sealed class TopicSelectionFlowTests
     }
 
     [Test]
-    public void InitialScreen_ShowsCategoriesBeforeTopics()
+    public void InitialScreen_ShowsOnlyPodologyCategoryBeforeTopics()
     {
         TopicSelectionManager manager = root.AddComponent<TopicSelectionManager>();
         manager.InitializeModule();
 
-        Assert.That(FindButton("TopicCategory_Everyday"), Is.Not.Null);
+        Assert.That(FindButton("TopicCategory_Everyday"), Is.Null);
         Assert.That(FindButton("TopicCategory_Podology"), Is.Not.Null);
         Assert.That(FindButtonsWithPrefix("TopicToggle_"), Is.Empty);
         Assert.That(FindButton("TopicConfirmButton").gameObject.activeSelf, Is.False);
@@ -46,21 +46,22 @@ public sealed class TopicSelectionFlowTests
     }
 
     [Test]
-    public void CategoryClick_ShowsOnlyItsTopicsAndBackReturnsToCategories()
+    public void PodologyCategoryClick_ShowsItsTopicsAndBackReturnsToSingleCategory()
     {
         TopicSelectionManager manager = root.AddComponent<TopicSelectionManager>();
         manager.InitializeModule();
 
-        FindButton("TopicCategory_Everyday").onClick.Invoke();
+        FindButton("TopicCategory_Podology").onClick.Invoke();
 
         Assert.That(FindButton("TopicCategory_Everyday"), Is.Null);
-        Assert.That(FindButtonsWithPrefix("TopicToggle_").Count(), Is.EqualTo(3));
+        Assert.That(FindButton("TopicCategory_Podology"), Is.Null);
+        Assert.That(FindButtonsWithPrefix("TopicToggle_").Count(), Is.EqualTo(30));
         Assert.That(FindButton("TopicConfirmButton").gameObject.activeSelf, Is.True);
         Assert.That(FindButton("BackToCategoriesButton").gameObject.activeSelf, Is.True);
 
         FindButton("BackToCategoriesButton").onClick.Invoke();
 
-        Assert.That(FindButton("TopicCategory_Everyday"), Is.Not.Null);
+        Assert.That(FindButton("TopicCategory_Everyday"), Is.Null);
         Assert.That(FindButton("TopicCategory_Podology"), Is.Not.Null);
         Assert.That(FindButtonsWithPrefix("TopicToggle_"), Is.Empty);
     }

@@ -251,7 +251,6 @@ namespace BalkanSpeak.Topics
             }
 
             TMP_FontAsset font = ResolveDefaultFont();
-            CreateCategoryButton(TopicCategory.Everyday, font);
             CreateCategoryButton(TopicCategory.Podology, font);
             ResetScrollPosition();
         }

@@ -27,7 +27,6 @@ namespace BalkanSpeak.UI.Toolkit
         private ScrollView topicListScroll;
         private VisualElement topicList;
         private Label topicTitle;
-        private Label topicSubtitle;
         private Button confirmTopicsButton;
         private TopicCategory? activeCategory;
 
@@ -102,8 +101,10 @@ namespace BalkanSpeak.UI.Toolkit
             }
 
             Rect panelRect = root.contentRect;
-            bool compact = panelRect.width < 650f;
+            bool compact = panelRect.width < 650f || panelRect.height < 650f;
+            bool shortScreen = panelRect.height < 920f;
             app.EnableInClassList("compact", compact);
+            app.EnableInClassList("short", shortScreen);
 
             if (!compact)
             {
@@ -115,17 +116,30 @@ namespace BalkanSpeak.UI.Toolkit
             }
 
             Rect safeArea = Screen.safeArea;
-            float horizontalScale = panelRect.width / Mathf.Max(1f, Screen.width);
-            float verticalScale = panelRect.height / Mathf.Max(1f, Screen.height);
+            Resolution currentResolution = Screen.currentResolution;
+            float sourceWidth = Screen.width;
+            float sourceHeight = Screen.height;
+
+            // Device Simulator reports safeArea in simulated-device pixels, while
+            // Screen.width/height can contain the scaled Game View size. Use the
+            // simulated resolution whenever the safe area does not fit that size.
+            if (safeArea.xMax > sourceWidth || safeArea.yMax > sourceHeight)
+            {
+                sourceWidth = Mathf.Max(sourceWidth, currentResolution.width);
+                sourceHeight = Mathf.Max(sourceHeight, currentResolution.height);
+            }
+
+            float horizontalScale = panelRect.width / Mathf.Max(1f, sourceWidth);
+            float verticalScale = panelRect.height / Mathf.Max(1f, sourceHeight);
             float unsafeLeft = safeArea.xMin * horizontalScale;
-            float unsafeRight = (Screen.width - safeArea.xMax) * horizontalScale;
-            float unsafeTop = (Screen.height - safeArea.yMax) * verticalScale;
+            float unsafeRight = Mathf.Max(0f, sourceWidth - safeArea.xMax) * horizontalScale;
+            float unsafeTop = Mathf.Max(0f, sourceHeight - safeArea.yMax) * verticalScale;
             float unsafeBottom = safeArea.yMin * verticalScale;
 
-            safeAreaElement.style.paddingLeft = 18f + unsafeLeft;
-            safeAreaElement.style.paddingRight = 18f + unsafeRight;
-            safeAreaElement.style.paddingTop = 16f + unsafeTop;
-            safeAreaElement.style.paddingBottom = 18f + unsafeBottom;
+            safeAreaElement.style.paddingLeft = 14f + unsafeLeft;
+            safeAreaElement.style.paddingRight = 14f + unsafeRight;
+            safeAreaElement.style.paddingTop = 8f + unsafeTop;
+            safeAreaElement.style.paddingBottom = 10f + unsafeBottom;
         }
 
         private void BindStaticUi()
@@ -145,7 +159,6 @@ namespace BalkanSpeak.UI.Toolkit
             topicListScroll = root.Q<ScrollView>("topic-list-scroll");
             topicList = root.Q("topic-list");
             topicTitle = root.Q<Label>("topic-title");
-            topicSubtitle = root.Q<Label>("topic-subtitle");
             confirmTopicsButton = root.Q<Button>("confirm-topics-button");
 
             backButton.clicked += OnBack;
@@ -192,12 +205,10 @@ namespace BalkanSpeak.UI.Toolkit
             activeCategory = null;
             selectedTopics.Clear();
             topicTitle.text = "Что изучаем сегодня?";
-            topicSubtitle.text = "Выберите направление";
             topicList.Clear();
             topicListScroll.scrollOffset = Vector2.zero;
             confirmTopicsButton.AddToClassList("hidden");
 
-            AddCategoryCard(TopicCategory.Everyday, "Повседневная лексика\nЖивые темы на каждый день");
             AddCategoryCard(TopicCategory.Podology, "Подологическая лексика\nПрофессиональный курс по дням");
             ShowOnly(topicScreen, false, false);
         }
@@ -219,9 +230,6 @@ namespace BalkanSpeak.UI.Toolkit
             topicList.Clear();
             topicListScroll.scrollOffset = Vector2.zero;
             topicTitle.text = TopicEntry.GetCategoryNameRussian(category);
-            topicSubtitle.text = category == TopicCategory.Podology
-                ? "Темы открываются последовательно. Выберите доступный день."
-                : "Можно выбрать одну или несколько тем.";
 
             if (registry != null)
             {
@@ -304,6 +312,7 @@ namespace BalkanSpeak.UI.Toolkit
 
         private void DrawWord()
         {
+            ResetGameScroll("word-screen");
             WordRecord word = words[wordIndex];
             wordRevealed = false;
             root.Q<Label>("word-serbian").text = word.Serbian;
@@ -411,6 +420,7 @@ namespace BalkanSpeak.UI.Toolkit
 
         private void DrawQuiz()
         {
+            ResetGameScroll("quiz-screen");
             QuizQuestionRecord question = questions[quizIndex];
             quizAnswered = false;
             root.Q<Label>("quiz-progress").text = $"Вопрос {quizIndex + 1} из {questions.Count}";
@@ -480,6 +490,7 @@ namespace BalkanSpeak.UI.Toolkit
 
         private void DrawSentence()
         {
+            ResetGameScroll("sentence-screen");
             MakeSentencePuzzleRecord puzzle = puzzles[sentenceIndex];
             root.Q<Label>("sentence-prompt").text = puzzle.Prompt;
             root.Q<Button>("sentence-next").AddToClassList("hidden");
@@ -628,6 +639,7 @@ namespace BalkanSpeak.UI.Toolkit
 
         private void BuildCompareRound()
         {
+            ResetGameScroll("compare-screen");
             compareRound++;
             selectedLeft = -1;
             selectedRight = -1;
@@ -761,6 +773,18 @@ namespace BalkanSpeak.UI.Toolkit
             label.text = message;
             label.EnableInClassList("success", success == true);
             label.EnableInClassList("error", success == false);
+        }
+
+        private void ResetGameScroll(string screenName)
+        {
+            ScrollView scrollView = root?.Q<ScrollView>(screenName);
+            if (scrollView == null)
+            {
+                return;
+            }
+
+            scrollView.scrollOffset = Vector2.zero;
+            scrollView.schedule.Execute(() => scrollView.scrollOffset = Vector2.zero);
         }
 
         private static void RecordProgress(TopicActivity activity, string itemId)
